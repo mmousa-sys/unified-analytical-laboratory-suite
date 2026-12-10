@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Trilingual interactive GC-MS essential-oil method simulator with the SOP v4.0 oven program, alkane standards, and KRI charts.">
+<title>GC-MS Essential-Oil Method Simulator — SOP v4.0</title>
+<style>
+  :root{--bg:#f7f9fc;--panel:#fff;--ink:#0f172a;--muted:#64748b;
+        --accent:#0f766e;--accent2:#115e59;--border:#e2e8f0;--edit:#0ea5e9}
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+       background:var(--bg);color:var(--ink);font-size:14px}
+  h1{font-size:17px;margin:0 0 4px;text-align:center}
+  h3{font-size:12.5px;margin:0 0 8px;color:var(--accent2);
+     text-transform:uppercase;letter-spacing:.6px}
+  .sub{font-size:11.5px;color:var(--muted);text-align:center;margin:0 0 12px}
+
+  #errBanner{display:none;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;
+             border-radius:8px;padding:10px 14px;margin-bottom:10px;
+             font-family:ui-monospace,Menlo,monospace;font-size:12px;
+             white-space:pre-wrap;max-height:180px;overflow:auto}
+  #errBanner.show{display:block}
+  #errBanner b{color:#7f1d1d}
+
+  #status{font-size:12px;padding:6px 12px;border-radius:6px;text-align:center;
+          margin-bottom:10px;display:none}
+  #status.show{display:block}
+  #status.ok{background:#dcfce7;color:#166534}
+  #status.err{background:#fee2e2;color:#991b1b}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;
+           background:var(--panel);border:1px solid var(--border);border-radius:10px;
+           padding:9px 12px;margin-bottom:10px}
+  .toolbar.tight{padding:7px 12px}
+  button{font:inherit;font-size:13px;padding:5px 12px;border-radius:6px;
+         border:1px solid #cbd5e1;background:#fff;cursor:pointer;transition:.12s}
+  button:hover{background:#f1f5f9}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.primary:hover{background:var(--accent2)}
+  button.danger{color:#b91c1c;border-color:#fecaca}
+  button.danger:hover{background:#fef2f2}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  label{font-size:12.5px;display:inline-flex;align-items:center;gap:6px;color:#334155}
+  input[type=number],input[type=text],select{font:inherit;font-size:12.5px;padding:4px 7px;
+    border-radius:5px;border:1px solid #cbd5e1;background:#fff;width:100px}
+  input[type=number]{text-align:left}
+  input[type=range]{width:110px}
+  #speedVal,#scrubVal{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;
+                     min-width:52px;text-align:center;color:var(--muted)}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:20px;background:#fef3c7;
+         color:#92400e;font-weight:600;display:none}
+  .badge.show{display:inline-block}
+  .filebtn{position:relative;overflow:hidden;display:inline-block}
+  .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+
+  #editor{background:var(--panel);border:1px solid var(--edit);
+          border-radius:10px;padding:12px;margin-bottom:12px;
+          display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+  @media(max-width:900px){#editor{grid-template-columns:1fr}}
+  .fcol{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center}
+  .fcol label{display:grid;grid-template-columns:1fr 92px;gap:6px;
+              justify-items:stretch;align-items:center;font-size:12px}
+  .fcol input{width:92px;justify-self:end}
+  hr{border:none;border-top:1px dashed var(--border);margin:6px 0;grid-column:1/-1}
+
+  .alkane-wrap{max-height:290px;overflow-y:auto;border:1px solid var(--border);border-radius:8px}
+  #alkaneTable{width:100%;border-collapse:collapse;font-size:12.5px}
+  #alkaneTable th{position:sticky;top:0;background:#f1f5f9;padding:5px 8px;
+                  text-align:left;font-weight:600;font-size:11px;color:#475569;z-index:2}
+  #alkaneTable td{padding:3px 6px;border-top:1px solid var(--border)}
+  #alkaneTable td:first-child{width:60px}
+  #alkaneTable td:last-child{width:32px;text-align:center}
+  #alkaneTable input{width:100%;padding:3px 6px;font-size:12px}
+  #alkaneTable button{padding:0;width:22px;height:22px;line-height:1;
+                     border-radius:4px;color:#b91c1c;font-weight:700}
+  .alkane-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+
+  .readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  @media(max-width:900px){.readout{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;
+        padding:8px 12px;text-align:center}
+  .stat .k{font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+  .stat .v{font-size:18px;font-weight:700;font-family:ui-monospace,Menlo,monospace;margin-top:2px}
+  .stat .v small{font-size:10px;color:var(--muted);font-weight:500;margin-left:3px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:1000px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px}
+  canvas{display:block;width:100%;height:340px}
+
+  .foot{text-align:center;font-size:10.5px;color:var(--muted);margin-top:12px}
+  #ver{font-size:10px;color:#94a3b8;text-align:center;margin-top:6px}
+  .sitebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 auto 12px;padding:12px 16px;max-width:1450px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 28px rgb(18 40 45 / 6%)}
+  .sitebar a{color:var(--accent2);font-weight:750;text-decoration:none}
+  .sitebar nav{display:flex;flex-wrap:wrap;gap:14px;margin-inline-start:auto}
+  .sitebar select{width:auto;padding:7px 9px}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand img{width:32px;height:32px;border-radius:8px}
+  .guide{max-width:1450px;margin:0 auto 12px;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#10272b,#165b54);color:#f4fbf7;box-shadow:0 14px 35px rgb(16 39 43 / 12%)}
+  .guide h2{margin:0 0 7px;font-size:19px;color:#fff}
+  .guide p{max-width:1050px;margin:5px 0;color:#e0eee8;font-size:13px;line-height:1.7}
+  .guide .guide-note{color:#d7f0e2}
+  .guide a{color:#fff;font-weight:700}
+  .method-meta{font-size:11px;color:#d7f0e2}
+  @media(max-width:600px){.sitebar{padding:10px}.sitebar nav{margin-inline-start:0;width:100%}.guide{padding:16px}}
+</style>
+</head>
+<body>
+
+<header class="sitebar">
+  <a class="brand" href="index.html"><img src="uals-logo.svg" alt=""><span data-i18n="brand">UALS · GC-MS</span></a>
+  <nav aria-label="Related resources">
+    <a href="gcms-essential-oil-sop-v4.html" data-i18n="sopLink">Read SOP v4.0</a>
+    <a href="https://doi.org/10.13140/RG.2.2.23821.40169" target="_blank" rel="noopener noreferrer" data-i18n="sourceLink">ResearchGate method · File available ↗</a>
+  </nav>
+  <label><span data-i18n="language">Language</span>
+    <select id="languageSelect" aria-label="Language">
+      <option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option>
+    </select>
+  </label>
+</header>
+
+<section class="guide" aria-live="polite">
+  <h2 data-i18n="guideTitle">Interactive oven-program and KRI simulator</h2>
+  <p data-i18n="guideCopy">Edit the GC oven settings and alkane retention times, then play or scrub through the run to see the temperature program and interpolated KRI. The built-in starting method follows SOP v4.0.</p>
+  <p class="method-meta" data-i18n="officialTitle">STANDARD OPERATING PROCEDURE (SOP) of Essential Oils by Gas Chromatography-Mass Spectrometry (GC-MS), including Kovats Retention Index (KRI) calculation and compound identification.</p>
+  <p class="guide-note"><span data-i18n="sourceLabel">ResearchGate source method:</span> <strong data-i18n="metadataLine">Version 4.0 · Effective 7/11/2026 · Published November 2026 · DOI 10.13140/RG.2.2.23821.40169</strong> · <span data-i18n="authorLabel">Author:</span> <strong>Mohammad Asaad Mousa</strong>. <a href="https://doi.org/10.13140/RG.2.2.23821.40169" target="_blank" rel="noopener noreferrer" data-i18n="openResearchGate">Open ResearchGate record ↗</a></p>
+  <p class="method-meta" data-i18n="disclaimer">Educational simulation only; it does not operate a GC-MS instrument or replace local validation and laboratory safety procedures.</p>
+</section>
+
+<h1 data-i18n="pageTitle">GC-MS Method Simulator — Oven Temperature × Time × KRI</h1>
+<div class="sub" data-i18n="pageSubtitle">SOP v4.0 default · Edit parameters, animate the run, and explore KRI interpolation</div>
+
+<div id="errBanner"><b>⚠ Script error:</b>
+<span id="errMsg"></span></div>
+<div id="status" role="status" aria-live="polite"></div>
+
+<noscript><div style="background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px;
+  text-align:center;margin-bottom:10px;font-weight:600">
+  JavaScript must be enabled to display the animation. Please open this file in a modern browser.
+</div></noscript>
+
+<div class="toolbar">
+  <label><span data-i18n="method">Method</span>
+    <select id="preset" style="width:210px"></select>
+  </label>
+  <span class="badge" id="badge" data-i18n="modified">✎ Modified</span>
+  <button id="btnSaveAs" data-i18n="saveAs">💾 Save As...</button>
+  <button id="btnDelete" class="danger" disabled data-i18n="delete">🗑 Delete</button>
+  <button id="btnExport" data-i18n="export">⬇ Export JSON</button>
+  <label class="filebtn"><button type="button" data-i18n="import">⬆ Import</button>
+    <input type="file" id="importFile" accept=".json,application/json">
+  </label>
+  <button id="btnResetAll" class="danger" data-i18n="fullReset">↺ Full Reset</button>
+</div>
+
+<div id="editor">
+  <div>
+    <h3 data-i18n="ovenConditions">Oven Program &amp; Conditions</h3>
+    <div class="fcol">
+      <label><span data-i18n="initialTemp">Initial T (°C)</span><input type="number" id="e_Tinit" step="1" min="0"></label>
+      <label><span data-i18n="initialHold">Initial hold (min)</span><input type="number" id="e_hold1" step="0.1" min="0"></label>
+      <label><span data-i18n="rampRate">Ramp rate (°C/min)</span><input type="number" id="e_rate" step="0.1" min="0.1"></label>
+      <label><span data-i18n="finalTemp">Final T (°C)</span><input type="number" id="e_Tfinal" step="1" min="0"></label>
+      <label><span data-i18n="finalHold">Final hold (min)</span><input type="number" id="e_hold2" step="0.1" min="0"></label>
+      <hr>
+      <label><span data-i18n="solventDelay">Solvent delay (min)</span><input type="number" id="e_sd" step="0.1" min="0"></label>
+      <label><span data-i18n="injectorTemp">Injector T (°C)</span><input type="number" id="e_inj" step="1" min="0"></label>
+      <label><span data-i18n="splitRatio">Split</span><input type="text" id="e_split" style="width:92px"></label>
+      <label><span data-i18n="flowRate">Flow (mL/min)</span><input type="number" id="e_flow" step="0.1" min="0"></label>
+    </div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.5">
+      <span data-i18n="totalRunTime">Total run time:</span> <b id="infoRun">—</b> min ·
+      <span data-i18n="rampEnd">End of ramp:</span> <b id="infoRamp">—</b> min
+    </div>
+  </div>
+
+  <div>
+    <h3 data-i18n="alkaneTitle">n-Alkane Standard (Cₙ)</h3>
+    <div class="alkane-wrap">
+      <table id="alkaneTable">
+        <thead><tr><th>n</th><th data-i18n="retentionTime">t_R (min)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="alkane-actions">
+      <button id="addAlkane" data-i18n="addRow">+ Add Row</button>
+      <button id="resetAlkanes" data-i18n="restoreAlkanes">↺ Restore SOP Values</button>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar tight">
+  <button id="btnPlay" class="primary" data-i18n="pause">⏸ Pause</button>
+  <button id="btnReset" data-i18n="restart">↺ Restart</button>
+  <label><span data-i18n="speed">Speed</span><input type="range" id="speed" min="0.25" max="4" step="0.25" value="1">
+    <span id="speedVal">1.00×</span></label>
+  <label><span data-i18n="time">Time</span><input type="range" id="scrub" min="0" max="64.5" step="0.01" value="0">
+    <span id="scrubVal">0.00</span></label>
+</div>
+
+<div class="readout">
+  <div class="stat"><div class="k" data-i18n="time">Time</div><div class="v" id="vT">0.00 min</div></div>
+  <div class="stat"><div class="k" data-i18n="temperature">Temperature</div><div class="v" id="vTemp">50.0 °C</div></div>
+  <div class="stat"><div class="k">KRI</div><div class="v" id="vKRI">—</div></div>
+  <div class="stat"><div class="k" data-i18n="interpolation">Interpolation</div><div class="v" id="vPair" style="font-size:14px">—</div></div>
+</div>
+
+<div class="grid">
+  <div class="card"><canvas id="c1"></canvas></div>
+  <div class="card"><canvas id="c2"></canvas></div>
+  <div class="card"><canvas id="c3"></canvas></div>
+</div>
+
+<div class="foot">
+  KRI = KRI[z] + (KRI[z′] − KRI[z]) · (RTₓ − RT_z)/(RT_z′ − RT_z) ·
+  <span data-i18n="formulaCaption">Van den Dool &amp; Kratz · auto-detects Δn (works for even, odd, or mixed series)</span>
+</div>
+<div id="ver" data-i18n="buildVersion">SOP v4.0 · GC-MS method simulator</div>
+
+<script>
+var UI_TEXT = {
+  en: {
+    brand:"UALS · GC-MS",sopLink:"Read SOP v4.0",sourceLink:"ResearchGate method · File available ↗",language:"Language",
+    guideTitle:"Interactive oven-program and KRI simulator",
+    guideCopy:"Edit the GC oven settings and alkane retention times, then play or scrub through the run to see the temperature program and interpolated KRI. The built-in starting method follows SOP v4.0.",
+    officialTitle:"STANDARD OPERATING PROCEDURE (SOP) of Essential Oils by Gas Chromatography-Mass Spectrometry (GC-MS), including Kovats Retention Index (KRI) calculation and compound identification.",
+    sourceLabel:"ResearchGate source method:",metadataLine:"Version 4.0 · Effective 7/11/2026 · Published November 2026 · DOI 10.13140/RG.2.2.23821.40169",
+    authorLabel:"Author:",openResearchGate:"Open ResearchGate record ↗",
+    disclaimer:"Educational simulation only; it does not operate a GC-MS instrument or replace local validation and laboratory safety procedures.",
+    pageTitle:"GC-MS Method Simulator — Oven Temperature × Time × KRI",
+    pageSubtitle:"SOP v4.0 default · Edit parameters, animate the run, and explore KRI interpolation",
+    method:"Method",modified:"✎ Modified",saveAs:"💾 Save As...",delete:"🗑 Delete",export:"⬇ Export JSON",import:"⬆ Import",fullReset:"↺ Full Reset",
+    ovenConditions:"Oven Program & Conditions",initialTemp:"Initial T (°C)",initialHold:"Initial hold (min)",rampRate:"Ramp rate (°C/min)",
+    finalTemp:"Final T (°C)",finalHold:"Final hold (min)",solventDelay:"Solvent delay (min)",injectorTemp:"Injector T (°C)",
+    splitRatio:"Split",flowRate:"Flow (mL/min)",totalRunTime:"Total run time:",rampEnd:"End of ramp:",alkaneTitle:"n-Alkane Standard (Cₙ)",
+    retentionTime:"tR (min)",addRow:"+ Add Row",restoreAlkanes:"↺ Restore SOP Values",pause:"⏸ Pause",play:"▶ Play",restart:"↺ Restart",
+    speed:"Speed",time:"Time",temperature:"Temperature",interpolation:"Interpolation",
+    formulaCaption:"Van den Dool & Kratz · auto-detects Δn (works for even, odd, or mixed series)",buildVersion:"SOP v4.0 · GC-MS method simulator",
+    noscript:"JavaScript must be enabled to display the animation. Please open this file in a modern browser.",
+    deleteRow:"Delete row",builtin:"SOP v4.0 (built-in)",error:"Error",invalidRamp:"Ramp rate must be greater than 0",
+    invalidFinal:"Final temperature must exceed initial temperature",needAlkanes:"At least two alkane standards are required",
+    carbonOrder:"Carbon numbers must increase (row {row})",rtOrder:"Retention times must increase (row {row})",
+    savedPreset:"Method saved: {name}",reservedName:"This name is reserved for the built-in method",methodName:"Method name:",
+    confirmDelete:"Delete method \"{name}\"?",invalidFile:"Invalid structure",imported:"Imported: {name}",
+    importFailed:"Import failed: {error}",confirmReset:"Delete all saved methods and return to SOP v4.0?",
+    resetDone:"Reset to SOP v4.0 complete",panel1:"(1) Oven temperature vs time",panel2:"(2) Kovats Retention Index vs time",
+    panel3:"(3) KRI vs temperature (trajectory)",axisTime:"Time (min)",axisTemp:"Temperature (°C)",
+    axisKri:"KRI",axisElutionTemp:"Temperature at elution (°C)",delayLabel:"solvent delay {time} min",
+    c8Label:"C8 / Hexanal (KRI = 800)",kri800:"KRI = 800 (reference)"
+  },
+  ar: {
+    brand:"UALS · GC-MS",sopLink:"قراءة SOP الإصدار 4.0",sourceLink:"طريقة ResearchGate · الملف متاح ↗",language:"اللغة",
+    guideTitle:"محاكاة تفاعلية لبرنامج الفرن ومؤشر KRI",
+    guideCopy:"عدّل إعدادات فرن GC وأزمنة احتجاز الألكانات، ثم شغّل المحاكاة أو حرّك شريط الزمن لمتابعة برنامج الحرارة وقيم KRI المحسوبة بالاستيفاء. الطريقة الافتراضية مبنية على SOP الإصدار 4.0.",
+    officialTitle:"إجراء التشغيل القياسي (SOP) لتحليل الزيوت العطرية بالكروماتوغرافيا الغازية المقترنة بمطياف الكتلة (GC-MS)، بما يشمل حساب مؤشر كوفاتس (KRI) والتعرّف على المركبات.",
+    sourceLabel:"الطريقة الأصلية على ResearchGate:",metadataLine:"الإصدار 4.0 · تاريخ النفاذ 7/11/2026 · نُشر في نوفمبر 2026 · DOI 10.13140/RG.2.2.23821.40169",
+    authorLabel:"المؤلف:",openResearchGate:"فتح صفحة ResearchGate ↗",
+    disclaimer:"محاكاة تعليمية فقط؛ لا تتحكم بجهاز GC-MS ولا تُغني عن التحقق المحلي أو إجراءات السلامة المخبرية.",
+    pageTitle:"محاكي طريقة GC-MS — حرارة الفرن × الزمن × KRI",
+    pageSubtitle:"إعداد SOP 4.0 الافتراضي · عدّل المعلمات وشاهد المحاكاة واستكشف استيفاء KRI",
+    method:"الطريقة",modified:"✎ عُدّلت",saveAs:"💾 حفظ باسم...",delete:"🗑 حذف",export:"⬇ تصدير JSON",import:"⬆ استيراد",fullReset:"↺ إعادة ضبط كاملة",
+    ovenConditions:"برنامج الفرن وظروف التشغيل",initialTemp:"الحرارة الابتدائية (°م)",initialHold:"زمن التثبيت الابتدائي (د)",rampRate:"معدل التدرّج (°م/د)",
+    finalTemp:"الحرارة النهائية (°م)",finalHold:"زمن التثبيت النهائي (د)",solventDelay:"تأخير المذيب (د)",injectorTemp:"حرارة الحاقن (°م)",
+    splitRatio:"نسبة التقسيم",flowRate:"التدفق (مل/د)",totalRunTime:"زمن التشغيل الكلي:",rampEnd:"نهاية التدرّج:",alkaneTitle:"معيار n-ألكان (Cₙ)",
+    retentionTime:"زمن الاحتجاز (د)",addRow:"+ إضافة صف",restoreAlkanes:"↺ استعادة قيم SOP",pause:"⏸ إيقاف مؤقت",play:"▶ تشغيل",restart:"↺ إعادة التشغيل",
+    speed:"السرعة",time:"الزمن",temperature:"الحرارة",interpolation:"الاستيفاء",
+    formulaCaption:"Van den Dool & Kratz · يتعرّف تلقائيًا على فرق عدد الكربونات Δn (متتابعة أو متباعدة)",buildVersion:"SOP 4.0 · محاكي طريقة GC-MS",
+    noscript:"يلزم تفعيل JavaScript لعرض المحاكاة. افتح الصفحة في متصفح حديث.",
+    deleteRow:"حذف الصف",builtin:"SOP 4.0 (مدمجة)",error:"خطأ",invalidRamp:"يجب أن يكون معدل التدرّج أكبر من صفر",
+    invalidFinal:"يجب أن تتجاوز الحرارة النهائية الحرارة الابتدائية",needAlkanes:"يلزم إدخال معيارَي ألكان على الأقل",
+    carbonOrder:"يجب أن تزداد أعداد ذرات الكربون (الصف {row})",rtOrder:"يجب أن تزداد أزمنة الاحتجاز (الصف {row})",
+    savedPreset:"حُفظت الطريقة: {name}",reservedName:"هذا الاسم محجوز للطريقة المدمجة",methodName:"اسم الطريقة:",
+    confirmDelete:"هل تريد حذف الطريقة «{name}»؟",invalidFile:"بنية الملف غير صالحة",imported:"تم الاستيراد: {name}",
+    importFailed:"تعذّر الاستيراد: {error}",confirmReset:"هل تريد حذف الطرق المحفوظة والعودة إلى SOP 4.0؟",
+    resetDone:"تمت استعادة SOP 4.0",panel1:"(1) حرارة الفرن مقابل الزمن",panel2:"(2) مؤشر كوفاتس مقابل الزمن",
+    panel3:"(3) KRI مقابل الحرارة (مسار التغيّر)",axisTime:"الزمن (د)",axisTemp:"الحرارة (°م)",
+    axisKri:"KRI",axisElutionTemp:"الحرارة عند الخروج (°م)",delayLabel:"تأخير المذيب {time} د",
+    c8Label:"C8 / هكسانال (KRI = 800)",kri800:"KRI = 800 (مرجع)"
+  },
+  de: {
+    brand:"UALS · GC-MS",sopLink:"SOP v4.0 lesen",sourceLink:"ResearchGate-Methode · Datei verfügbar ↗",language:"Sprache",
+    guideTitle:"Interaktive Simulation von Ofenprogramm und KRI",
+    guideCopy:"Passen Sie die GC-Ofeneinstellungen und Alkan-Retentionszeiten an. Spielen Sie den Lauf ab oder verschieben Sie den Zeitregler, um Temperaturprogramm und interpolierten KRI zu verfolgen. Die Standardmethode basiert auf SOP v4.0.",
+    officialTitle:"STANDARDARBEITSANWEISUNG (SOP) zur Analyse ätherischer Öle mittels Gaschromatographie-Massenspektrometrie (GC-MS), einschließlich der Berechnung des Kovats-Retentionsindex (KRI) und der Identifizierung von Verbindungen.",
+    sourceLabel:"ResearchGate-Quellmethode:",metadataLine:"Version 4.0 · Gültig ab 7.11.2026 · Veröffentlicht im November 2026 · DOI 10.13140/RG.2.2.23821.40169",
+    authorLabel:"Autor:",openResearchGate:"ResearchGate-Eintrag öffnen ↗",
+    disclaimer:"Nur eine Lernsimulation; sie steuert kein GC-MS-Gerät und ersetzt weder lokale Validierung noch Laborsicherheitsverfahren.",
+    pageTitle:"GC-MS-Methodensimulator — Ofentemperatur × Zeit × KRI",
+    pageSubtitle:"SOP v4.0 als Standard · Parameter anpassen, Lauf animieren und KRI-Interpolation erkunden",
+    method:"Methode",modified:"✎ Geändert",saveAs:"💾 Speichern unter...",delete:"🗑 Löschen",export:"⬇ JSON exportieren",import:"⬆ Importieren",fullReset:"↺ Vollständig zurücksetzen",
+    ovenConditions:"Ofenprogramm und Bedingungen",initialTemp:"Anfangstemperatur (°C)",initialHold:"Anfangs-Haltezeit (min)",rampRate:"Aufheizrate (°C/min)",
+    finalTemp:"Endtemperatur (°C)",finalHold:"End-Haltezeit (min)",solventDelay:"Lösungsmittelverzögerung (min)",injectorTemp:"Injektortemperatur (°C)",
+    splitRatio:"Split",flowRate:"Fluss (mL/min)",totalRunTime:"Gesamtlaufzeit:",rampEnd:"Ende der Rampe:",alkaneTitle:"n-Alkan-Standard (Cₙ)",
+    retentionTime:"Retentionszeit (min)",addRow:"+ Zeile hinzufügen",restoreAlkanes:"↺ SOP-Werte wiederherstellen",pause:"⏸ Pause",play:"▶ Start",restart:"↺ Neustart",
+    speed:"Geschwindigkeit",time:"Zeit",temperature:"Temperatur",interpolation:"Interpolation",
+    formulaCaption:"Van den Dool & Kratz · erkennt Δn automatisch (gerade, ungerade oder gemischte Reihe)",buildVersion:"SOP v4.0 · GC-MS-Methodensimulator",
+    noscript:"JavaScript muss aktiviert sein, um die Animation anzuzeigen. Öffnen Sie diese Seite in einem aktuellen Browser.",
+    deleteRow:"Zeile löschen",builtin:"SOP v4.0 (integriert)",error:"Fehler",invalidRamp:"Die Aufheizrate muss größer als 0 sein",
+    invalidFinal:"Die Endtemperatur muss höher als die Anfangstemperatur sein",needAlkanes:"Mindestens zwei Alkanstandards sind erforderlich",
+    carbonOrder:"Die Kohlenstoffzahlen müssen ansteigen (Zeile {row})",rtOrder:"Die Retentionszeiten müssen ansteigen (Zeile {row})",
+    savedPreset:"Methode gespeichert: {name}",reservedName:"Dieser Name ist für die integrierte Methode reserviert",methodName:"Methodenname:",
+    confirmDelete:"Methode „{name}“ löschen?",invalidFile:"Ungültige Dateistruktur",imported:"Importiert: {name}",
+    importFailed:"Import fehlgeschlagen: {error}",confirmReset:"Alle gespeicherten Methoden löschen und SOP v4.0 wiederherstellen?",
+    resetDone:"SOP v4.0 wiederhergestellt",panel1:"(1) Ofentemperatur über die Zeit",panel2:"(2) Kovats-Retentionsindex über die Zeit",
+    panel3:"(3) KRI gegenüber der Temperatur (Verlauf)",axisTime:"Zeit (min)",axisTemp:"Temperatur (°C)",
+    axisKri:"KRI",axisElutionTemp:"Temperatur bei Elution (°C)",delayLabel:"Lösungsmittelverzögerung {time} min",
+    c8Label:"C8 / Hexanal (KRI = 800)",kri800:"KRI = 800 (Referenz)"
+  }
+};
+var currentLang = 'en';
+function tr(key, values){
+  var text = UI_TEXT[currentLang][key] || UI_TEXT.en[key] || key;
+  if (values) Object.keys(values).forEach(function(name){
+    text = text.replace('{' + name + '}', values[name]);
+  });
+  return text;
+}
+function setLanguage(lang){
+  currentLang = UI_TEXT[lang] ? lang : 'en';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.title = tr('pageTitle');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    el.textContent = tr(el.getAttribute('data-i18n'));
+  });
+  var selector = document.getElementById('languageSelect');
+  if (selector) selector.value = currentLang;
+  var noScript = document.querySelector('noscript div');
+  if (noScript) noScript.textContent = tr('noscript');
+  if (window.state && state.cfg) {
+    refreshPresetDropdown();
+    drawAll();
+    setPlaying(state.playing);
+  }
+}
+window.setLanguage = setLanguage;
+window.addEventListener('message', function(event){
+  if (event.data && event.data.type === 'uals:setLang') setLanguage(event.data.lang);
+});
+document.getElementById('languageSelect').addEventListener('change', function(event){
+  setLanguage(event.target.value);
+});
+var queryLang = new URLSearchParams(window.location.search).get('lang');
+var savedLang = '';
+try { savedLang = localStorage.getItem('uals-gcms-simulator-language') || ''; } catch(e) {}
+setLanguage(queryLang || savedLang || 'en');
+document.getElementById('languageSelect').addEventListener('change', function(event){
+  try { localStorage.setItem('uals-gcms-simulator-language', event.target.value); } catch(e) {}
+});
+</script>
+
+<script>
+/* ============================================================
+   Early error detector — runs before anything else
+   ============================================================ */
+(function(){
+  function showErr(msg){
+    var b = document.getElementById('errBanner');
+    var m = document.getElementById('errMsg');
+    if (!b || !m) { alert(msg); return; }
+    m.textContent = msg;
+    b.classList.add('show');
+    if (window.console && console.error) console.error(msg);
+  }
+  window.__showErr = showErr;
+  window.onerror = function(msg, src, line, col, err){
+    var detail = msg + '\n  → ' + src + ':' + line + ':' + col;
+    if (err && err.stack) detail += '\n' + err.stack;
+    showErr(detail);
+    return false;
+  };
+  window.addEventListener('unhandledrejection', function(e){
+    showErr('Promise rejection: ' + (e.reason && e.reason.message || e.reason));
+  });
+})();
+
+/* ============================================================
+   Safe storage (localStorage may fail on file://)
+   ============================================================ */
+var MEM = {};
+function lsGet(k){
+  try { return localStorage.getItem(k); } catch(e){ return MEM[k] || null; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); MEM[k] = v; }
+  catch(e){ MEM[k] = v; }
+}
+function lsRemove(k){
+  try { localStorage.removeItem(k); } catch(e){}
+  delete MEM[k];
+}
+
+/* ============================================================
+   SOP v4.0 reference data
+   ============================================================ */
+var SOP_V4 = {
+  name: 'SOP v4.0 (built-in)',
+  oven: { T_init: 50, t_hold1: 2, rate: 4, T_final: 280, t_hold2: 5 },
+  solventDelay: 4.5,
+  injector: 250,
+  split: '1:100',
+  flow: 1.0,
+  alkanes: [
+    {n:8,  rt:4.66},  {n:9,  rt:8.12},  {n:10, rt:12.25}, {n:11, rt:16.33},
+    {n:12, rt:20.15}, {n:13, rt:23.71}, {n:14, rt:27.05}, {n:15, rt:30.19},
+    {n:16, rt:33.16}, {n:17, rt:35.97}, {n:18, rt:38.65}, {n:19, rt:41.19},
+    {n:20, rt:43.62}, {n:21, rt:45.94}, {n:22, rt:48.16}, {n:23, rt:50.29},
+    {n:24, rt:52.34}, {n:25, rt:54.29}, {n:26, rt:56.18}, {n:27, rt:58.01},
+    {n:28, rt:59.77}, {n:29, rt:60.78}, {n:30, rt:61.48}
+  ]
+};
+var LSK      = 'gcms_user_presets_v2';
+var LSK_LAST = 'gcms_last_preset_v2';
+var BUILTIN  = 'SOP v4.0 (built-in)';
+
+/* ============================================================
+   State
+   ============================================================ */
+var state = {
+  cfg: clone(SOP_V4),
+  derived: null,
+  t: 0, playing: true, speed: 1, lastTs: 0,
+  currentPreset: BUILTIN,
+  modified: false
+};
+var panels = {};
+
+/* ============================================================
+   Helpers
+   ============================================================ */
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function $(id){ return document.getElementById(id); }
+function loadUserPresets(){
+  try { return JSON.parse(lsGet(LSK) || '{}') || {}; }
+  catch(e){ return {}; }
+}
+function saveUserPresets(o){ lsSet(LSK, JSON.stringify(o)); }
+
+/* ============================================================
+   Oven model + KRI interpolation
+   ============================================================ */
+function ovenT(t){
+  var o = state.cfg.oven;
+  var rampEnd = o.t_hold1 + (o.T_final - o.T_init) / o.rate;
+  if (t <= o.t_hold1) return o.T_init;
+  if (t <= rampEnd)   return o.T_init + o.rate * (t - o.t_hold1);
+  return o.T_final;
+}
+
+/* Returns {kri, z, z2, dn} or null. Works for any series. */
+function bracket(t){
+  var R = state.derived;
+  if (!R || R.ALKANE_RT.length < 2) return null;
+  var RT = R.ALKANE_RT, K = R.ALKANE_KRI, N = R.ALKANE_N;
+  if (t < RT[0] || t > RT[RT.length - 1]) return null;
+  for (var i = 0; i < RT.length - 1; i++){
+    if (t >= RT[i] && t <= RT[i+1]){
+      var f = (t - RT[i]) / (RT[i+1] - RT[i]);
+      return {
+        kri: K[i] + f * (K[i+1] - K[i]),
+        z:   N[i], z2: N[i+1],
+        dn:  N[i+1] - N[i]
+      };
+    }
+  }
+  return null;
+}
+function kriFromRT(t){
+  var b = bracket(t);
+  return b ? b.kri : NaN;
+}
+
+function niceTicks(min, max, n){
+  if (max <= min) return [min];
+  var rough = (max - min) / n;
+  var mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  var norm = rough / mag, step;
+  if      (norm < 1.5) step = mag;
+  else if (norm < 3)   step = 2 * mag;
+  else if (norm < 7)   step = 5 * mag;
+  else                 step = 10 * mag;
+  var out = [];
+  var first = Math.ceil(min / step) * step;
+  for (var v = first; v <= max + step * 1e-6; v += step) out.push(+v.toFixed(8));
+  return out;
+}
+
+/* ============================================================
+   Validation & recompute
+   ============================================================ */
+function validate(cfg){
+  var o = cfg.oven;
+  if (!(o.rate > 0))           return tr('invalidRamp');
+  if (!(o.T_final > o.T_init)) return tr('invalidFinal');
+  if (!cfg.alkanes || cfg.alkanes.length < 2)
+    return tr('needAlkanes');
+  for (var i = 1; i < cfg.alkanes.length; i++){
+    var a = cfg.alkanes[i-1], b = cfg.alkanes[i];
+    if (!(b.n  > a.n))
+      return tr('carbonOrder', {row:i+1});
+    if (!(b.rt > a.rt))
+      return tr('rtOrder', {row:i+1});
+  }
+  return null;
+}
+
+function recompute(){
+  var st = $('status');
+  var err = validate(state.cfg);
+  if (err){
+    st.className = 'err show';
+    st.textContent = '⚠ ' + err;
+    return false;
+  }
+  st.className = '';
+  st.textContent = '';
+
+  var o = state.cfg.oven;
+  var rampEnd = o.t_hold1 + (o.T_final - o.T_init) / o.rate;
+  var runEnd  = rampEnd + o.t_hold2;
+
+  var NS = [], RT = [], KRI = [];
+  for (var i = 0; i < state.cfg.alkanes.length; i++){
+    var a = state.cfg.alkanes[i];
+    NS.push(a.n); RT.push(a.rt); KRI.push(100 * a.n);
+  }
+
+  var p2y0 = Math.min.apply(null, KRI) - 200;
+  var p2y1 = Math.max.apply(null, KRI) + 200;
+
+  state.derived = {
+    RAMP_END: rampEnd, RUN_END: runEnd,
+    ALKANE_N: NS, ALKANE_RT: RT, ALKANE_KRI: KRI,
+    P1: { xmin: 0, xmax: runEnd,
+          ymin: Math.max(0, o.T_init - 20), ymax: o.T_final + 30 },
+    P2: { xmin: 0, xmax: runEnd, ymin: p2y0, ymax: p2y1 },
+    P3: { xmin: Math.max(0, o.T_init - 10), xmax: o.T_final + 20,
+          ymin: p2y0, ymax: p2y1 }
+  };
+  if (state.t > runEnd) state.t = 0;
+  $('scrub').max = runEnd.toFixed(2);
+  $('infoRun').textContent  = runEnd.toFixed(2);
+  $('infoRamp').textContent = rampEnd.toFixed(2);
+  return true;
+}
+
+/* ============================================================
+   Preset dropdown
+   ============================================================ */
+function refreshPresetDropdown(){
+  var sel = $('preset');
+  var users = loadUserPresets();
+  sel.innerHTML = '';
+  var o0 = document.createElement('option');
+  o0.value = '@SOP'; o0.textContent = tr('builtin');
+  sel.appendChild(o0);
+  var names = Object.keys(users).sort();
+  for (var i = 0; i < names.length; i++){
+    var o = document.createElement('option');
+    o.value = '@U:' + names[i];
+    o.textContent = names[i];
+    sel.appendChild(o);
+  }
+  sel.value = (state.currentPreset === BUILTIN)
+    ? '@SOP' : '@U:' + state.currentPreset;
+  $('btnDelete').disabled = (state.currentPreset === BUILTIN);
+}
+
+function loadPresetById(id){
+  var cfg;
+  if (id === '@SOP'){
+    cfg = clone(SOP_V4);
+    state.currentPreset = BUILTIN;
+  } else if (id.indexOf('@U:') === 0){
+    var name = id.slice(3);
+    var users = loadUserPresets();
+    if (!users[name]) return;
+    cfg = clone(users[name]);
+    state.currentPreset = name;
+  } else return;
+
+  state.cfg = cfg;
+  state.modified = false;
+  updateEditorFields();
+  renderAlkaneTable();
+  recompute();
+  drawAll();
+  refreshBadge();
+  lsSet(LSK_LAST, id);
+}
+
+/* ============================================================
+   Editor — oven fields
+   ============================================================ */
+var FIELD_MAP = {
+  e_Tinit:  ['oven','T_init'],
+  e_hold1:  ['oven','t_hold1'],
+  e_rate:   ['oven','rate'],
+  e_Tfinal: ['oven','T_final'],
+  e_hold2:  ['oven','t_hold2'],
+  e_sd:     ['solventDelay'],
+  e_inj:    ['injector'],
+  e_split:  ['split'],
+  e_flow:   ['flow']
+};
+function updateEditorFields(){
+  for (var id in FIELD_MAP){
+    if (!FIELD_MAP.hasOwnProperty(id)) continue;
+    var path = FIELD_MAP[id];
+    var v = (path.length === 2) ? state.cfg[path[0]][path[1]] : state.cfg[path[0]];
+    $(id).value = v;
+  }
+}
+
+function bindFieldInputs(){
+  Object.keys(FIELD_MAP).forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function(e){
+      var path = FIELD_MAP[id];
+      var v = e.target.value;
+      if (path.length === 2) state.cfg[path[0]][path[1]] = parseFloat(v) || 0;
+      else if (typeof state.cfg[path[0]] === 'number')
+             state.cfg[path[0]] = parseFloat(v) || 0;
+      else   state.cfg[path[0]] = v;
+      markModified();
+      if (recompute()) drawAll();
+    });
+  });
+}
+
+/* ============================================================
+   Alkane table
+   ============================================================ */
+function renderAlkaneTable(){
+  var tb = document.querySelector('#alkaneTable tbody');
+  if (!tb) return;
+  tb.innerHTML = '';
+  var alks = state.cfg.alkanes || [];
+  for (var i = 0; i < alks.length; i++){
+    var a = alks[i];
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="number" data-i="' + i + '" data-f="n"  value="' + a.n  +
+        '" step="1" min="1"></td>' +
+      '<td><input type="number" data-i="' + i + '" data-f="rt" value="' + a.rt +
+        '" step="0.01" min="0"></td>' +
+      '<td><button class="delRow" data-i="' + i + '" title="' + tr('deleteRow') + '" aria-label="' + tr('deleteRow') + '">×</button></td>';
+    tb.appendChild(tr);
+  }
+}
+
+function bindAlkaneTable(){
+  var tbl = $('alkaneTable');
+  if (!tbl) return;
+  tbl.addEventListener('input', function(e){
+    if (e.target.tagName !== 'INPUT') return;
+    var i = parseInt(e.target.getAttribute('data-i'), 10);
+    var f = e.target.getAttribute('data-f');
+    var v = parseFloat(e.target.value);
+    if (isNaN(i) || isNaN(v) || !state.cfg.alkanes[i]) return;
+    state.cfg.alkanes[i][f] = v;
+    markModified();
+    if (recompute()) drawAll();
+  });
+  tbl.addEventListener('click', function(e){
+    if (!e.target.classList.contains('delRow')) return;
+    var i = parseInt(e.target.getAttribute('data-i'), 10);
+    if (isNaN(i)) return;
+    state.cfg.alkanes.splice(i, 1);
+    renderAlkaneTable();
+    markModified();
+    if (recompute()) drawAll();
+  });
+}
+
+/* ============================================================
+   Modified badge
+   ============================================================ */
+function markModified(){ state.modified = true; refreshBadge(); }
+function refreshBadge(){ $('badge').classList.toggle('show', state.modified); }
+
+/* ============================================================
+   Canvas setup
+   ============================================================ */
+function setupCanvas(id){
+  var c = $(id);
+  var dpr = window.devicePixelRatio || 1;
+  var r = c.getBoundingClientRect();
+  c.width  = Math.round(r.width  * dpr);
+  c.height = Math.round(r.height * dpr);
+  var ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  try { ctx.direction = 'ltr'; } catch(e){}
+  return { ctx: ctx, w: r.width, h: r.height };
+}
+function setupAll(){
+  panels.p1 = setupCanvas('c1');
+  panels.p2 = setupCanvas('c2');
+  panels.p3 = setupCanvas('c3');
+}
+
+/* ============================================================
+   Drawing primitives
+   ============================================================ */
+var M = { l: 58, r: 18, t: 34, b: 46 };
+function mapX(x, x0, x1, w){
+  return M.l + (x - x0) / (x1 - x0) * (w - M.l - M.r);
+}
+function mapY(y, y0, y1, h){
+  return h - M.b - (y - y0) / (y1 - y0) * (h - M.t - M.b);
+}
+function drawAxes(ctx, w, h, P, xlabel, ylabel){
+  var xt = niceTicks(P.xmin, P.xmax, 6);
+  var yt = niceTicks(P.ymin, P.ymax, 6);
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(M.l, M.t); ctx.lineTo(M.l, h - M.b);
+  ctx.lineTo(w - M.r, h - M.b);
+  ctx.stroke();
+  ctx.font = '11px system-ui'; ctx.fillStyle = '#475569';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (var i = 0; i < xt.length; i++){
+    var X = mapX(xt[i], P.xmin, P.xmax, w);
+    ctx.beginPath(); ctx.moveTo(X, h - M.b); ctx.lineTo(X, h - M.b + 4); ctx.stroke();
+    ctx.fillText(xt[i], X, h - M.b + 6);
+  }
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (var j = 0; j < yt.length; j++){
+    var Y = mapY(yt[j], P.ymin, P.ymax, h);
+    ctx.beginPath(); ctx.moveTo(M.l, Y); ctx.lineTo(M.l - 4, Y); ctx.stroke();
+    ctx.fillText(yt[j], M.l - 6, Y);
+  }
+  ctx.fillStyle = '#1f2937'; ctx.font = '12px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(xlabel, M.l + (w - M.l - M.r) / 2, h - 10);
+  ctx.save();
+  ctx.translate(15, M.t + (h - M.t - M.b) / 2);
+  ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center';
+  ctx.fillText(ylabel, 0, 0);
+  ctx.restore();
+}
+function drawTitle(ctx, w, text){
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, w / 2, 16);
+}
+function drawMarker(ctx, x, y){
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+  ctx.fillStyle = '#111827'; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+}
+function timeColor(t){
+  var R = state.derived && state.derived.RUN_END ? state.derived.RUN_END : 1;
+  var f = Math.max(0, Math.min(1, t / R));
+  return 'hsl(' + (220 * (1 - f)) + ',78%,46%)';
+}
+
+/* ============================================================
+   Panels
+   ============================================================ */
+function drawPanel1(t){
+  if (!state.derived) return;
+  var p = panels.p1; if (!p) return;
+  var ctx = p.ctx, w = p.w, h = p.h;
+  ctx.clearRect(0, 0, w, h);
+  var P = state.derived.P1, o = state.cfg.oven, R = state.derived;
+  drawTitle(ctx, w, tr('panel1'));
+  ctx.fillStyle = 'rgba(100,116,139,0.10)';
+  var xh = mapX(o.t_hold1, P.xmin, P.xmax, w);
+  ctx.fillRect(mapX(0, P.xmin, P.xmax, w), M.t, xh - M.l, h - M.t - M.b);
+  ctx.fillStyle = 'rgba(249,115,22,0.13)';
+  var xr = mapX(R.RAMP_END, P.xmin, P.xmax, w);
+  var xe = mapX(R.RUN_END,  P.xmin, P.xmax, w);
+  ctx.fillRect(xr, M.t, xe - xr, h - M.t - M.b);
+  drawAxes(ctx, w, h, P, tr('axisTime'), tr('axisTemp'));
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.3; ctx.beginPath();
+  for (var i = 0; i <= 240; i++){
+    var tt = i / 240 * R.RUN_END;
+    var X = mapX(tt, P.xmin, P.xmax, w);
+    var Y = mapY(ovenT(tt), P.ymin, P.ymax, h);
+    if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+  }
+  ctx.stroke();
+  drawMarker(ctx, mapX(t, P.xmin, P.xmax, w),
+                  mapY(ovenT(t), P.ymin, P.ymax, h));
+  ctx.font = '10.5px system-ui'; ctx.textAlign = 'left'; ctx.fillStyle = '#64748b';
+  ctx.fillText(o.T_init + '°C hold',
+               mapX(o.t_hold1 * 0.15, P.xmin, P.xmax, w), M.t + 12);
+  ctx.fillStyle = '#c2410c';
+  ctx.fillText(o.T_final + '°C hold',
+               mapX(R.RAMP_END + 0.3, P.xmin, P.xmax, w), M.t + 12);
+}
+
+function drawPanel2(t){
+  if (!state.derived) return;
+  var p = panels.p2; if (!p) return;
+  var ctx = p.ctx, w = p.w, h = p.h;
+  ctx.clearRect(0, 0, w, h);
+  var P = state.derived.P2, R = state.derived, cfg = state.cfg;
+  var range = R.ALKANE_N[0] + '–' + R.ALKANE_N[R.ALKANE_N.length - 1];
+  drawTitle(ctx, w, tr('panel2') + '  [C' + range + ']');
+  drawAxes(ctx, w, h, P, tr('axisTime'), tr('axisKri'));
+
+  var Xsd = mapX(cfg.solventDelay, P.xmin, P.xmax, w);
+  if (Xsd >= M.l && Xsd <= w - M.r){
+    ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([5,4]); ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(Xsd, M.t); ctx.lineTo(Xsd, h - M.b); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#b45309'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+    ctx.fillText(tr('delayLabel', {time:Number(cfg.solventDelay).toFixed(2)}),
+                 Xsd + 4, M.t + 12);
+  }
+  if (800 >= P.ymin && 800 <= P.ymax){
+    var Y800 = mapY(800, P.ymin, P.ymax, h);
+    ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(M.l, Y800); ctx.lineTo(w - M.r, Y800); ctx.stroke();
+    ctx.setLineDash([]);
+    var hasC8 = R.ALKANE_N.indexOf(8) >= 0;
+    ctx.fillStyle = '#64748b'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+    ctx.fillText(hasC8 ? tr('c8Label') : tr('kri800'),
+                 M.l + 6, Y800 - 5);
+  }
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.3; ctx.beginPath();
+  var started = false;
+  for (var i = 0; i <= 400; i++){
+    var tt = i / 400 * R.RUN_END;
+    var k = kriFromRT(tt);
+    if (isNaN(k)){ started = false; continue; }
+    var X = mapX(tt, P.xmin, P.xmax, w);
+    var Y = mapY(k, P.ymin, P.ymax, h);
+    if (!started){ ctx.moveTo(X, Y); started = true; } else ctx.lineTo(X, Y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#1e40af';
+  for (var j = 0; j < R.ALKANE_RT.length; j++){
+    var Xa = mapX(R.ALKANE_RT[j], P.xmin, P.xmax, w);
+    var Ya = mapY(R.ALKANE_KRI[j], P.ymin, P.ymax, h);
+    if (Xa < M.l || Xa > w - M.r) continue;
+    ctx.beginPath(); ctx.rect(Xa - 2.5, Ya - 2.5, 5, 5); ctx.fill();
+  }
+  var kn = kriFromRT(t);
+  if (!isNaN(kn)) drawMarker(ctx, mapX(t, P.xmin, P.xmax, w),
+                                  mapY(kn, P.ymin, P.ymax, h));
+}
+
+function drawPanel3(t){
+  if (!state.derived) return;
+  var p = panels.p3; if (!p) return;
+  var ctx = p.ctx, w = p.w, h = p.h;
+  ctx.clearRect(0, 0, w, h);
+  var P = state.derived.P3, R = state.derived;
+  drawTitle(ctx, w, tr('panel3'));
+  drawAxes(ctx, w, h, P, tr('axisElutionTemp'), tr('axisKri'));
+  for (var i = 0; i < 500; i++){
+    var tt = i / 500 * R.RUN_END;
+    var k = kriFromRT(tt);
+    if (isNaN(k)) continue;
+    var X = mapX(ovenT(tt), P.xmin, P.xmax, w);
+    var Y = mapY(k, P.ymin, P.ymax, h);
+    ctx.beginPath(); ctx.arc(X, Y, 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = timeColor(tt); ctx.fill();
+  }
+  ctx.fillStyle = '#0f172a';
+  for (var j = 0; j < R.ALKANE_RT.length; j++){
+    var Xa = mapX(ovenT(R.ALKANE_RT[j]), P.xmin, P.xmax, w);
+    var Ya = mapY(R.ALKANE_KRI[j], P.ymin, P.ymax, h);
+    ctx.beginPath();
+    ctx.moveTo(Xa, Ya - 3.5);
+    ctx.lineTo(Xa - 3.5, Ya + 2.5);
+    ctx.lineTo(Xa + 3.5, Ya + 2.5);
+    ctx.closePath(); ctx.fill();
+  }
+  var kn = kriFromRT(t);
+  if (!isNaN(kn))
+    drawMarker(ctx, mapX(ovenT(t), P.xmin, P.xmax, w),
+                    mapY(kn, P.ymin, P.ymax, h));
+  var cbW = 90, cbH = 8, cbX = w - M.r - cbW, cbY = h - 20;
+  var g = ctx.createLinearGradient(cbX, 0, cbX + cbW, 0);
+  for (var m = 0; m <= 10; m++) g.addColorStop(m / 10, timeColor(m / 10 * R.RUN_END));
+  ctx.fillStyle = g; ctx.fillRect(cbX, cbY, cbW, cbH);
+  ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(cbX, cbY, cbW, cbH);
+  ctx.fillStyle = '#64748b'; ctx.font = '9px system-ui';
+  ctx.textAlign = 'left';  ctx.fillText('0', cbX, cbY - 3);
+  ctx.textAlign = 'right'; ctx.fillText(R.RUN_END.toFixed(1) + ' min', cbX + cbW, cbY - 3);
+}
+
+/* ============================================================
+   Draw all + readouts
+   ============================================================ */
+function drawAll(){
+  if (!panels.p1 || !panels.p2 || !panels.p3) return;
+  if (!state.derived) return;
+  var t = state.t;
+  drawPanel1(t); drawPanel2(t); drawPanel3(t);
+  var T = ovenT(t), b = bracket(t);
+  $('vT').textContent    = t.toFixed(2) + ' min';
+  $('vTemp').textContent = T.toFixed(1) + ' °C';
+  $('vKRI').textContent  = b ? b.kri.toFixed(0) : '—';
+  $('vPair').textContent = b
+    ? 'C' + b.z + ' ↔ C' + b.z2 + '  (Δn=' + b.dn + ')'
+    : '—';
+  $('scrubVal').textContent = t.toFixed(2);
+  if (document.activeElement !== $('scrub'))
+    $('scrub').value = t;
+}
+
+/* ============================================================
+   Animation loop
+   ============================================================ */
+function loop(ts){
+  try {
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = Math.min((ts - state.lastTs) / 1000, 0.1);
+    state.lastTs = ts;
+    var R = state.derived;
+    if (state.playing && R){
+      var factor = R.RUN_END / 30;
+      state.t += dt * state.speed * factor;
+      if (state.t >= R.RUN_END) state.t = state.t % R.RUN_END;
+    }
+    drawAll();
+  } catch(e){
+    if (window.__showErr) window.__showErr('loop: ' + e.message);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ============================================================
+   Playback controls
+   ============================================================ */
+function setPlaying(p){
+  state.playing = p;
+  $('btnPlay').textContent = p ? tr('pause') : tr('play');
+  $('btnPlay').classList.toggle('primary', !p);
+}
+
+/* ============================================================
+   Method toolbar handlers
+   ============================================================ */
+function bindPresetButtons(){
+  $('preset').addEventListener('change', function(e){
+    loadPresetById(e.target.value);
+  });
+
+  $('btnSaveAs').addEventListener('click', function(){
+    var def = (state.currentPreset === BUILTIN) ? tr('method') : state.currentPreset;
+    var name = prompt(tr('methodName'), def);
+    if (!name) return;
+    if (name === BUILTIN) return alert(tr('reservedName'));
+    var users = loadUserPresets();
+    var cfg = clone(state.cfg); cfg.name = name;
+    users[name] = cfg;
+    saveUserPresets(users);
+    state.currentPreset = name;
+    state.modified = false;
+    refreshPresetDropdown();
+    refreshBadge();
+    alert(tr('savedPreset', {name:name}));
+  });
+
+  $('btnDelete').addEventListener('click', function(){
+    if (state.currentPreset === BUILTIN) return;
+    if (!confirm(tr('confirmDelete', {name:state.currentPreset}))) return;
+    var users = loadUserPresets();
+    delete users[state.currentPreset];
+    saveUserPresets(users);
+    loadPresetById('@SOP');
+  });
+
+  $('btnExport').addEventListener('click', function(){
+    var data = clone(state.cfg);
+    data.name = state.currentPreset;
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.currentPreset.replace(/[^\w\-]+/g, '_') || 'gcms_method') + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  $('importFile').addEventListener('change', function(e){
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var d = JSON.parse(r.result);
+        if (!d.oven || !d.alkanes) throw new Error(tr('invalidFile'));
+        state.cfg = {
+          name: d.name || 'imported',
+          oven: d.oven,
+          solventDelay: +d.solventDelay || 0,
+          injector:    +d.injector || 0,
+          split: d.split || '',
+          flow:  +d.flow || 0,
+          alkanes: d.alkanes.map(function(a){ return {n: +a.n, rt: +a.rt}; })
+        };
+        state.currentPreset = d.name || 'imported';
+        state.modified = true;
+        updateEditorFields();
+        renderAlkaneTable();
+        refreshBadge();
+        if (recompute()) drawAll();
+        alert(tr('imported', {name:state.currentPreset}));
+      } catch(err){ alert(tr('importFailed', {error:err.message})); }
+    };
+    r.readAsText(f);
+    e.target.value = '';
+  });
+
+  $('btnResetAll').addEventListener('click', function(){
+    if (!confirm(tr('confirmReset'))) return;
+    try { lsRemove(LSK); lsRemove(LSK_LAST); } catch(e){}
+    state.currentPreset = BUILTIN;
+    refreshPresetDropdown();
+    loadPresetById('@SOP');
+    alert(tr('resetDone'));
+  });
+}
+
+function bindPlayback(){
+  $('btnPlay').addEventListener('click', function(){ setPlaying(!state.playing); });
+  $('btnReset').addEventListener('click', function(){ state.t = 0; setPlaying(true); });
+  $('speed').addEventListener('input', function(){
+    state.speed = parseFloat($('speed').value);
+    $('speedVal').textContent = state.speed.toFixed(2) + '×';
+  });
+  $('scrub').addEventListener('input', function(){
+    state.t = parseFloat($('scrub').value);
+    setPlaying(false);
+  });
+}
+
+/* ============================================================
+   Safe boot
+   ============================================================ */
+function init(){
+  try {
+    bindPresetButtons();
+    bindPlayback();
+    bindFieldInputs();
+    bindAlkaneTable();
+
+    var last = null;
+    try { last = lsGet(LSK_LAST); } catch(e){}
+    if (last && last !== '@SOP' && last.indexOf('@U:') === 0){
+      var name = last.slice(3);
+      var users = loadUserPresets();
+      if (users[name]) loadPresetById(last);
+      else            loadPresetById('@SOP');
+    } else {
+      loadPresetById('@SOP');
+    }
+
+    refreshPresetDropdown();
+    setupAll();
+    requestAnimationFrame(loop);
+
+    if (window.console && console.log)
+      console.log('✅ GC-MS Method Editor v2.1 (English) — loaded successfully');
+  } catch(e){
+    if (window.__showErr)
+      window.__showErr('init: ' + e.message + '\n' + (e.stack || ''));
+  }
+}
+
+if (document.readyState === 'loading')
+  document.addEventListener('DOMContentLoaded', init);
+else
+  init();
+</script>
+</body>
+</html>

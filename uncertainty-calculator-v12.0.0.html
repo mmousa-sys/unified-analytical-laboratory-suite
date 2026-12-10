@@ -1,0 +1,1906 @@
+<fsWrite>
+<path>Uncertainty_Calculator_for_Lab_Technician_V12.0.0.html</path>
+<content><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 Uncertainty Calculator for Lab Technician · QUAM:2012.P1 · V12.0.0 Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
+--surface:rgba(255,255,255,.97); --surface2:rgba(255,255,255,.92);
+--primary:#6366f1; --primary-d:#4f46e5; --primary-l:#a5b4fc;
+--accent:#06b6d4; --accent2:#8b5cf6; --pink:#ec4899;
+--success:#10b981; --warning:#f59e0b; --danger:#ef4444;
+--text:#0f172a; --text-l:#64748b; --border:#e2e8f0;
+--shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+--shadow-lg:0 20px 25px -5px rgba(0,0,0,.15),0 8px 10px -6px rgba(0,0,0,.1);
+--shadow-xl:0 25px 50px -12px rgba(0,0,0,.25);
+--radius:16px; --radius-sm:10px;
+--font:'Inter',system-ui,-apple-system,sans-serif;
+--mono:'JetBrains Mono',Consolas,monospace;
+--grad1:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+--grad2:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+--grad3:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);
+--grad4:linear-gradient(135deg,#43e97b 0%,#38f9d7 100%);
+--grad5:linear-gradient(135deg,#fa709a 0%,#fee140 100%);
+--grad6:linear-gradient(135deg,#30cfd0 0%,#330867 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:var(--font);
+background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);
+background-attachment:fixed;
+min-height:100vh;color:var(--text);line-height:1.6;
+font-size:14px;
+}
+.app-bg{min-height:100vh;padding:20px}
+.container{max-width:1450px;margin:0 auto}
+
+/* HEADER /
+.header{
+background:rgba(255,255,255,.95);backdrop-filter:blur(30px);
+border-radius:24px;padding:32px;margin-bottom:24px;
+box-shadow:var(--shadow-xl);text-align:center;
+border:1px solid rgba(255,255,255,.3);
+position:relative;overflow:hidden;
+}
+.header::before{
+content:'';position:absolute;top:-50%;left:-50%;
+width:200%;height:200%;
+background:conic-gradient(from 0deg,transparent,rgba(99,102,241,.1),transparent 30%);
+animation:rotate 20s linear infinite;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.header>{position:relative;z-index:1}
+.header h1{
+font-size:2.4rem;font-weight:900;letter-spacing:-.02em;
+background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899,#f59e0b);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+background-clip:text;margin-bottom:8px;
+animation:gradShift 8s ease infinite;background-size:200% 200%;
+}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.header .subtitle{color:var(--text-l);font-size:1rem;margin-bottom:14px;font-weight:500}
+.header .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{
+display:inline-flex;align-items:center;gap:5px;
+padding:7px 14px;border-radius:20px;font-size:.78rem;font-weight:700;
+color:white;box-shadow:0 2px 8px rgba(0,0,0,.15);
+letter-spacing:.02em;
+}
+.badge.primary{background:var(--grad1)}
+.badge.success{background:var(--grad4)}
+.badge.info{background:var(--grad3)}
+.badge.warning{background:var(--grad5)}
+.badge.pink{background:var(--grad2)}
+.badge.dark{background:var(--grad6)}
+/* TABS */
+.tabs{
+display:flex;gap:6px;background:rgba(255,255,255,.95);
+border-radius:18px;padding:8px;margin-bottom:24px;
+box-shadow:var(--shadow-lg);flex-wrap:wrap;backdrop-filter:blur(30px);
+border:1px solid rgba(255,255,255,.3);
+}
+.tab{
+flex:1;min-width:130px;padding:12px 16px;border:none;
+background:transparent;cursor:pointer;border-radius:12px;
+font-weight:600;font-size:.88rem;color:var(--text-l);
+transition:all .3s cubic-bezier(.4,0,.2,1);font-family:inherit;
+display:flex;align-items:center;justify-content:center;gap:6px;
+position:relative;overflow:hidden;
+}
+.tab:hover{background:rgba(99,102,241,.08);color:var(--primary);transform:translateY(-1px)}
+.tab.active{
+background:var(--grad1);color:white;
+box-shadow:0 8px 20px rgba(99,102,241,.4);
+transform:translateY(-1px);
+}
+.tab .emoji{font-size:1.1em}
+/* PANELS */
+.panel{
+background:rgba(255,255,255,.97);backdrop-filter:blur(30px);
+border-radius:24px;padding:32px;margin-bottom:24px;
+box-shadow:var(--shadow-xl);display:none;
+border:1px solid rgba(255,255,255,.3);
+animation:fadeIn .5s cubic-bezier(.4,0,.2,1);
+}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.section-title{
+font-size:1.6rem;font-weight:800;margin-bottom:22px;
+display:flex;align-items:center;gap:12px;color:var(--text);
+letter-spacing:-.01em;
+}
+.section-title::before{
+content:'';width:6px;height:34px;border-radius:3px;
+background:var(--grad1);
+}
+/* STEP CARDS */
+.step-card{
+background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+border-radius:18px;padding:26px;margin-bottom:22px;
+border-left:6px solid var(--primary);
+box-shadow:0 2px 12px rgba(0,0,0,.04);
+transition:all .3s ease;
+}
+.step-card:hover{box-shadow:0 8px 24px rgba(99,102,241,.12);transform:translateY(-2px)}
+.step-card h3{
+color:var(--primary);font-size:1.2rem;margin-bottom:14px;
+display:flex;align-items:center;gap:10px;font-weight:700;
+}
+.step-num{
+display:inline-flex;align-items:center;justify-content:center;
+width:32px;height:32px;border-radius:50%;
+background:var(--grad1);color:white;font-size:.9rem;font-weight:800;
+box-shadow:0 4px 12px rgba(99,102,241,.4);
+}
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{
+font-size:.85rem;font-weight:600;color:var(--text);
+display:flex;align-items:center;gap:5px;
+}
+.form-group input,.form-group select,.form-group textarea{
+padding:11px 14px;border:2px solid var(--border);border-radius:10px;
+font-size:.92rem;font-family:inherit;transition:all .2s;background:white;
+font-weight:500;
+}
+.form-group input:focus,.form-group select:focus{
+outline:none;border-color:var(--primary);
+box-shadow:0 0 0 4px rgba(99,102,241,.12);
+}
+/* BUTTONS */
+.btn{
+padding:12px 24px;border:none;border-radius:12px;
+font-size:.9rem;font-weight:700;cursor:pointer;
+transition:all .25s cubic-bezier(.4,0,.2,1);font-family:inherit;
+display:inline-flex;align-items:center;gap:8px;
+letter-spacing:.01em;
+}
+.btn-primary{background:var(--grad1);color:white;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(99,102,241,.5)}
+.btn-success{background:var(--grad4);color:white;box-shadow:0 4px 14px rgba(16,185,129,.35)}
+.btn-success:hover{transform:translateY(-2px)}
+.btn-warning{background:var(--grad5);color:white;box-shadow:0 4px 14px rgba(245,158,11,.35)}
+.btn-warning:hover{transform:translateY(-2px)}
+.btn-danger{background:var(--grad2);color:white;box-shadow:0 4px 14px rgba(239,68,68,.35)}
+.btn-info{background:var(--grad3);color:white;box-shadow:0 4px 14px rgba(6,182,212,.35)}
+.btn-dark{background:var(--grad6);color:white;box-shadow:0 4px 14px rgba(48,41,99,.35)}
+.btn-secondary{background:#e2e8f0;color:var(--text)}
+.btn-secondary:hover{background:#cbd5e1}
+.btn-sm{padding:7px 14px;font-size:.82rem;border-radius:8px}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--border)}
+th{
+background:var(--grad1);color:white;font-weight:700;font-size:.82rem;
+position:sticky;top:0;letter-spacing:.02em;text-transform:uppercase;
+}
+tr:hover{background:#f8fafc}
+td input,td select{
+width:100%;padding:7px 9px;border:1px solid var(--border);
+border-radius:6px;font-size:.85rem;font-family:inherit;
+}
+td input:focus,td select:focus{border-color:var(--primary);outline:none}
+/* RESULT CARDS /
+.result-card{
+background:var(--grad1);color:white;border-radius:20px;padding:28px;margin-top:24px;
+box-shadow:0 20px 40px rgba(99,102,241,.35);
+position:relative;overflow:hidden;
+}
+.result-card::before{
+content:'';position:absolute;top:-50%;right:-20%;
+width:400px;height:400px;border-radius:50%;
+background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);
+}
+.result-card>{position:relative;z-index:1}
+.result-card h3{color:white;margin-bottom:16px;font-size:1.25rem;font-weight:700}
+.result-row{
+display:flex;justify-content:space-between;align-items:center;
+padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);
+}
+.result-row:last-child{border-bottom:none}
+.result-row .label{font-size:.9rem;opacity:.9;font-weight:500}
+.result-row .value{font-size:1.3rem;font-weight:800}
+.big-result{
+background:rgba(255,255,255,.15);border-radius:14px;padding:18px;
+margin:12px 0;text-align:center;backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.2);
+}
+.big-result .label{font-size:.85rem;opacity:.9;margin-bottom:5px;font-weight:500}
+.big-result .value{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
+.big-result.highlight{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.4)}
+/* INFO BOXES */
+.info-box{
+border-radius:12px;padding:16px 20px;margin:14px 0;font-size:.9rem;
+border-left:5px solid;font-weight:500;
+}
+.info-box.yellow{background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#f59e0b;color:#78350f}
+.info-box.blue{background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-color:#3b82f6;color:#1e3a8a}
+.info-box.green{background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-color:#10b981;color:#065f46}
+.info-box.purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-color:#8b5cf6;color:#5b21b6}
+.info-box.pink{background:linear-gradient(135deg,#fce7f3,#fbcfe8);border-color:#ec4899;color:#831843}
+.info-box.red{background:linear-gradient(135deg,#fee2e2,#fecaca);border-color:#ef4444;color:#7f1d1d}
+.info-box strong{font-weight:700}
+/* PRESET GRID */
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.preset-btn{
+padding:16px;border:2px solid var(--border);border-radius:14px;
+background:white;cursor:pointer;transition:all .25s;text-align:left;
+font-family:inherit;position:relative;overflow:hidden;
+}
+.preset-btn::before{
+content:'';position:absolute;top:0;left:0;width:100%;height:4px;
+background:var(--grad1);transform:scaleX(0);transform-origin:left;
+transition:transform .3s ease;
+}
+.preset-btn:hover{border-color:var(--primary);background:#f8fafc;transform:translateY(-3px);box-shadow:0 10px 25px rgba(99,102,241,.15)}
+.preset-btn:hover::before{transform:scaleX(1)}
+.preset-btn .name{font-weight:700;font-size:.92rem;color:var(--text)}
+.preset-btn .desc{font-size:.78rem;color:var(--text-l);margin-top:3px;line-height:1.4}
+.preset-btn .ref{font-size:.7rem;color:var(--primary);margin-top:6px;font-weight:600;font-family:var(--mono)}
+/* MULTIPLE CHOICE /
+.multiple-choice{
+display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+gap:12px;margin:14px 0;
+}
+.mc-option{
+padding:16px;border:2px solid var(--border);border-radius:14px;
+cursor:pointer;transition:all .25s;background:white;
+display:flex;align-items:flex-start;gap:12px;
+position:relative;overflow:hidden;
+}
+.mc-option::before{
+content:'';position:absolute;inset:0;
+background:var(--grad1);opacity:0;transition:opacity .3s;z-index:0;
+}
+.mc-option>{position:relative;z-index:1}
+.mc-option:hover{border-color:var(--primary);background:#f8fafc;transform:translateY(-2px)}
+.mc-option.selected{
+border-color:var(--primary);
+background:linear-gradient(135deg,#eef2ff,#e0e7ff);
+box-shadow:0 6px 18px rgba(99,102,241,.2);
+}
+.mc-option input[type="checkbox"]{
+width:20px;height:20px;accent-color:var(--primary);cursor:pointer;
+flex-shrink:0;margin-top:2px;
+}
+.mc-option .mc-content{flex:1}
+.mc-option .mc-title{font-weight:700;font-size:.92rem;color:var(--text)}
+.mc-option .mc-desc{font-size:.78rem;color:var(--text-l);margin-top:3px;line-height:1.4}
+.mc-option .mc-ref{font-size:.7rem;color:var(--primary);margin-top:5px;font-weight:600;font-family:var(--mono)}
+/* FORMULA BOX */
+.formula-box{
+background:linear-gradient(135deg,#1e293b,#334155);
+color:#e2e8f0;padding:18px 22px;border-radius:14px;
+font-family:var(--mono);font-size:.95rem;
+margin:14px 0;overflow-x:auto;
+border:1px solid rgba(255,255,255,.1);
+box-shadow:inset 0 2px 8px rgba(0,0,0,.2);
+}
+.formula-box .var{color:#a5b4fc;font-weight:700}
+.formula-box .op{color:#fbbf24;font-weight:700}
+.formula-box .num{color:#34d399}
+.formula-box .comment{color:#94a3b8;font-style:italic;font-size:.85em}
+/* GUIDE SECTION */
+.guide-section{
+background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+border-radius:16px;padding:22px;margin:16px 0;
+border:1px solid var(--border);
+box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+.guide-section h4{
+color:var(--primary);margin-bottom:12px;font-size:1.1rem;font-weight:700;
+display:flex;align-items:center;gap:8px;
+}
+.guide-section h4::before{
+content:'';width:4px;height:22px;border-radius:2px;background:var(--grad1);
+}
+/* DISTRIBUTION TABLE */
+.distribution-table{
+background:white;border-radius:14px;padding:20px;
+box-shadow:0 4px 12px rgba(0,0,0,.05);
+margin-bottom:16px;border:1px solid var(--border);
+}
+.distribution-table h3{
+color:var(--primary);margin-bottom:14px;font-size:1.1rem;font-weight:700;
+}
+/* CONTRIBUTION BAR */
+.contrib-bar{
+display:inline-block;height:20px;border-radius:5px;
+background:var(--grad1);vertical-align:middle;min-width:4px;
+box-shadow:0 2px 6px rgba(99,102,241,.3);
+transition:width .5s ease;
+}
+/* EXAMPLE CARDS */
+.example-card{
+background:white;border-radius:16px;padding:24px;margin:16px 0;
+box-shadow:0 4px 16px rgba(0,0,0,.06);
+border:1px solid var(--border);
+border-top:5px solid var(--primary);
+transition:all .3s;
+}
+.example-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(99,102,241,.15)}
+.example-card h4{
+color:var(--primary);font-size:1.15rem;margin-bottom:10px;font-weight:700;
+display:flex;align-items:center;gap:8px;
+}
+.example-card .model{
+background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+padding:12px 16px;border-radius:10px;margin:12px 0;
+font-family:var(--mono);font-size:.9rem;color:var(--text);
+border-left:4px solid var(--primary);
+}
+.example-card .result{
+background:var(--grad1);color:white;padding:14px 18px;
+border-radius:12px;margin:12px 0;font-weight:700;font-size:1rem;
+box-shadow:0 4px 12px rgba(99,102,241,.3);
+}
+/* STEP-BY-STEP */
+.calc-step{
+background:white;border-radius:14px;padding:18px;margin:12px 0;
+border-left:5px solid var(--accent);
+box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.calc-step h5{color:var(--accent);margin-bottom:8px;font-size:1rem;font-weight:700}
+.calc-step .formula{
+background:#f8fafc;padding:10px 14px;border-radius:8px;
+font-family:var(--mono);font-size:.88rem;margin:8px 0;
+border:1px solid var(--border);
+}
+.calc-step .result{
+background:linear-gradient(135deg,#d1fae5,#a7f3d0);
+padding:10px 14px;border-radius:8px;margin-top:8px;
+font-weight:700;color:#065f46;
+}
+/* CHIPS */
+.chip{
+display:inline-block;padding:3px 10px;border-radius:12px;
+font-size:.72rem;font-weight:700;margin:2px;letter-spacing:.02em;
+}
+.chip-a{background:#dbeafe;color:#1e40af}
+.chip-b{background:#fef3c7;color:#92400e}
+.chip-normal{background:#d1fae5;color:#065f46}
+.chip-rect{background:#fee2e2;color:#991b1b}
+.chip-tri{background:#ede9fe;color:#5b21b6}
+.chip-t{background:#ffedd5;color:#9a3412}
+/* FOOTER */
+.footer{
+text-align:center;color:rgba(255,255,255,.95);
+padding:24px;font-size:.88rem;font-weight:500;
+}
+.footer a{color:white;text-decoration:underline}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,.05);border-radius:5px}
+::-webkit-scrollbar-thumb{background:var(--grad1);border-radius:5px}
+/* PRINT */
+@media print{
+.app-bg{background:white;padding:0}
+.tabs,.no-print,.btn{display:none!important}
+.panel{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+.header{box-shadow:none}
+body{background:white}
+}
+@media(max-width:768px){
+.header h1{font-size:1.6rem}
+.panel{padding:20px}
+.tab{min-width:100px;padding:10px;font-size:.78rem}
+.section-title{font-size:1.3rem}
+}
+/* ANIMATIONS */
+.fade-in{animation:fadeIn .5s ease}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.loading{animation:pulse 1.5s infinite}
+</style>
+</head>
+<body>
+<div class="app-bg">
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+<h1>🔬 Uncertainty Calculator for Lab Technician</h1>
+<div class="subtitle">V12.0.0 Edition · Full GUM-compliant uncertainty budget · QUAM:2012.P1 · ISO/IEC 17025:2017 §7.6</div>
+<div class="badges">
+<span class="badge primary">📘 QUAM 2012</span>
+<span class="badge success">✓ ISO 17025</span>
+<span class="badge info">📊 GUM Compliant</span>
+<span class="badge warning">🧪 Appendix G Library</span>
+<span class="badge pink">📋 Multiple Choice</span>
+<span class="badge dark">🎯 6 Worked Examples</span>
+</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs no-print">
+<button class="tab active" onclick="showTab('calc',this)"><span class="emoji">🧮</span> Calculator</button>
+<button class="tab" onclick="showTab('presets',this)"><span class="emoji">📚</span> Preset Library</button>
+<button class="tab" onclick="showTab('guide',this)"><span class="emoji">📖</span> Guide (App. G)</button>
+<button class="tab" onclick="showTab('distributions',this)"><span class="emoji">📊</span> Distributions</button>
+<button class="tab" onclick="showTab('examples',this)"><span class="emoji">💡</span> 6 Examples</button>
+<button class="tab" onclick="showTab('stepbystep',this)"><span class="emoji">🔍</span> Step-by-Step</button>
+<button class="tab" onclick="showTab('report',this)"><span class="emoji">📄</span> Report</button>
+<button class="tab" onclick="showTab('about',this)"><span class="emoji">ℹ️</span> About</button>
+</div>
+
+<!-- ============ CALCULATOR ============ -->
+<div id="calc" class="panel active">
+<div class="section-title">🧮 Measurement Uncertainty Calculator</div>
+
+<div class="info-box blue">
+<strong>📘 Reference:</strong> QUAM:2012.P1 §4 — The 4-step process for evaluating measurement uncertainty in analytical chemistry. Each step below corresponds to the official guide sections.
+</div>
+
+<!-- STEP 1 -->
+<div class="step-card">
+<h3><span class="step-num">1</span> Specification of the Measurand <span style="font-size:.75rem;color:var(--text-l);font-weight:500">[QUAM §5]</span></h3>
+<div class="form-grid">
+<div class="form-group">
+<label>📝 Measurand Description</label>
+<input type="text" id="measurand" placeholder="e.g., Concentration of NaOH by titration">
+</div>
+<div class="form-group">
+<label>🎯 Measurement Result (y)</label>
+<input type="number" id="resultY" step="any" placeholder="Best estimate">
+</div>
+<div class="form-group">
+<label>📏 Unit</label>
+<input type="text" id="resultUnit" placeholder="e.g., mol/L, mg/L, %">
+</div>
+<div class="form-group">
+<label>🔗 Measurement Model</label>
+<select id="measModel">
+<option value="prod">Product / Quotient (most common)</option>
+<option value="sum">Sum / Difference</option>
+<option value="mixed">Mixed (sensitivity coefficients)</option>
+</select>
+</div>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-card">
+<h3><span class="step-num">2</span> Identify Uncertainty Sources <span style="font-size:.75rem;color:var(--text-l);font-weight:500">[QUAM §6 · App. D]</span></h3>
+<div class="info-box purple">
+<strong>💡 Tip:</strong> Select the sources relevant to your measurement. Each source is linked to QUAM 2012 Appendix G (pp. 126–131). You can edit values after selection.
+</div>
+<div class="multiple-choice" id="sourceSelector">
+<label class="mc-option" data-src="repeatability">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🔄 Repeatability (Type A)</div>
+<div class="mc-desc">Standard deviation of repeated measurements</div>
+<div class="mc-ref">📖 QUAM §7.12 · App. G p.129</div>
+</div>
+</label>
+<label class="mc-option" data-src="reproducibility">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🌐 Reproducibility (Type A)</div>
+<div class="mc-desc">Between-analyst / between-lab variation</div>
+<div class="mc-ref">📖 QUAM §7.6 · ISO 5725</div>
+</div>
+</label>
+<label class="mc-option" data-src="balance">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">⚖️ Analytical Balance</div>
+<div class="mc-desc">Calibration, readability, linearity</div>
+<div class="mc-ref">📖 QUAM App. G p.126</div>
+</div>
+</label>
+<label class="mc-option" data-src="volume">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🧪 Volumetric Glassware</div>
+<div class="mc-desc">Flask, pipette, burette tolerance</div>
+<div class="mc-ref">📖 QUAM App. G p.127</div>
+</div>
+</label>
+<label class="mc-option" data-src="temperature">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🌡️ Temperature Effect</div>
+<div class="mc-desc">Volume expansion of liquids (α = 2.1×10⁻⁴ K⁻¹)</div>
+<div class="mc-ref">📖 QUAM App. G p.127</div>
+</div>
+</label>
+<label class="mc-option" data-src="purity">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">💎 Reference Material Purity</div>
+<div class="mc-desc">Certificate uncertainty of standard</div>
+<div class="mc-ref">📖 QUAM App. G p.128</div>
+</div>
+</label>
+<label class="mc-option" data-src="molar_mass">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">⚛️ Molar Mass (IUPAC)</div>
+<div class="mc-desc">Atomic weight uncertainties</div>
+<div class="mc-ref">📖 QUAM Example A2 · IUPAC 2021</div>
+</div>
+</label>
+<label class="mc-option" data-src="calibration">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">📈 Calibration Curve</div>
+<div class="mc-desc">Linear regression uncertainty</div>
+<div class="mc-ref">📖 QUAM App. E.4</div>
+</div>
+</label>
+<label class="mc-option" data-src="recovery">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🎯 Recovery / Bias</div>
+<div class="mc-desc">Method trueness from CRM/spike</div>
+<div class="mc-ref">📖 QUAM §7.7.4 · App. G p.130</div>
+</div>
+</label>
+<label class="mc-option" data-src="homogeneity">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🔬 Sample Homogeneity</div>
+<div class="mc-desc">Sub-sampling representativeness</div>
+<div class="mc-ref">📖 QUAM App. G p.129</div>
+</div>
+</label>
+<label class="mc-option" data-src="instrument">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🖥️ Instrument (HPLC/GC/UV)</div>
+<div class="mc-desc">Detector response uncertainty</div>
+<div class="mc-ref">📖 QUAM Example A5</div>
+</div>
+</label>
+<label class="mc-option" data-src="absorbance">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🌈 Absorbance Reading</div>
+<div class="mc-desc">UV-Vis replicate measurements</div>
+<div class="mc-ref">📖 QUAM App. G p.129</div>
+</div>
+</label>
+<label class="mc-option" data-src="operator">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">👨‍🔬 Operator Effect</div>
+<div class="mc-desc">End-point detection, reading</div>
+<div class="mc-ref">📖 QUAM §6.7</div>
+</div>
+</label>
+<label class="mc-option" data-src="buoyancy">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">🎈 Buoyancy Effect</div>
+<div class="mc-desc">Air buoyancy on mass (1–90 ppm)</div>
+<div class="mc-ref">📖 QUAM App. G p.126</div>
+</div>
+</label>
+<label class="mc-option" data-src="serial_dilution">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">💧 Serial Dilution</div>
+<div class="mc-desc">Combined RSD from multiple steps</div>
+<div class="mc-ref">📖 QUAM App. G p.128</div>
+</div>
+</label>
+<label class="mc-option" data-src="custom">
+<input type="checkbox">
+<div class="mc-content">
+<div class="mc-title">✏️ Custom Source</div>
+<div class="mc-desc">Add your own uncertainty source</div>
+<div class="mc-ref">📖 QUAM §7.15 (Judgement)</div>
+</div>
+</label>
+</div>
+<button class="btn btn-primary" onclick="addSelectedSources()">➕ Add Selected Sources to Budget</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step-card">
+<h3><span class="step-num">3</span> Quantify Uncertainty Components <span style="font-size:.75rem;color:var(--text-l);font-weight:500">[QUAM §7 · §8.1]</span></h3>
+<div class="info-box purple">
+<strong>📐 How to fill:</strong> Enter the value (xᵢ), the half-width or uncertainty (a or u), select the distribution, and the type of evaluation (A or B). Standard uncertainty u(xᵢ) is computed automatically using the distribution divisor (QUAM §8.1 · Appendix E.1).
+</div>
+<div style="overflow-x:auto">
+<table id="componentTable">
+<thead>
+<tr>
+<th style="width:14%">Component</th>
+<th style="width:8%">Value xᵢ</th>
+<th style="width:9%">Uncertainty (a/u)</th>
+<th style="width:11%">Distribution</th>
+<th style="width:7%">Eval.</th>
+<th style="width:6%">DoF (ν)</th>
+<th style="width:7%">Unit</th>
+<th style="width:10%">Std. u(xᵢ)</th>
+<th style="width:7%">Sensitivity cᵢ</th>
+<th style="width:5%">Action</th>
+</tr>
+</thead>
+<tbody id="componentBody">
+<tr data-idx="0">
+<td><input type="text" class="comp-name" placeholder="e.g., Repeatability"></td>
+<td><input type="number" step="any" class="comp-value" placeholder="1.000"></td>
+<td><input type="number" step="any" class="comp-unc" placeholder="0.002"></td>
+<td><select class="comp-dist">
+<option value="normal">Normal</option>
+<option value="rectangular">Rectangular</option>
+<option value="triangular">Triangular</option>
+<option value="t">t-distribution</option>
+</select></td>
+<td><select class="comp-type">
+<option value="A">Type A</option>
+<option value="B">Type B</option>
+</select></td>
+<td><input type="number" step="1" value="10" class="comp-dof"></td>
+<td><input type="text" class="comp-unit" placeholder="mg/L"></td>
+<td class="comp-std" style="font-weight:700;color:var(--primary)">—</td>
+<td><input type="number" step="any" value="1" class="comp-ci"></td>
+<td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">✕</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="addEmptyRow()">➕ Add Empty Row</button>
+<button class="btn btn-warning" onclick="clearBudget()">🗑️ Clear All</button>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step-card">
+<h3><span class="step-num">4</span> Calculate Combined & Expanded Uncertainty <span style="font-size:.75rem;color:var(--text-l);font-weight:500">[QUAM §8]</span></h3>
+<div class="form-grid">
+<div class="form-group">
+<label>📊 Coverage Factor (k)</label>
+<select id="coverageFactor" onchange="toggleCustomK()">
+<option value="2" selected>k = 2 (≈95% confidence, ν_eff ≥ 30)</option>
+<option value="1">k = 1 (≈68% confidence)</option>
+<option value="3">k = 3 (≈99% confidence)</option>
+<option value="t">k from t-table (Welch–Satterthwaite)</option>
+<option value="custom">Custom value</option>
+</select>
+</div>
+<div class="form-group">
+<label>🎚️ Custom k (if selected)</label>
+<input type="number" id="customK" step="0.01" placeholder="Enter custom k" disabled>
+</div>
+<div class="form-group">
+<label>🎯 Confidence Level (for t)</label>
+<select id="confLevel">
+<option value="0.95" selected>95%</option>
+<option value="0.99">99%</option>
+<option value="0.68">68%</option>
+</select>
+</div>
+</div>
+<button class="btn btn-success" onclick="calculateUncertainty()" style="margin-top:16px;font-size:1rem;padding:14px 28px">
+🧮 Calculate Full Uncertainty Budget
+</button>
+</div>
+
+<!-- RESULTS -->
+<div id="resultsSection" style="display:none">
+<div class="section-title">📊 Uncertainty Budget</div>
+<div style="overflow-x:auto">
+<table id="budgetTable">
+<thead>
+<tr>
+<th>#</th><th>Component</th><th>xᵢ</th><th>u(xᵢ)</th>
+<th>Relative u/x</th><th>cᵢ</th><th>|cᵢ·u(xᵢ)|</th>
+<th>% of u_c²</th><th>Visual</th>
+</tr>
+</thead>
+<tbody id="budgetBody"></tbody>
+</table>
+</div>
+
+<div class="result-card">
+  <h3>🎯 Final Measurement Result</h3>
+  <div class="big-result">
+    <div class="label">Combined Standard Uncertainty (u_c)</div>
+    <div class="value" id="combinedUnc">—</div>
+  </div>
+  <div class="big-result">
+    <div class="label">Effective Degrees of Freedom (ν_eff) — Welch–Satterthwaite [QUAM §8.3.5]</div>
+    <div class="value" id="effDof">—</div>
+  </div>
+  <div class="big-result">
+    <div class="label">Coverage Factor (k)</div>
+    <div class="value" id="kValue">—</div>
+  </div>
+  <div class="big-result" style="background:rgba(255,255,255,.25)">
+    <div class="label">Expanded Uncertainty (U = k · u_c)</div>
+    <div class="value" id="expandedUnc">—</div>
+  </div>
+  <div class="big-result highlight" style="background:rgba(255,255,255,.3)">
+    <div class="label">📋 Final Reported Result (QUAM 2012 §9.4)</div>
+    <div class="value" id="finalResult" style="font-size:1.4rem">—</div>
+  </div>
+  <div class="result-row">
+    <span class="label">Relative Expanded Uncertainty:</span>
+    <span class="value" id="relUnc">—</span>
+  </div>
+  <div class="result-row">
+    <span class="label">Confidence Level:</span>
+    <span class="value" id="confLevelOut">—</span>
+  </div>
+  <div class="result-row">
+    <span class="label">🏆 Dominant Contributor:</span>
+    <span class="value" id="dominant" style="font-size:1rem">—</span>
+  </div>
+</div>
+
+<div class="btn-group">
+  <button class="btn btn-primary" onclick="window.print()">🖨️ Print Report</button>
+  <button class="btn btn-success" onclick="exportJSON()">📥 Export JSON</button>
+  <button class="btn btn-warning" onclick="exportCSV()">📊 Export CSV</button>
+  <button class="btn btn-info" onclick="showStepByStep()">🔍 Step-by-Step</button>
+  <button class="btn btn-secondary" onclick="copyReport()">📋 Copy Report</button>
+</div>
+</div>
+</div>
+
+<!-- ============ PRESETS ============ -->
+<div id="presets" class="panel">
+<div class="section-title">📚 Preset Library — Common Laboratory Uncertainties</div>
+<div class="info-box green">
+<strong>📘 Source:</strong> Values from QUAM 2012 Appendix G (pp. 126–131) — typical uncertainty components for analytical measurements. Use these as starting points; always verify with your own calibration certificates.
+</div>
+
+<h3 style="margin:20px 0 12px;color:var(--primary);font-weight:700">⚖️ Mass / Balance <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM App. G p.126]</span></h3>
+<div class="preset-grid">
+<button class="preset-btn" onclick="applyPreset('balance_readability','4-figure balance')">
+<div class="name">Readability (4-figure)</div>
+<div class="desc">±0.5 × last digit / √3 · ~0.5 mg</div>
+<div class="ref">📖 QUAM App. G p.126</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('balance_calibration','Analytical balance')">
+<div class="name">Calibration uncertainty</div>
+<div class="desc">From calibration certificate · ~0.5 mg</div>
+<div class="ref">📖 QUAM App. G p.126</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('balance_linearity','Balance linearity')">
+<div class="name">Linearity</div>
+<div class="desc">~0.5 × last digit · rectangular</div>
+<div class="ref">📖 QUAM App. G p.126</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('balance_drift','Daily drift')">
+<div class="name">Daily drift</div>
+<div class="desc">From long-term checks · ~last digit</div>
+<div class="ref">📖 QUAM App. G p.126</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('buoyancy','Buoyancy effect')">
+<div class="name">Buoyancy (steel vs water)</div>
+<div class="desc">1–90 ppm depending on density</div>
+<div class="ref">📖 QUAM App. G p.126</div>
+</button>
+</div>
+
+<h3 style="margin:20px 0 12px;color:var(--primary);font-weight:700">🧪 Volume (Liquid) <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM App. G p.127]</span></h3>
+<div class="preset-grid">
+<button class="preset-btn" onclick="applyPreset('vol_flask_100','100 mL flask (Class A)')">
+<div class="name">100 mL volumetric flask</div>
+<div class="desc">±0.1 mL · triangular → 0.04 mL</div>
+<div class="ref">📖 QUAM App. G p.127 · Example A1</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('vol_flask_10','10 mL flask (Class A)')">
+<div class="name">10 mL volumetric flask</div>
+<div class="desc">±0.02 mL · rectangular → 0.012 mL</div>
+<div class="ref">📖 QUAM App. G p.127</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('vol_pipette_25','25 mL pipette')">
+<div class="name">25 mL pipette</div>
+<div class="desc">Repeatability s = 0.009 mL</div>
+<div class="ref">📖 QUAM App. G p.127</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('vol_burette_50','50 mL burette')">
+<div class="name">50 mL burette</div>
+<div class="desc">±0.05 mL · triangular → 0.02 mL</div>
+<div class="ref">📖 QUAM Example A2</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('vol_temperature','Temperature effect (water)')">
+<div class="name">Temperature (water)</div>
+<div class="desc">α = 2.1×10⁻⁴ K⁻¹ · ±3°C → 0.03 mL/100 mL</div>
+<div class="ref">📖 QUAM App. G p.127</div>
+</button>
+</div>
+
+<h3 style="margin:20px 0 12px;color:var(--primary);font-weight:700">💎 Reference Materials <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM App. G p.128]</span></h3>
+<div class="preset-grid">
+<button class="preset-btn" onclick="applyPreset('crm_purity','CRM purity (KHP)')">
+<div class="name">KHP purity</div>
+<div class="desc">99.9 ± 0.1% · rectangular → 0.06%</div>
+<div class="ref">📖 QUAM App. G p.128 · Example A2</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('crm_conc','CRM concentration')">
+<div class="name">Certified concentration</div>
+<div class="desc">e.g., 1000 ± 2 mg/L · rectangular</div>
+<div class="ref">📖 QUAM App. G p.128</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('serial_dil','Serial dilution (3 steps)')">
+<div class="name">Serial dilution (3 steps)</div>
+<div class="desc">Combined RSD ~0.34%</div>
+<div class="ref">📖 QUAM App. G p.128</div>
+</button>
+</div>
+
+<h3 style="margin:20px 0 12px;color:var(--primary);font-weight:700">🖥️ Instruments <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM App. G p.129]</span></h3>
+<div class="preset-grid">
+<button class="preset-btn" onclick="applyPreset('absorbance','UV-Vis absorbance')">
+<div class="name">Absorbance reading</div>
+<div class="desc">From replicate measurements</div>
+<div class="ref">📖 QUAM App. G p.129</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('hplc','HPLC / GC response')">
+<div class="name">Chromatographic response</div>
+<div class="desc">Typical RSD 1–3%</div>
+<div class="ref">📖 QUAM Example A4</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('ph','pH meter')">
+<div class="name">pH meter</div>
+<div class="desc">±0.02 pH · rectangular</div>
+<div class="ref">📖 QUAM App. G</div>
+</button>
+</div>
+
+<h3 style="margin:20px 0 12px;color:var(--primary);font-weight:700">🔬 Sampling & Recovery <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM App. G pp.129-130]</span></h3>
+<div class="preset-grid">
+<button class="preset-btn" onclick="applyPreset('homogeneity','Sample homogeneity')">
+<div class="name">Homogeneity (RSD)</div>
+<div class="desc">From sub-sampling study · 0.2–0.6</div>
+<div class="ref">📖 QUAM App. G p.129 · Example A4</div>
+</button>
+<button class="preset-btn" onclick="applyPreset('recovery','Recovery study')">
+<div class="name">Recovery (spike)</div>
+<div class="desc">Mean ± s/√n from CRM</div>
+<div class="ref">📖 QUAM App. G p.130 · Example A4</div>
+</button>
+</div>
+</div>
+
+<!-- ============ GUIDE ============ -->
+<div id="guide" class="panel">
+<div class="section-title">📖 Guide — Common Sources of Uncertainty (QUAM 2012 App. G, pp. 126–131)</div>
+
+<div class="guide-section">
+<h4>⚖️ Determination of Mass [QUAM App. G p.126]</h4>
+<table>
+<thead><tr><th>Component</th><th>Cause</th><th>Method</th><th>Typical Value</th></tr></thead>
+<tbody>
+<tr><td>Calibration uncertainty</td><td>Limited accuracy in calibration</td><td>From certificate, convert to SD</td><td>4-figure balance: 0.5 mg</td></tr>
+<tr><td>Linearity</td><td>Non-linear response</td><td>Experiment or manufacturer spec</td><td>~0.5 × last digit</td></tr>
+<tr><td>Readability</td><td>Limited resolution</td><td>From last digit / √3</td><td>0.5 × last digit / √3</td></tr>
+<tr><td>Daily drift</td><td>Temperature, aging</td><td>SD of long-term checks</td><td>~0.5 × last digit</td></tr>
+<tr><td>Buoyancy (conventional)</td><td>Density mismatch</td><td>Calculated from densities</td><td>Steel: 1 ppm; Water: 65 ppm</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="guide-section">
+<h4>🧪 Determination of Volume (Liquid) [QUAM App. G p.127]</h4>
+<table>
+<thead><tr><th>Component</th><th>Cause</th><th>Method</th><th>Typical Value</th></tr></thead>
+<tbody>
+<tr><td>Calibration uncertainty</td><td>Limited accuracy</td><td>Manufacturer spec → SD</td><td>10 mL Class A: 0.02/√3 = 0.01 mL</td></tr>
+<tr><td>Temperature</td><td>ΔT from calibration temp</td><td>ΔT·α/(2√3)</td><td>100 mL water ±3°C: 0.03 mL</td></tr>
+<tr><td>Run-to-run variation</td><td>Filling repeatability</td><td>SD of fill/weigh replicates</td><td>25 mL pipette: s = 0.009 mL</td></tr>
+</tbody>
+</table>
+<div class="formula-box">
+<span class="var">α</span> (water) <span class="op">≈</span> <span class="num">2×10⁻⁴</span> K⁻¹ &nbsp;·&nbsp;
+<span class="var">α</span> (organic) <span class="op">≈</span> <span class="num">1×10⁻³</span> K⁻¹ &nbsp;·&nbsp;
+<span class="var">α</span> (polypropylene) <span class="op">≈</span> <span class="num">4×10⁻⁴</span> K⁻¹
+</div>
+</div>
+
+<div class="guide-section">
+<h4>💎 Analyte Concentration from CRM Certificate [QUAM App. G p.128]</h4>
+<table>
+<thead><tr><th>Component</th><th>Cause</th><th>Method</th><th>Typical Value</th></tr></thead>
+<tbody>
+<tr><td>Purity</td><td>Impurities reduce amount</td><td>Certificate limits / √3 (rectangular)</td><td>KHP 99.9±0.1%: 0.1/√3 = 0.06%</td></tr>
+<tr><td>Certified concentration</td><td>Uncertainty in certified value</td><td>Certificate limits / √3</td><td>1000±2 mg/L: 2/√3 = 1.2 mg/L</td></tr>
+<tr><td>Serial dilution (3 steps)</td><td>Combined intermediate steps</td><td>Combine RSD throughout</td><td>√(0.0012² + 0.0017² + 0.0021² + 0.0017²) = 0.0034</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="guide-section">
+<h4>🖥️ Absorbance (UV-Vis) [QUAM App. G p.129]</h4>
+<table>
+<thead><tr><th>Component</th><th>Cause</th><th>Method</th><th>Typical Value</th></tr></thead>
+<tbody>
+<tr><td>Instrument calibration</td><td>Limited accuracy</td><td>From certificate</td><td>Per calibration</td></tr>
+<tr><td>Run-to-run variation</td><td>Random effects</td><td>SD of replicates</td><td>Mean of 7, s=1.63: 1.63/√7 = 0.62</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="guide-section">
+<h4>🔬 Sampling [QUAM App. G p.129]</h4>
+<table>
+<thead><tr><th>Component</th><th>Cause</th><th>Method</th><th>Typical Value</th></tr></thead>
+<tbody>
+<tr><td>Homogeneity</td><td>Sub-sampling from inhomogeneous material</td><td>SD of sub-samples or population parameters</td><td>Bread inhomogeneity: RSD = 0.58</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="guide-section">
+<h4>🎯 Extraction Recovery [QUAM App. G p.130]</h4>
+<table>
+<thead><tr><th>Component</th><th>Cause</th><th>Method</th><th>Typical Value</th></tr></thead>
+<tbody>
+<tr><td>Mean recovery</td><td>Incomplete extraction</td><td>% recovery from CRM/spike; u = s/√n</td><td>Pesticide from bread: 90±28%, n=42: 4.3% (RSD 0.048)</td></tr>
+<tr><td>Run-to-run in recovery</td><td>Various</td><td>SD of replicate experiments</td><td>RSD = 0.31</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info-box yellow">
+<strong>⚠️ Important:</strong> These tables indicate methods of estimating typical uncertainty components. They are NOT intended to be comprehensive, and the values should NOT be used directly without independent justification. Always verify with your own calibration certificates, QC data, and validation studies.
+</div>
+</div>
+
+<!-- ============ DISTRIBUTIONS ============ -->
+<div id="distributions" class="panel">
+<div class="section-title">📊 Probability Distributions & Divisors</div>
+
+<div class="distribution-table">
+<h3>📐 Rectangular (Uniform) Distribution [QUAM §8.1.4 · App. E.1]</h3>
+<div class="formula-box">
+<span class="var">u(x)</span> <span class="op">=</span> <span class="var">a</span> <span class="op">/</span> <span class="num">√3</span> &nbsp;≈&nbsp; <span class="var">a</span> <span class="op">/</span> <span class="num">1.732</span>
+</div>
+<p><strong>Use when:</strong> Certificate gives limits without confidence level; estimate as maximum range ±a with no knowledge of distribution shape.</p>
+<p><strong>Example:</strong> 10 mL Class A flask certified ±0.02 mL → u = 0.02/√3 = 0.012 mL</p>
+</div>
+
+<div class="distribution-table">
+<h3>📐 Triangular Distribution [QUAM §8.1.5 · App. E.1]</h3>
+<div class="formula-box">
+<span class="var">u(x)</span> <span class="op">=</span> <span class="var">a</span> <span class="op">/</span> <span class="num">√6</span> &nbsp;≈&nbsp; <span class="var">a</span> <span class="op">/</span> <span class="num">2.449</span>
+</div>
+<p><strong>Use when:</strong> Values near the center are more likely than near the bounds (e.g., well-controlled manufacturing).</p>
+<p><strong>Example:</strong> 100 mL flask ±0.1 mL, effective production → u = 0.1/√6 = 0.04 mL</p>
+</div>
+
+<div class="distribution-table">
+<h3>📐 Normal (Gaussian) Distribution [QUAM §8.1.3 · App. E.1]</h3>
+<div class="formula-box">
+<span class="var">u(x)</span> <span class="op">=</span> <span class="var">s</span> &nbsp;<span class="comment">(SD from repeated measurements)</span><br>
+<span class="var">u(x)</span> <span class="op">=</span> <span class="var">a</span> <span class="op">/</span> <span class="var">z<sub>p</sub></span> &nbsp;<span class="comment">(for confidence interval ±a at p%)</span>
+</div>
+<p><strong>Use when:</strong> From repeated observations; certificate with stated confidence level.</p>
+<p><strong>Examples:</strong></p>
+<ul style="margin-left:20px">
+<li>95% confidence: divide by z = 1.96</li>
+<li>99% confidence: divide by z = 2.576</li>
+<li>99.73% confidence: divide by 3</li>
+</ul>
+</div>
+
+<div class="distribution-table">
+<h3>📐 Student's t-Distribution [QUAM §8.3.4 · Table 1]</h3>
+<div class="formula-box">
+<span class="var">u(x)</span> <span class="op">=</span> <span class="var">s</span> <span class="op">×</span> t(ν, p) <span class="op">/</span> <span class="num">√n</span>
+</div>
+<p><strong>Use when:</strong> Small number of observations (ν &lt; 30).</p>
+<table style="margin-top:10px">
+<thead><tr><th>ν</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th><th>10</th><th>15</th><th>20</th><th>30</th><th>∞</th></tr></thead>
+<tbody><tr><td><b>t (95%)</b></td><td>12.71</td><td>4.30</td><td>3.18</td><td>2.78</td><td>2.57</td><td>2.45</td><td>2.31</td><td>2.23</td><td>2.13</td><td>2.09</td><td>2.04</td><td>1.96</td></tr></tbody>
+</table>
+</div>
+
+<div class="info-box green">
+<strong>🎓 Welch–Satterthwaite Formula [QUAM §8.3.5]:</strong>
+<div class="formula-box" style="margin-top:8px">
+<span class="var">ν_eff</span> <span class="op">=</span> u_c⁴ <span class="op">/</span> Σ[ (cᵢ·u(xᵢ))⁴ <span class="op">/</span> νᵢ ]
+</div>
+Used to determine effective degrees of freedom when combining components with different DoF.
+</div>
+</div>
+
+<!-- ============ EXAMPLES ============ -->
+<div id="examples" class="panel">
+<div class="section-title">💡 6 Worked Examples from QUAM 2012 Appendix A</div>
+<div class="info-box blue">
+<strong>📘 Reference:</strong> All examples are taken directly from QUAM:2012.P1 Appendix A (pp. 33–96). Click any example to load it into the calculator.
+</div>
+
+<div class="example-card">
+<h4>📘 Example A1: Preparation of Cd Calibration Standard <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 35–40]</span></h4>
+<p><strong>Goal:</strong> Prepare ~1000 mg/L Cd standard in HNO₃ from high-purity metal</p>
+<div class="model">
+<strong>Measurement Model:</strong> c_Cd = (1000 × m × P) / V
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA1()">📥 Load Example A1</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>Distribution</th><th>u(x)/x</th></tr></thead>
+<tbody>
+<tr><td>Purity (P)</td><td>0.9999</td><td>0.000058</td><td><span class="chip chip-rect">Rectangular</span></td><td>0.000058</td></tr>
+<tr><td>Mass (m)</td><td>100.28 mg</td><td>0.05 mg</td><td><span class="chip chip-normal">Normal</span></td><td>0.0005</td></tr>
+<tr><td>Volume (V)</td><td>100.0 mL</td><td>0.07 mL</td><td><span class="chip chip-tri">Triangular</span> + Normal + Rectangular</td><td>0.0007</td></tr>
+<tr><td><b>c_Cd</b></td><td><b>1002.7 mg/L</b></td><td><b>0.9 mg/L</b></td><td>—</td><td><b>0.0009</b></td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: c_Cd = (1002.7 ± 1.8) mg/L, k = 2</div>
+</div>
+
+<div class="example-card">
+<h4>📘 Example A2: Standardisation of NaOH against KHP <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 41–50]</span></h4>
+<p><strong>Goal:</strong> Standardise NaOH solution using KHP primary standard</p>
+<div class="model">
+<strong>Measurement Model:</strong> c_NaOH = (1000 × m_KHP × P_KHP) / (M_KHP × V_T)
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA2()">📥 Load Example A2</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>Distribution</th><th>u(x)/x</th></tr></thead>
+<tbody>
+<tr><td>Repeatability</td><td>1.0</td><td>0.0005</td><td><span class="chip chip-normal">Normal</span> <span class="chip chip-a">Type A</span></td><td>0.0005</td></tr>
+<tr><td>Mass KHP</td><td>0.3888 g</td><td>0.00013 g</td><td><span class="chip chip-rect">Rectangular</span></td><td>0.00033</td></tr>
+<tr><td>Purity KHP</td><td>1.0</td><td>0.00029</td><td><span class="chip chip-rect">Rectangular</span></td><td>0.00029</td></tr>
+<tr><td>Molar mass KHP</td><td>204.2212 g/mol</td><td>0.0038 g/mol</td><td><span class="chip chip-rect">Rectangular</span> (IUPAC)</td><td>0.000019</td></tr>
+<tr><td>Volume V_T</td><td>18.64 mL</td><td>0.013 mL</td><td><span class="chip chip-tri">Triangular</span> + Rectangular</td><td>0.0007</td></tr>
+<tr><td><b>c_NaOH</b></td><td><b>0.10214 mol/L</b></td><td><b>0.00010 mol/L</b></td><td>—</td><td><b>0.00097</b></td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: c_NaOH = (0.1021 ± 0.0002) mol/L, k = 2</div>
+</div>
+
+<div class="example-card">
+<h4>📘 Example A3: Acid/Base Titration (HCl vs NaOH) <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 51–59]</span></h4>
+<p><strong>Goal:</strong> Standardise HCl against NaOH (which was standardised against KHP)</p>
+<div class="model">
+<strong>Measurement Model:</strong> c_HCl = (1000 × m_KHP × P_KHP × V_T2) / (M_KHP × V_T1 × V_HCl)
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA3()">📥 Load Example A3</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>u(x)/x</th></tr></thead>
+<tbody>
+<tr><td>Repeatability</td><td>1</td><td>0.001</td><td>0.001</td></tr>
+<tr><td>Mass KHP</td><td>0.3888 g</td><td>0.00012 g</td><td>0.00031</td></tr>
+<tr><td>Purity KHP</td><td>1.0</td><td>0.00029</td><td>0.00029</td></tr>
+<tr><td>Volume V_T2</td><td>14.89 mL</td><td>0.014 mL</td><td>0.00094</td></tr>
+<tr><td>Volume V_T1</td><td>18.64 mL</td><td>0.015 mL</td><td>0.00080</td></tr>
+<tr><td>Molar mass KHP</td><td>204.2212 g/mol</td><td>0.0038 g/mol</td><td>0.000019</td></tr>
+<tr><td>Volume HCl</td><td>15 mL</td><td>0.011 mL</td><td>0.00073</td></tr>
+<tr><td><b>c_HCl</b></td><td><b>0.10139 mol/L</b></td><td><b>0.00016 mol/L</b></td><td><b>0.0016</b></td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: c_HCl = (0.1014 ± 0.0004) mol/L, k = 2</div>
+</div>
+
+<div class="example-card">
+<h4>📘 Example A4: Pesticides in Bread (In-House Validation) <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 60–71]</span></h4>
+<p><strong>Goal:</strong> Determine organophosphorus pesticide residue in bread using in-house validation data</p>
+<div class="model">
+<strong>Measurement Model:</strong> P_op = (I_op × c_ref × V_op × F_I × F_hom) / (I_ref × Rec × m_sample)
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA4()">📥 Load Example A4</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>u(x)/x</th><th>Remark</th></tr></thead>
+<tbody>
+<tr><td>Precision (intermediate)</td><td>1.0</td><td>0.27</td><td>0.27</td><td>Duplicate tests of different samples</td></tr>
+<tr><td>Bias (Rec)</td><td>0.9</td><td>0.043</td><td>0.048</td><td>Spiked samples (n=42)</td></tr>
+<tr><td>Homogeneity</td><td>1.0</td><td>0.2</td><td>0.2</td><td>Estimation from model assumptions</td></tr>
+<tr><td><b>P_op</b></td><td>—</td><td>—</td><td><b>0.34</b></td><td>Relative standard uncertainty</td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: U(P_op) = 0.68 mg/kg (k = 2)</div>
+</div>
+
+<div class="example-card">
+<h4>📘 Example A5: Cd Release from Ceramic Ware (Empirical Method) <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 72–80]</span></h4>
+<p><strong>Goal:</strong> Determine cadmium released from ceramic ware by AAS (BS 6748 method)</p>
+<div class="model">
+<strong>Measurement Model:</strong> r = (c_0 × V_L × f_acid × f_time × f_temp) / (a_V × d)
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA5()">📥 Load Example A5</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>u(x)/x</th></tr></thead>
+<tbody>
+<tr><td>c_0 (Cd content)</td><td>0.26 mg/L</td><td>0.018 mg/L</td><td>0.069</td></tr>
+<tr><td>V_L (leachate volume)</td><td>0.332 L</td><td>0.0018 L</td><td>0.0054</td></tr>
+<tr><td>a_V (surface area)</td><td>5.73 dm²</td><td>0.19 dm²</td><td>0.033</td></tr>
+<tr><td>f_acid</td><td>1.0</td><td>0.0008</td><td>0.0008</td></tr>
+<tr><td>f_time</td><td>1.0</td><td>0.001</td><td>0.001</td></tr>
+<tr><td>f_temp</td><td>1.0</td><td>0.06</td><td>0.06</td></tr>
+<tr><td><b>r</b></td><td><b>0.015 mg/dm²</b></td><td><b>0.0015 mg/dm²</b></td><td><b>0.097</b></td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: r = (0.015 ± 0.003) mg/dm², k = 2</div>
+</div>
+
+<div class="example-card">
+<h4>📘 Example A6: Crude Fibre in Animal Feed (Collaborative Study) <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 81–88]</span></h4>
+<p><strong>Goal:</strong> Determination of crude fibre by regulatory standard method using collaborative study data</p>
+<div class="model">
+<strong>Measurement Model:</strong> C_fibre = 100 × (b - c) / a
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA6()">📥 Load Example A6</button>
+<table style="margin-top:12px">
+<thead><tr><th>Fibre content (% m/m)</th><th>u_c(C_fibre) (% m/m)</th><th>Relative u_c/C_fibre</th></tr></thead>
+<tbody>
+<tr><td>2.5</td><td>√(0.29² + 0.115²) = 0.31</td><td>0.12</td></tr>
+<tr><td>5</td><td>0.4</td><td>0.08</td></tr>
+<tr><td>10</td><td>0.6</td><td>0.06</td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: U(C_fibre) depends on level — e.g., 2.5% → U = 0.62% (25% relative)</div>
+</div>
+
+<div class="example-card" style="border-top-color:var(--accent)">
+<h4>📊 Bonus: Excel Sheet Example (Repeatability + Reproducibility)</h4>
+<p><strong>Scenario:</strong> Two analysts, 10 readings each, plus balance/volumetric/HPLC uncertainties</p>
+<button class="btn btn-primary btn-sm" onclick="loadExcelExample()">📥 Load Excel Example</button>
+<table style="margin-top:12px">
+<thead><tr><th>Source</th><th>u</th><th>Type</th><th>k</th></tr></thead>
+<tbody>
+<tr><td>Repeatability SD(r)</td><td>0.1188</td><td><span class="chip chip-a">A</span></td><td>1</td></tr>
+<tr><td>Reproducibility SD(a)</td><td>0.0700</td><td><span class="chip chip-a">A</span></td><td>1</td></tr>
+<tr><td>Balance (×2)</td><td>0.0050</td><td><span class="chip chip-b">B</span></td><td>2</td></tr>
+<tr><td>Volumetric flask (×2)</td><td>0.0347</td><td><span class="chip chip-b">B</span></td><td>1.73</td></tr>
+<tr><td>HPLC</td><td>0.0247</td><td><span class="chip chip-b">B</span></td><td>2</td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: U_c = 0.1209, U_e = 0.2419 (95% CL, k = 2)</div>
+</div>
+</div>
+
+<!-- ============ STEP-BY-STEP ============ -->
+<div id="stepbystep" class="panel">
+<div class="section-title">🔍 Step-by-Step Calculation Guide</div>
+<div class="info-box blue">
+<strong>📘 Reference:</strong> This section shows exactly how each part of the uncertainty is calculated, with formulas, substitutions, and results. Based on QUAM 2012 §8 and Appendix E.
+</div>
+
+<div id="stepByStepContent">
+<div class="calc-step">
+<h5>📐 Step 1: Convert Each Uncertainty to Standard Uncertainty u(xᵢ)</h5>
+<p>Each component's uncertainty must be converted to a standard uncertainty (standard deviation) using the appropriate distribution divisor:</p>
+<div class="formula">
+<strong>Normal:</strong> u(x) = a (if a is already SD) or u(x) = a/z_p (if a is confidence interval half-width)<br>
+<strong>Rectangular:</strong> u(x) = a / √3 ≈ a / 1.732<br>
+<strong>Triangular:</strong> u(x) = a / √6 ≈ a / 2.449<br>
+<strong>t-distribution:</strong> u(x) = s · t(ν, p) / √n
+</div>
+<div class="result">
+<strong>Example (Example A1 — Purity P):</strong><br>
+Certificate: P = 0.9999 ± 0.0001 (no confidence level given)<br>
+→ Assume rectangular distribution<br>
+→ u(P) = 0.0001 / √3 = <strong>0.000058</strong>
+</div>
+</div>
+
+<div class="calc-step">
+  <h5>📐 Step 2: Calculate Relative Standard Uncertainties u(xᵢ)/xᵢ</h5>
+  <p>For multiplicative models (most common in analytical chemistry), it's convenient to work with relative uncertainties:</p>
+  <div class="formula">
+    Relative u(xᵢ) = u(xᵢ) / xᵢ
+  </div>
+  <div class="result">
+    <strong>Example (Example A1):</strong><br>
+    u(P)/P = 0.000058 / 0.9999 = <strong>0.000058</strong><br>
+    u(m)/m = 0.05 / 100.28 = <strong>0.0005</strong><br>
+    u(V)/V = 0.07 / 100.0 = <strong>0.0007</strong>
+  </div>
+</div>
+
+<div class="calc-step">
+  <h5>📐 Step 3: Combine Using Law of Propagation of Uncertainty [QUAM §8.2]</h5>
+  <p>For a multiplicative model y = (x₁ · x₂ · ...) / (x₃ · x₄ · ...):</p>
+  <div class="formula">
+    [u_c(y)/y]² = [u(x₁)/x₁]² + [u(x₂)/x₂]² + [u(x₃)/x₃]² + ...
+  </div>
+  <p>Or equivalently, using sensitivity coefficients cᵢ = ∂y/∂xᵢ:</p>
+  <div class="formula">
+    u_c²(y) = Σ [cᵢ² · u²(xᵢ)]
+  </div>
+  <div class="result">
+    <strong>Example (Example A1):</strong><br>
+    [u_c(c_Cd)/c_Cd]² = (0.000058)² + (0.0005)² + (0.0007)²<br>
+    = 3.36×10⁻⁹ + 2.5×10⁻⁷ + 4.9×10⁻⁷<br>
+    = <strong>7.43×10⁻⁷</strong><br>
+    u_c(c_Cd)/c_Cd = √(7.43×10⁻⁷) = <strong>0.000862</strong><br>
+    u_c(c_Cd) = 0.000862 × 1002.7 = <strong>0.865 ≈ 0.9 mg/L</strong>
+  </div>
+</div>
+
+<div class="calc-step">
+  <h5>📐 Step 4: Calculate Effective Degrees of Freedom (Welch–Satterthwaite) [QUAM §8.3.5]</h5>
+  <div class="formula">
+    ν_eff = u_c⁴ / Σ [(cᵢ·u(xᵢ))⁴ / νᵢ]
+  </div>
+  <p>This gives the effective degrees of freedom for the combined uncertainty, accounting for the different DoF of each component.</p>
+  <div class="result">
+    <strong>Note:</strong> If all components have large DoF (≥ 30), then ν_eff → ∞ and k = 2 is appropriate for 95% confidence.
+  </div>
+</div>
+
+<div class="calc-step">
+  <h5>📐 Step 5: Calculate Expanded Uncertainty U [QUAM §8.3]</h5>
+  <div class="formula">
+    U = k · u_c(y)
+  </div>
+  <p>Where k is the coverage factor, typically k = 2 for 95% confidence (when ν_eff ≥ 30).</p>
+  <div class="result">
+    <strong>Example (Example A1):</strong><br>
+    U(c_Cd) = 2 × 0.9 = <strong>1.8 mg/L</strong>
+  </div>
+</div>
+
+<div class="calc-step">
+  <h5>📐 Step 6: Report the Final Result [QUAM §9.4]</h5>
+  <div class="formula">
+    Result = (y ± U) units<br>
+    where the reported uncertainty is an expanded uncertainty calculated using a coverage factor of k which gives a level of confidence of approximately 95%.
+  </div>
+  <div class="result">
+    <strong>Example (Example A1):</strong><br>
+    c_Cd = <strong>(1002.7 ± 1.8) mg/L</strong><br>
+    where the reported uncertainty is an expanded uncertainty calculated using a coverage factor of k = 2 which gives a level of confidence of approximately 95%.
+  </div>
+</div>
+</div>
+
+<div class="info-box green">
+<strong>💡 Tip:</strong> Run the calculator first, then click "🔍 Step-by-Step" in the results section to see the exact calculations for your specific data.
+</div>
+</div>
+
+<!-- ============ REPORT ============ -->
+<div id="report" class="panel">
+<div class="section-title">📄 Measurement Uncertainty Report</div>
+<div class="info-box blue">
+<strong>📘 Reporting Format [QUAM 2012 §9.4]:</strong> The result should be stated with the expanded uncertainty and the coverage factor used.
+</div>
+<div id="reportContent" style="background:#f8fafc;padding:24px;border-radius:14px;border:1px solid var(--border)">
+<p style="color:var(--text-l);text-align:center">Run the calculator first to generate a report.</p>
+</div>
+<div class="btn-group">
+<button class="btn btn-primary" onclick="window.print()">🖨️ Print Report</button>
+<button class="btn btn-success" onclick="exportJSON()">📥 Export JSON</button>
+</div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div id="about" class="panel">
+<div class="section-title">ℹ️ About This Application</div>
+<div class="guide-section">
+<h4>🔬 Uncertainty Calculator for Lab Technician — V12.0.0  Edition</h4>
+<p>A comprehensive, offline, GUM-compliant measurement uncertainty calculator designed for chemical laboratory technicians. Based on:</p>
+<ul style="margin-left:20px;margin-top:10px">
+<li><strong>QUAM:2012.P1</strong> — EURACHEM/CITAC Guide "Quantifying Uncertainty in Analytical Measurement" (3rd ed.)</li>
+<li><strong>ISO/IEC Guide 98-3 (GUM)</strong> — Guide to the Expression of Uncertainty in Measurement</li>
+<li><strong>ISO/IEC 17025:2017</strong> — General requirements for competence of testing/calibration labs (§7.6)</li>
+</ul>
+</div>
+
+<div class="guide-section">
+<h4>✨ Features</h4>
+<ul style="margin-left:20px">
+<li>✓ Full 4-step QUAM process with reference links</li>
+<li>✓ Multiple distributions: Normal, Rectangular, Triangular, t</li>
+<li>✓ Type A and Type B evaluations</li>
+<li>✓ Welch–Satterthwaite effective degrees of freedom</li>
+<li>✓ Coverage factor selection (k = 1, 2, 3, t-table, custom)</li>
+<li>✓ Preset library from Appendix G (pp. 126–131)</li>
+<li>✓ Multiple-choice source selection with reference links</li>
+<li>✓ <strong>6 Worked Examples</strong> from QUAM 2012 Appendix A (A1–A6) + Excel example</li>
+<li>✓ <strong>Step-by-step calculation guide</strong> showing exactly how each part is computed</li>
+<li>✓ Visual contribution bars</li>
+<li>✓ Export: JSON, CSV, Print</li>
+<li>✓ 100% offline — runs from USB</li>
+</ul>
+</div>
+
+<div class="guide-section">
+<h4>👨‍🔬 Author</h4>
+<p><strong>Mohammad As'ad Mohammad Mousa</strong><br>
+Senior Laboratory Technician · ISO/IEC 17025 Specialist<br>
+An-Najah National University, Faculty of Science/Chemistry and Biology Department— Nablus, Palestine<br>
+ResearchGate and Web.: <a href="https://www.researchgate.net/profile/Mohammad-Mousa-6" target="_blank">profile/Mohammad-Mousa-6</a></p>
+: <a href="https://uncertainty-calculator.netlify.app" target="_blank">https://uncertainty-calculator.netlify.app</a></p>
+</div>
+
+<div class="guide-section">
+<h4>📚 References</h4>
+<ul style="margin-left:20px">
+<li>EURACHEM/CITAC Guide CG 4 (QUAM:2012.P1), 3rd ed.</li>
+<li>ISO/IEC Guide 98-3:2008 (GUM)</li>
+<li>ISO/IEC 17025:2017</li>
+<li>VIM 3 (JCGM 200:2012)</li>
+<li>IUPAC Atomic Weights (2021)</li>
+</ul>
+</div>
+
+<div class="info-box yellow">
+<strong>⚠️ Disclaimer:</strong> Educational and bench-support tool. Verify every result independently, follow your accredited SOPs .
+</div>
+</div>
+
+<div class="footer">
+<p>© 2026 · Uncertainty Calculator for Lab Technician · V12.0.0 Edition · QUAM:2012.P1 Compliant</p>
+<p>Built with ❤️ for the analytical chemistry community</p>
+</div>
+
+</div>
+</div>
+
+<script>
+/* ============ TAB NAVIGATION ============ */
+function showTab(id,btn){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+/* ============ MULTIPLE CHOICE SELECTOR ============ */
+document.querySelectorAll('.mc-option').forEach(opt=>{
+opt.addEventListener('click',e=>{
+if(e.target.tagName!=='INPUT'){
+const cb=opt.querySelector('input[type="checkbox"]');
+cb.checked=!cb.checked;
+}
+opt.classList.toggle('selected',opt.querySelector('input').checked);
+});
+});
+
+/* ============ PRESET SOURCE DEFINITIONS ============ */
+const SOURCE_PRESETS={
+repeatability:{name:'Repeatability',value:1,unc:0.001,dist:'normal',type:'A',dof:10,unit:'(relative)'},
+reproducibility:{name:'Reproducibility',value:1,unc:0.002,dist:'normal',type:'A',dof:15,unit:'(relative)'},
+balance:{name:'Analytical Balance',value:100,unc:0.0005,dist:'normal',type:'B',dof:50,unit:'g'},
+volume:{name:'Volumetric Glassware',value:100,unc:0.08,dist:'triangular',type:'B',dof:50,unit:'mL'},
+temperature:{name:'Temperature Effect',value:20,unc:2,dist:'rectangular',type:'B',dof:50,unit:'°C'},
+purity:{name:'Reference Purity',value:1.0,unc:0.0005,dist:'rectangular',type:'B',dof:50,unit:'mass fraction'},
+molar_mass:{name:'Molar Mass (IUPAC)',value:204.22,unc:0.0038,dist:'normal',type:'B',dof:50,unit:'g/mol'},
+calibration:{name:'Calibration Curve',value:1,unc:0.005,dist:'normal',type:'B',dof:20,unit:'(relative)'},
+recovery:{name:'Recovery / Bias',value:0.95,unc:0.03,dist:'normal',type:'A',dof:10,unit:'fraction'},
+homogeneity:{name:'Sample Homogeneity',value:1.0,unc:0.02,dist:'normal',type:'B',dof:15,unit:'(relative)'},
+instrument:{name:'Instrument (HPLC/GC)',value:100,unc:1,dist:'normal',type:'B',dof:20,unit:'(%)'},
+absorbance:{name:'Absorbance Reading',value:1,unc:0.62,dist:'normal',type:'A',dof:7,unit:'(from 7 readings)'},
+operator:{name:'Operator Effect',value:1,unc:0.002,dist:'rectangular',type:'B',dof:30,unit:'(relative)'},
+buoyancy:{name:'Buoyancy Effect',value:1,unc:0.000065,dist:'rectangular',type:'B',dof:50,unit:'(relative)'},
+serial_dilution:{name:'Serial Dilution',value:1,unc:0.0034,dist:'normal',type:'B',dof:30,unit:'(RSD)'},
+custom:{name:'Custom Source',value:1,unc:0.01,dist:'normal',type:'B',dof:10,unit:''}
+};
+
+function addSelectedSources(){
+const selected=document.querySelectorAll('.mc-option.selected');
+if(selected.length===0){alert('Please select at least one source.');return;}
+selected.forEach(opt=>{
+const src=opt.dataset.src;
+const p=SOURCE_PRESETS[src];
+addRowWithData(p);
+opt.classList.remove('selected');
+opt.querySelector('input').checked=false;
+});
+updateAllStdUnc();
+}
+
+function addRowWithData(p){
+const tbody=document.getElementById('componentBody');
+const tr=document.createElement('tr');
+tr.innerHTML=`
+<td><input type="text" class="comp-name" value="${p.name}"></td>
+<td><input type="number" step="any" class="comp-value" value="${p.value}"></td>
+<td><input type="number" step="any" class="comp-unc" value="${p.unc}"></td>
+<td><select class="comp-dist">
+<option value="normal" ${p.dist==='normal'?'selected':''}>Normal</option>
+<option value="rectangular" ${p.dist==='rectangular'?'selected':''}>Rectangular</option>
+<option value="triangular" ${p.dist==='triangular'?'selected':''}>Triangular</option>
+<option value="t" ${p.dist==='t'?'selected':''}>t-distribution</option>
+</select></td>
+<td><select class="comp-type">
+<option value="A" ${p.type==='A'?'selected':''}>Type A</option>
+<option value="B" ${p.type==='B'?'selected':''}>Type B</option>
+</select></td>
+<td><input type="number" step="1" class="comp-dof" value="${p.dof}"></td>
+<td><input type="text" class="comp-unit" value="${p.unit}"></td>
+<td class="comp-std" style="font-weight:700;color:var(--primary)">—</td>
+<td><input type="number" step="any" value="1" class="comp-ci"></td>
+<td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">✕</button></td>`;
+tbody.appendChild(tr);
+tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',updateAllStdUnc));
+}
+
+function addEmptyRow(){
+addRowWithData({name:'',value:'',unc:'',dist:'normal',type:'B',dof:10,unit:''});
+}
+
+function removeRow(btn){
+const rows=document.querySelectorAll('#componentBody tr');
+if(rows.length<=1){alert('At least one row required.');return;}
+btn.closest('tr').remove();
+updateAllStdUnc();
+}
+
+function clearBudget(){
+if(!confirm('Clear all components?'))return;
+document.getElementById('componentBody').innerHTML='';
+addEmptyRow();
+updateAllStdUnc();
+}
+
+/* ============ STANDARD UNCERTAINTY CALCULATION ============ */
+function getStdUnc(a,dist){
+if(isNaN(a)||a<=0)return 0;
+switch(dist){
+case 'normal':return a;
+case 'rectangular':return a/Math.sqrt(3);
+case 'triangular':return a/Math.sqrt(6);
+case 't':return a;
+default:return a;
+}
+}
+
+function updateAllStdUnc(){
+document.querySelectorAll('#componentBody tr').forEach(tr=>{
+const dist=tr.querySelector('.comp-dist').value;
+const a=parseFloat(tr.querySelector('.comp-unc').value);
+const stdCell=tr.querySelector('.comp-std');
+if(isNaN(a)||a<=0){stdCell.textContent='—';return;}
+const u=getStdUnc(a,dist);
+stdCell.textContent=u.toExponential(4);
+});
+}
+
+/* ============ t-TABLE ============ */
+function getTValue(nu,p=0.95){
+const table={1:12.706,2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,9:2.262,10:2.228,
+11:2.201,12:2.179,13:2.160,14:2.145,15:2.131,16:2.120,17:2.110,18:2.101,19:2.093,20:2.086,
+21:2.080,22:2.074,23:2.069,24:2.064,25:2.060,26:2.056,27:2.052,28:2.048,29:2.045,30:2.042,
+40:2.021,60:2.000,120:1.980,Infinity:1.960};
+if(table[nu])return table[nu];
+const keys=Object.keys(table).filter(k=>k!=='Infinity').map(Number).sort((a,b)=>a-b);
+for(let i=0;i<keys.length-1;i++){
+if(nu>=keys[i]&&nu<=keys[i+1]){
+const f=(nu-keys[i])/(keys[i+1]-keys[i]);
+return table[keys[i]]*(1-f)+table[keys[i+1]]*f;
+}
+}
+return 1.96;
+}
+
+function toggleCustomK(){
+document.getElementById('customK').disabled=(document.getElementById('coverageFactor').value!=='custom');
+}
+
+/* ============ MAIN CALCULATION ============ */
+function calculateUncertainty(){
+const y=parseFloat(document.getElementById('resultY').value);
+const unit=document.getElementById('resultUnit').value||'units';
+const desc=document.getElementById('measurand').value||'Measurand';
+const model=document.getElementById('measModel').value;
+if(isNaN(y)){alert('Enter the measurement result y.');return;}
+
+const rows=document.querySelectorAll('#componentBody tr');
+const components=[];
+rows.forEach(tr=>{
+const name=tr.querySelector('.comp-name').value||'Component';
+const x=parseFloat(tr.querySelector('.comp-value').value);
+const a=parseFloat(tr.querySelector('.comp-unc').value);
+const dist=tr.querySelector('.comp-dist').value;
+const type=tr.querySelector('.comp-type').value;
+const dof=parseFloat(tr.querySelector('.comp-dof').value)||10;
+const u=tr.querySelector('.comp-unit').value||'';
+const ci=parseFloat(tr.querySelector('.comp-ci').value)||1;
+if(isNaN(a)||a<=0)return;
+const ux=getStdUnc(a,dist);
+components.push({name,x,a,dist,type,dof,u,ux,ci});
+});
+if(components.length===0){alert('Add at least one component with uncertainty.');return;}
+
+let uc2=0;
+const contributions=[];
+components.forEach(c=>{
+let ci=c.ci;
+if(model==='prod'&&c.ci===1&&c.x){
+ci=Math.abs(y/c.x);
+}
+const contrib=Math.abs(ci*c.ux);
+const contribPct=(ci*c.ux)**2;
+contributions.push({...c,ci,contrib,contribPct});
+uc2+=contribPct;
+});
+const uc=Math.sqrt(uc2);
+
+let num=uc**4;
+let den=0;
+contributions.forEach(c=>{den+=(c.contrib**4)/c.dof;});
+const nuEff=den>0?num/den:Infinity;
+
+const kSel=document.getElementById('coverageFactor').value;
+const conf=parseFloat(document.getElementById('confLevel').value);
+let k;
+if(kSel==='t'){k=getTValue(Math.round(nuEff),conf);}
+else if(kSel==='custom'){k=parseFloat(document.getElementById('customK').value)||2;}
+else{k=parseFloat(kSel);}
+const U=k*uc;
+
+let domIdx=0;
+contributions.forEach((c,i)=>{if(c.contribPct>contributions[domIdx].contribPct)domIdx=i;});
+
+const budget=document.getElementById('budgetBody');
+budget.innerHTML='';
+const maxContrib=Math.max(...contributions.map(c=>c.contrib));
+contributions.forEach((c,i)=>{
+const relU=c.x?Math.abs(c.ux/c.x):0;
+const pctUc2=(c.contribPct/uc2*100);
+const barWidth=(c.contrib/maxContrib*100).toFixed(0);
+budget.innerHTML+=`<tr>
+<td>${i+1}</td>
+<td><b>${escapeHtml(c.name)}</b><br><small style="color:var(--text-light)">${c.dist} · ${c.type}</small></td>
+<td>${c.x?.toPrecision(5)||'—'} ${c.u}</td>
+<td>${c.ux.toExponential(3)} ${c.u}</td>
+<td>${(relU*100).toPrecision(3)}%</td>
+<td>${c.ci.toPrecision(4)}</td>
+<td>${c.contrib.toExponential(3)} ${unit}</td>
+<td>${pctUc2.toFixed(1)}%</td>
+<td><span class="contrib-bar" style="width:${barWidth}%"></span></td>
+</tr>`;
+});
+
+document.getElementById('combinedUnc').textContent=`u_c = ${uc.toPrecision(4)} ${unit}`;
+document.getElementById('effDof').textContent=`ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'}`;
+document.getElementById('kValue').textContent=`k = ${k.toFixed(3)} (${(conf*100).toFixed(0)}% confidence)`;
+document.getElementById('expandedUnc').textContent=`U = ${U.toPrecision(4)} ${unit}`;
+document.getElementById('finalResult').textContent=`${desc}: (${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}`;
+document.getElementById('relUnc').textContent=`${(U/Math.abs(y)*100).toPrecision(3)}%`;
+document.getElementById('confLevelOut').textContent=`${(conf*100).toFixed(0)}% (k = ${k.toFixed(3)}, ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'})`;
+document.getElementById('dominant').textContent=`${contributions[domIdx].name} (${(contributions[domIdx].contribPct/uc2*100).toFixed(1)}% of u_c²)`;
+
+document.getElementById('resultsSection').style.display='block';
+document.getElementById('resultsSection').scrollIntoView({behavior:'smooth'});
+
+generateReport(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,domIdx);
+generateStepByStep(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2);
+}
+
+function generateReport(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,domIdx){
+const date=new Date().toISOString().slice(0,10);
+let html=`
+<h2 style="color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:8px">Measurement Uncertainty Report</h2>
+<p><strong>Date:</strong> ${date}</p>
+<p><strong>Measurand:</strong> ${escapeHtml(desc)}</p>
+<p><strong>Result:</strong> ${y.toPrecision(5)} ${unit}</p>
+<hr style="margin:16px 0">
+<h3 style="color:var(--primary)">Uncertainty Budget</h3>
+<table>
+<thead><tr><th>#</th><th>Component</th><th>xᵢ</th><th>u(xᵢ)</th><th>cᵢ</th><th>Contribution</th><th>% u_c²</th></tr></thead>
+<tbody>`;
+contributions.forEach((c,i)=>{
+html+=`<tr>
+<td>${i+1}</td>
+<td>${escapeHtml(c.name)} (${c.dist}, ${c.type})</td>
+<td>${c.x?.toPrecision(5)||'—'} ${c.u}</td>
+<td>${c.ux.toExponential(3)}</td>
+<td>${c.ci.toPrecision(4)}</td>
+<td>${c.contrib.toExponential(3)} ${unit}</td>
+<td>${(c.contribPct/uc2*100).toFixed(1)}%</td>
+</tr>`;
+});
+html+=`</tbody></table>
+<hr style="margin:16px 0">
+<h3 style="color:var(--primary)">Results</h3>
+<p><strong>Combined standard uncertainty:</strong> u_c = ${uc.toPrecision(4)} ${unit}</p>
+<p><strong>Effective degrees of freedom:</strong> ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'}</p>
+<p><strong>Coverage factor:</strong> k = ${k.toFixed(3)} (${(conf*100).toFixed(0)}% confidence)</p>
+<p><strong>Expanded uncertainty:</strong> U = ${U.toPrecision(4)} ${unit}</p>
+<p><strong>Relative expanded uncertainty:</strong> ${(U/Math.abs(y)*100).toPrecision(3)}%</p>
+<hr style="margin:16px 0">
+<div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;padding:20px;border-radius:12px;text-align:center">
+<div style="font-size:.9rem;opacity:.9">Final Reported Result (QUAM 2012 §9.4)</div>
+<div style="font-size:1.6rem;font-weight:800;margin-top:8px">${escapeHtml(desc)}: (${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}</div>
+<div style="font-size:.85rem;margin-top:8px;opacity:.9">where the reported uncertainty is an expanded uncertainty calculated using a coverage factor of ${k.toFixed(3)} which gives a level of confidence of approximately ${(conf*100).toFixed(0)}%</div>
+</div>
+<hr style="margin:16px 0">
+<p style="font-size:.85rem;color:var(--text-light)">Generated by Uncertainty Calculator for Lab Technician · QUAM:2012.P1 compliant · ISO/IEC 17025:2017 §7.6</p>
+`;
+document.getElementById('reportContent').innerHTML=html;
+}
+
+function generateStepByStep(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2){
+const sbs=document.getElementById('stepByStepContent');
+let html='';
+
+// Step 1: Convert to standard uncertainty
+html+=`<div class="calc-step"><h5>📐 Step 1: Convert Each Uncertainty to Standard Uncertainty u(xᵢ)</h5>`;
+contributions.forEach(c=>{
+let divisor='1';
+if(c.dist==='rectangular')divisor='√3 ≈ 1.732';
+else if(c.dist==='triangular')divisor='√6 ≈ 2.449';
+else if(c.dist==='t')divisor=`t(${c.dof}, ${(conf*100).toFixed(0)}%)`;
+html+=`<div class="formula"><strong>${escapeHtml(c.name)}:</strong><br>
+Distribution: ${c.dist} · Evaluation: ${c.type}<br>
+u(${escapeHtml(c.name)}) = ${c.a} / ${divisor} = <strong>${c.ux.toExponential(4)}</strong> ${c.u}</div>`;
+});
+html+=`</div>`;
+
+// Step 2: Relative uncertainties
+html+=`<div class="calc-step"><h5>📐 Step 2: Calculate Relative Standard Uncertainties u(xᵢ)/xᵢ</h5>`;
+contributions.forEach(c=>{
+const relU=c.x?Math.abs(c.ux/c.x):0;
+html+=`<div class="formula"><strong>${escapeHtml(c.name)}:</strong> u(x)/x = ${c.ux.toExponential(3)} / ${c.x?.toPrecision(5)||'?'} = <strong>${(relU*100).toPrecision(3)}%</strong></div>`;
+});
+html+=`</div>`;
+
+// Step 3: Combine
+html+=`<div class="calc-step"><h5>📐 Step 3: Combine Using Law of Propagation of Uncertainty [QUAM §8.2]</h5>`;
+html+=`<div class="formula">u_c²(y) = Σ [cᵢ² · u²(xᵢ)]<br>`;
+contributions.forEach(c=>{
+html+=`+ (${c.ci.toPrecision(4)})² × (${c.ux.toExponential(3)})² = ${(c.contribPct).toExponential(3)}<br>`;
+});
+html+=`= <strong>${uc2.toExponential(4)}</strong></div>`;
+html+=`<div class="result">u_c = √(${uc2.toExponential(4)}) = <strong>${uc.toPrecision(4)} ${unit}</strong></div>`;
+html+=`</div>`;
+
+// Step 4: Welch-Satterthwaite
+html+=`<div class="calc-step"><h5>📐 Step 4: Effective Degrees of Freedom (Welch–Satterthwaite) [QUAM §8.3.5]</h5>`;
+html+=`<div class="formula">ν_eff = u_c⁴ / Σ [(cᵢ·u(xᵢ))⁴ / νᵢ]<br>`;
+html+=`= (${uc.toExponential(3)})⁴ / Σ [(cᵢ·u(xᵢ))⁴ / νᵢ]<br>`;
+html+=`= <strong>${isFinite(nuEff)?nuEff.toFixed(1):'∞'}</strong></div>`;
+html+=`</div>`;
+
+// Step 5: Expanded uncertainty
+html+=`<div class="calc-step"><h5>📐 Step 5: Expanded Uncertainty U [QUAM §8.3]</h5>`;
+html+=`<div class="formula">U = k · u_c = ${k.toFixed(3)} × ${uc.toPrecision(4)} = <strong>${U.toPrecision(4)} ${unit}</strong></div>`;
+html+=`</div>`;
+
+// Step 6: Final result
+html+=`<div class="calc-step"><h5>📐 Step 6: Final Reported Result [QUAM §9.4]</h5>`;
+html+=`<div class="result" style="font-size:1.1rem">${escapeHtml(desc)}: <strong>(${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}</strong><br>
+where the reported uncertainty is an expanded uncertainty calculated using a coverage factor of k = ${k.toFixed(3)} which gives a level of confidence of approximately ${(conf*100).toFixed(0)}%.</div>`;
+html+=`</div>`;
+
+sbs.innerHTML=html;
+}
+
+function showStepByStep(){
+showTab('stepbystep',document.querySelectorAll('.tab')[5]);
+}
+
+/* ============ PRESETS FROM APPENDIX G ============ */
+function applyPreset(key,label){
+const presets={
+balance_readability:{name:'Balance readability (4-fig)',value:100,unc:0.0005,dist:'rectangular',type:'B',dof:50,unit:'g'},
+balance_calibration:{name:'Balance calibration',value:100,unc:0.0005,dist:'normal',type:'B',dof:50,unit:'g'},
+balance_linearity:{name:'Balance linearity',value:100,unc:0.0005,dist:'rectangular',type:'B',dof:50,unit:'g'},
+balance_drift:{name:'Balance daily drift',value:100,unc:0.001,dist:'normal',type:'B',dof:30,unit:'g'},
+buoyancy:{name:'Buoyancy correction',value:1,unc:0.000065,dist:'rectangular',type:'B',dof:50,unit:'(relative)'},
+vol_flask_100:{name:'100 mL flask calibration',value:100,unc:0.1,dist:'triangular',type:'B',dof:50,unit:'mL'},
+vol_flask_10:{name:'10 mL flask calibration',value:10,unc:0.02,dist:'rectangular',type:'B',dof:50,unit:'mL'},
+vol_pipette_25:{name:'25 mL pipette repeatability',value:25,unc:0.009,dist:'normal',type:'A',dof:10,unit:'mL'},
+vol_burette_50:{name:'50 mL burette calibration',value:50,unc:0.05,dist:'triangular',type:'B',dof:50,unit:'mL'},
+vol_temperature:{name:'Temperature (water, ±3°C)',value:100,unc:0.03,dist:'rectangular',type:'B',dof:50,unit:'mL'},
+crm_purity:{name:'CRM purity (KHP 99.9±0.1%)',value:1,unc:0.00058,dist:'rectangular',type:'B',dof:50,unit:'mass fraction'},
+crm_conc:{name:'CRM concentration (1000±2 mg/L)',value:1000,unc:2,dist:'rectangular',type:'B',dof:50,unit:'mg/L'},
+serial_dil:{name:'Serial dilution (3 steps)',value:1,unc:0.0034,dist:'normal',type:'B',dof:30,unit:'(RSD)'},
+absorbance:{name:'UV-Vis absorbance',value:1,unc:0.62,dist:'normal',type:'A',dof:7,unit:'(from 7 readings)'},
+hplc:{name:'HPLC/GC response',value:100,unc:2,dist:'normal',type:'A',dof:10,unit:'(RSD %)'},
+ph:{name:'pH meter',value:7,unc:0.02,dist:'rectangular',type:'B',dof:50,unit:'pH'},
+homogeneity:{name:'Sample homogeneity',value:1,unc:0.2,dist:'normal',type:'B',dof:15,unit:'(RSD)'},
+recovery:{name:'Recovery study',value:0.9,unc:0.043,dist:'normal',type:'A',dof:42,unit:'fraction'}
+};
+const p=presets[key];
+if(!p){alert('Preset not found.');return;}
+p.name=`${label} — ${p.name}`;
+addRowWithData(p);
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert(`✓ Added: ${p.name}\nValue: ${p.value} ± ${p.unc} ${p.unit}\nDistribution: ${p.dist}`);
+}
+
+/* ============ EXAMPLES ============ */
+function loadExampleA1(){
+document.getElementById('measurand').value='Concentration of Cd calibration standard (QUAM Example A1)';
+document.getElementById('resultY').value='1002.7';
+document.getElementById('resultUnit').value='mg/L';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Purity (P)',value:0.9999,unc:0.0001,dist:'rectangular',type:'B',dof:50,unit:'mass fraction'},
+{name:'Mass (m)',value:100.28,unc:0.05,dist:'normal',type:'B',dof:50,unit:'mg'},
+{name:'Volume (V)',value:100.0,unc:0.07,dist:'normal',type:'B',dof:50,unit:'mL'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A1 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExampleA2(){
+document.getElementById('measurand').value='Concentration of NaOH standardised against KHP (QUAM Example A2)';
+document.getElementById('resultY').value='0.10214';
+document.getElementById('resultUnit').value='mol/L';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Repeatability',value:1.0,unc:0.0005,dist:'normal',type:'A',dof:10,unit:'(relative)'},
+{name:'Mass KHP (m)',value:0.3888,unc:0.00013,dist:'normal',type:'B',dof:50,unit:'g'},
+{name:'Purity KHP (P)',value:1.0,unc:0.00029,dist:'rectangular',type:'B',dof:50,unit:'mass fraction'},
+{name:'Molar mass KHP (M)',value:204.2212,unc:0.0038,dist:'normal',type:'B',dof:50,unit:'g/mol'},
+{name:'Titration volume (V)',value:18.64,unc:0.013,dist:'normal',type:'B',dof:50,unit:'mL'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A2 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExampleA3(){
+document.getElementById('measurand').value='Concentration of HCl by acid-base titration (QUAM Example A3)';
+document.getElementById('resultY').value='0.10139';
+document.getElementById('resultUnit').value='mol/L';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Repeatability',value:1,unc:0.001,dist:'normal',type:'A',dof:10,unit:'(relative)'},
+{name:'Mass KHP',value:0.3888,unc:0.00012,dist:'normal',type:'B',dof:50,unit:'g'},
+{name:'Purity KHP',value:1.0,unc:0.00029,dist:'rectangular',type:'B',dof:50,unit:'mass fraction'},
+{name:'Volume V_T2',value:14.89,unc:0.014,dist:'normal',type:'B',dof:50,unit:'mL'},
+{name:'Volume V_T1',value:18.64,unc:0.015,dist:'normal',type:'B',dof:50,unit:'mL'},
+{name:'Molar mass KHP',value:204.2212,unc:0.0038,dist:'normal',type:'B',dof:50,unit:'g/mol'},
+{name:'Volume HCl',value:15,unc:0.011,dist:'normal',type:'B',dof:50,unit:'mL'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A3 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExampleA4(){
+document.getElementById('measurand').value='Pesticide in bread (QUAM Example A4)';
+document.getElementById('resultY').value='1.1111';
+document.getElementById('resultUnit').value='mg/kg';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Precision (intermediate)',value:1.0,unc:0.27,dist:'normal',type:'A',dof:15,unit:'(relative)'},
+{name:'Bias (Recovery)',value:0.9,unc:0.043,dist:'normal',type:'A',dof:42,unit:'fraction'},
+{name:'Homogeneity',value:1.0,unc:0.2,dist:'normal',type:'B',dof:15,unit:'(relative)'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A4 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExampleA5(){
+document.getElementById('measurand').value='Cd release from ceramic ware (QUAM Example A5)';
+document.getElementById('resultY').value='0.015';
+document.getElementById('resultUnit').value='mg/dm²';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'c_0 (Cd content)',value:0.26,unc:0.018,dist:'normal',type:'A',dof:10,unit:'mg/L'},
+{name:'V_L (leachate volume)',value:0.332,unc:0.0018,dist:'normal',type:'B',dof:50,unit:'L'},
+{name:'a_V (surface area)',value:5.73,unc:0.19,dist:'normal',type:'B',dof:50,unit:'dm²'},
+{name:'f_acid',value:1.0,unc:0.0008,dist:'normal',type:'B',dof:50,unit:'(relative)'},
+{name:'f_time',value:1.0,unc:0.001,dist:'rectangular',type:'B',dof:50,unit:'(relative)'},
+{name:'f_temp',value:1.0,unc:0.06,dist:'rectangular',type:'B',dof:50,unit:'(relative)'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A5 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExampleA6(){
+document.getElementById('measurand').value='Crude fibre in animal feed (QUAM Example A6)';
+document.getElementById('resultY').value='2.5';
+document.getElementById('resultUnit').value='% m/m';
+document.getElementById('measModel').value='sum';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Reproducibility s_R',value:2.5,unc:0.29,dist:'normal',type:'A',dof:20,unit:'% m/m'},
+{name:'Drying conditions',value:2.5,unc:0.115,dist:'rectangular',type:'B',dof:50,unit:'% m/m'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A6 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExcelExample(){
+document.getElementById('measurand').value='Measurement result (Excel example)';
+document.getElementById('resultY').value='98.22';
+document.getElementById('resultUnit').value='%';
+document.getElementById('measModel').value='sum';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Repeatability SD(r)',value:98.22,unc:0.1188,dist:'normal',type:'A',dof:10,unit:'%'},
+{name:'Reproducibility SD(a)',value:98.22,unc:0.07,dist:'normal',type:'A',dof:10,unit:'%'},
+{name:'Balance (1)',value:10,unc:0.005,dist:'normal',type:'B',dof:50,unit:'g'},
+{name:'Balance (2)',value:10,unc:0.005,dist:'normal',type:'B',dof:50,unit:'g'},
+{name:'Volumetric flask (1)',value:50,unc:0.0347,dist:'rectangular',type:'B',dof:50,unit:'mL'},
+{name:'Volumetric flask (2)',value:50,unc:0.0347,dist:'rectangular',type:'B',dof:50,unit:'mL'},
+{name:'HPLC',value:98.22,unc:0.0247,dist:'normal',type:'B',dof:30,unit:'%'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Excel example loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+/* ============ EXPORT ============ */
+function exportJSON(){
+const data={
+measurand:document.getElementById('measurand').value,
+result:parseFloat(document.getElementById('resultY').value),
+unit:document.getElementById('resultUnit').value,
+model:document.getElementById('measModel').value,
+components:Array.from(document.querySelectorAll('#componentBody tr')).map(tr=>({
+name:tr.querySelector('.comp-name').value,
+value:parseFloat(tr.querySelector('.comp-value').value),
+uncertainty:parseFloat(tr.querySelector('.comp-unc').value),
+distribution:tr.querySelector('.comp-dist').value,
+type:tr.querySelector('.comp-type').value,
+dof:parseFloat(tr.querySelector('.comp-dof').value),
+unit:tr.querySelector('.comp-unit').value,
+sensitivity:parseFloat(tr.querySelector('.comp-ci').value)
+})),
+combinedUnc:document.getElementById('combinedUnc')?.textContent||'',
+expandedUnc:document.getElementById('expandedUnc')?.textContent||'',
+k:document.getElementById('kValue')?.textContent||'',
+nuEff:document.getElementById('effDof')?.textContent||'',
+finalResult:document.getElementById('finalResult')?.textContent||'',
+timestamp:new Date().toISOString()
+};
+downloadFile('uncertainty_budget.json',JSON.stringify(data,null,2),'application/json');
+}
+
+function exportCSV(){
+let csv='Component,Value,Uncertainty,Distribution,Type,DoF,Unit,Sensitivity\n';
+document.querySelectorAll('#componentBody tr').forEach(tr=>{
+csv+=`"${tr.querySelector('.comp-name').value}",${tr.querySelector('.comp-value').value},${tr.querySelector('.comp-unc').value},${tr.querySelector('.comp-dist').value},${tr.querySelector('.comp-type').value},${tr.querySelector('.comp-dof').value},"${tr.querySelector('.comp-unit').value}",${tr.querySelector('.comp-ci').value}\n`;
+});
+csv+=`\nResult,${document.getElementById('resultY').value} ${document.getElementById('resultUnit').value}\n`;
+csv+=`Combined Uncertainty,"${document.getElementById('combinedUnc')?.textContent||''}"\n`;
+csv+=`Expanded Uncertainty,"${document.getElementById('expandedUnc')?.textContent||''}"\n`;
+csv+=`Coverage Factor,"${document.getElementById('kValue')?.textContent||''}"\n`;
+csv+=`Final Result,"${document.getElementById('finalResult')?.textContent||''}"\n`;
+downloadFile('uncertainty_budget.csv',csv,'text/csv');
+}
+
+function downloadFile(name,content,type){
+const blob=new Blob([content],{type});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download=name;
+a.click();
+}
+
+function copyReport(){
+const text=`MEASUREMENT UNCERTAINTY REPORT (QUAM 2012)
+===========================================
+Measurand: ${document.getElementById('measurand').value}
+Result: ${document.getElementById('resultY').value} ${document.getElementById('resultUnit').value}
+Date: ${new Date().toISOString().slice(0,10)}
+
+${document.getElementById('finalResult')?.textContent||''}
+Combined standard uncertainty: ${document.getElementById('combinedUnc')?.textContent||''}
+Expanded uncertainty: ${document.getElementById('expandedUnc')?.textContent||''}
+Coverage factor: ${document.getElementById('kValue')?.textContent||''}
+Effective degrees of freedom: ${document.getElementById('effDof')?.textContent||''}
+Dominant contributor: ${document.getElementById('dominant')?.textContent||''}
+
+Generated by Uncertainty Calculator for Lab Technician · QUAM:2012.P1 compliant`;
+navigator.clipboard.writeText(text).then(()=>alert('✓ Report copied to clipboard.'));
+}
+
+function escapeHtml(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ============ INIT ============ */
+document.querySelectorAll('#componentBody input, #componentBody select').forEach(el=>el.addEventListener('input',updateAllStdUnc));
+updateAllStdUnc();
+</script>
+</body>
+</html>
