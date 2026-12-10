@@ -1,0 +1,991 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SOP v4.0 for essential-oil GC-MS analysis, with a trilingual reading guide and a link to the ResearchGate method file.">
+<title>SOP GC-MS Essential Oils v4.0</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+@page WordSection1 {
+  size: 21.0cm 29.7cm;
+  margin: 2.2cm 1.8cm 2.2cm 1.8cm;
+  mso-header-margin: 1.0cm;
+  mso-footer-margin: 1.0cm;
+}
+div.WordSection1 { page: WordSection1; }
+body { font-family: "Times New Roman", serif; font-size: 11pt; line-height: 1.4; color: #111; }
+
+/* Cover page */
+.cover { text-align: center; page-break-after: always; padding-top: 4cm; }
+.cover h1 { font-size: 22pt; color: #1a3a5c; border: none; line-height: 1.3; margin-bottom: 1cm; }
+.cover .doc-type { font-size: 14pt; color: #555; font-style: italic; margin-bottom: 2cm; }
+.cover .box { border: 2pt solid #1a3a5c; padding: 20pt; max-width: 14cm; margin: 2cm auto; text-align: left; font-size: 11pt; }
+.cover .box p { margin: 6pt 0; }
+.cover .doi { margin-top: 3cm; font-size: 11pt; color: #1a3a5c; font-weight: bold; }
+
+/* Headings */
+h1 { font-size: 17pt; color: #1a3a5c; border-bottom: 2pt solid #1a3a5c; padding-bottom: 6pt; margin-top: 0; margin-bottom: 12pt; }
+h2 { font-size: 13pt; color: #1a3a5c; border-bottom: 1pt solid #ccc; padding-bottom: 3pt; margin-top: 20pt; margin-bottom: 8pt; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #1a3a5c; margin-top: 14pt; margin-bottom: 6pt; page-break-after: avoid; }
+h4 { font-size: 11pt; color: #333; margin-top: 10pt; margin-bottom: 4pt; }
+
+p { margin: 6pt 0; text-align: justify; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1pt solid #888; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #e8edf2; font-weight: bold; }
+table.narrow td, table.narrow th { font-size: 9pt; }
+
+/* Special boxes */
+.abstract { background: #f4f6f9; border-left: 4pt solid #1a3a5c; padding: 10pt 14pt; margin: 12pt 0; font-size: 10.5pt; }
+.abstract h2 { border: none; margin-top: 0; font-size: 12pt; }
+.warning { background: #fff4e5; border-left: 4pt solid #d97706; padding: 8pt 12pt; margin: 10pt 0; font-size: 10pt; }
+.note { background: #e8f4ea; border-left: 4pt solid #2e7d32; padding: 8pt 12pt; margin: 10pt 0; font-size: 10pt; }
+.eqblock { font-family: "Consolas", "Courier New", monospace; background: #f4f4f4; border-left: 3pt solid #666; padding: 8pt 12pt; margin: 10pt 0; font-size: 10pt; white-space: pre-wrap; page-break-inside: avoid; }
+
+/* Lists */
+ul, ol { margin: 6pt 0 6pt 20pt; padding: 0; }
+li { margin-bottom: 3pt; text-align: justify; }
+
+/* References */
+.refs { font-size: 9.5pt; line-height: 1.4; }
+.refs li { margin-bottom: 4pt; }
+
+/* Utilities */
+.pagebreak { page-break-before: always; }
+.footer { text-align: center; font-size: 9pt; color: #666; margin-top: 24pt; border-top: 1pt solid #ccc; padding-top: 8pt; }
+.center { text-align: center; }
+.small { font-size: 9.5pt; }
+code { font-family: "Consolas", monospace; background: #f0f0f0; padding: 1pt 3pt; font-size: 10pt; }
+.site-shell { max-width: 1080px; margin: 0 auto 28px; padding: 18px; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #10272b; }
+.sitebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #dce8e2; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgb(18 40 45 / 7%); }
+.sitebar a { color: #075e57; font-weight: 700; text-decoration: none; }
+.sitebar nav { display: flex; flex-wrap: wrap; gap: 16px; margin-inline-start: auto; }
+.sitebar select { padding: 8px 10px; border: 1px solid #cbd9d2; border-radius: 7px; background: #fff; font: inherit; }
+.guide { margin-top: 16px; padding: clamp(20px, 4vw, 36px); border-radius: 16px; background: linear-gradient(135deg, #10272b, #165b54); color: #f4fbf7; box-shadow: 0 18px 42px rgb(16 39 43 / 16%); }
+.guide .eyebrow { color: #b7ead3; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.guide h2 { margin: 10px 0; border: 0; color: #fff; font: 750 clamp(24px, 4vw, 34px)/1.2 "Segoe UI", Tahoma, Arial, sans-serif; }
+.guide p, .guide li { color: #e0eee8; font: 15px/1.7 "Segoe UI", Tahoma, Arial, sans-serif; text-align: start; }
+.guide ol { padding-inline-start: 22px; }
+.guide .notice { margin-top: 16px; padding: 12px 14px; border-inline-start: 3px solid #d3a548; border-radius: 7px; background: rgb(255 255 255 / 8%); color: #fff; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.guide-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 14px; border-radius: 7px; background: #d7f0e2; color: #075e57; font: 700 13px "Segoe UI", Tahoma, Arial, sans-serif; text-decoration: none; }
+.guide-actions a.secondary { border: 1px solid rgb(255 255 255 / 45%); background: transparent; color: #fff; }
+.WordSection1 { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+@media (max-width: 600px) { .site-shell { padding: 10px; } .sitebar nav { margin-inline-start: 0; width: 100%; } .WordSection1 { padding: 0 12px; } }
+@media print { .site-shell { display: none; } .WordSection1 { max-width: none; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="site-shell">
+  <header class="sitebar">
+    <a href="index.html" data-i18n="home">UALS · GC-MS</a>
+    <nav aria-label="Related pages">
+      <a href="gcms-method-simulator.html" data-i18n="simLink">Open method simulator</a>
+      <a href="https://doi.org/10.13140/RG.2.2.23821.40169" target="_blank" rel="noopener noreferrer" data-i18n="sourceLink">ResearchGate method · File available ↗</a>
+    </nav>
+    <label>
+      <span class="small" data-i18n="language">Language</span>
+      <select id="guideLanguage" aria-label="Guide language">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+  </header>
+  <section class="guide" id="readingGuide" lang="en" dir="ltr" aria-live="polite">
+    <div class="eyebrow" data-i18n="eyebrow">ResearchGate method · File available</div>
+    <h2 data-i18n="guideTitle">Essential-oil GC-MS method · SOP v4.0</h2>
+    <p data-i18n="guideIntro">This page presents the supplied SOP v4.0 in its original English, with a short reading guide in Arabic, English, and German. The source method is identified by its DOI and linked to ResearchGate.</p>
+    <ol>
+      <li data-i18n="stepOne">Prepare the oil sample and n-alkane standards, then run them using the same GC conditions.</li>
+      <li data-i18n="stepTwo">Calculate KRI from retention times and use mass spectra together with reference indices to assess identities.</li>
+      <li data-i18n="stepThree">Review quality-control checks and report method settings, retention data, and relative peak areas.</li>
+    </ol>
+    <div class="notice"><span data-i18n="notice">The simulator is an educational model of the oven program and retention-index interpolation. It does not control an instrument or replace validated laboratory procedures.</span> <a href="https://doi.org/10.13140/RG.2.2.23821.40169" target="_blank" rel="noopener noreferrer">10.13140/RG.2.2.23821.40169</a></div>
+    <div class="guide-actions">
+      <a href="#sop-document" data-i18n="readSop">Read the complete SOP below</a>
+      <a class="secondary" href="gcms-method-simulator.html" data-i18n="trySim">Try the method simulator</a>
+    </div>
+  </section>
+</div>
+<div class="WordSection1" id="sop-document">
+
+<!-- ============================================================ -->
+<!-- COVER PAGE -->
+<!-- ============================================================ -->
+<div class="cover">
+<h1>Standard Operating Procedure (SOP)<br>
+Analysis of Essential Oils by GC-MS</h1>
+
+<p class="doc-type">Including Kovats Retention Index (KRI) Calculation,<br>
+Compound Identification, and Scientific Justification of<br>
+Critical Method Parameters</p>
+
+<div class="box">
+<p><strong>Document Code:</strong> SOP-GCMS-EO</p>
+<p><strong>Version:</strong> 4.0</p>
+<p><strong>Effective Date:</strong> 7/11/2026</p>
+<p><strong>Author:</strong> Mohammad Asaad Mousa</p>
+<p><strong>Role:</strong> Chemical Laboratory Technician</p>
+<p><strong>Approved by:</strong> Mohammad M. A. Mousa</p>
+</div>
+
+<p class="doi">DOI: 10.13140/RG.2.2.23821.40169</p>
+<p class="small">https://doi.org/10.13140/RG.2.2.23821.40169</p>
+<p class="small"><a href="https://doi.org/10.13140/RG.2.2.23821.40169" target="_blank" rel="noopener noreferrer">ResearchGate · Method file available</a> · November 2026</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1 -->
+<!-- ============================================================ -->
+<h2>1. Scope and Field of Application</h2>
+
+<p>This Standard Operating Procedure (SOP) describes the analysis of essential oils,
+plant extracts, and aroma fractions by gas chromatography coupled with mass
+spectrometry (GC-MS). The procedure covers:</p>
+
+<ol>
+<li>Sample preparation</li>
+<li>GC-MS operating conditions</li>
+<li>Alkane standard run for KRI calculation</li>
+<li>Compound identification using mass spectral matching and Kovats Retention Indices (KRI)</li>
+<li>Relative quantification by peak area normalisation</li>
+</ol>
+
+<p>The method is applicable to essential oils, plant extracts, and aroma fractions
+within the KRI range <strong>800–2500</strong> (the typical volatile region).
+Two critical method parameters — the <strong>4.5-minute solvent delay</strong> and
+the <strong>250 °C injector ceiling</strong> — are defined and scientifically
+justified in <strong>Appendix B</strong> of this document.</p>
+
+<!-- ============================================================ -->
+<!-- SECTION 2 -->
+<!-- ============================================================ -->
+<h2>2. Normative References</h2>
+
+<ol>
+<li>Adams, R.P. (2017). <em>Identification of Essential Oil Components by Gas Chromatography/Mass Spectrometry</em>, 4.1 ed. Allured Publishing.</li>
+<li>Babushok, V.I., Linstrom, P.J., Zenkevich, I.G. (2011). Retention Indices for Frequently Reported Compounds of Plant Essential Oils. <em>J. Phys. Chem. Ref. Data</em>, 40, 043101.</li>
+<li>NIST Chemistry WebBook. https://webbook.nist.gov</li>
+<li>PubChem Database. https://pubchem.ncbi.nlm.nih.gov</li>
+<li>ICH Q2(R1). <em>Validation of Analytical Procedures: Text and Methodology</em>.</li>
+<li>Mousa, M. A. M. (2026). SOP Analysis of Essential Oils by GC-MS, v4.0. DOI: 10.13140/RG.2.2.23821.40169.</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- SECTION 3 -->
+<!-- ============================================================ -->
+<h2>3. Materials and Equipment</h2>
+
+<h3>3.1 Reagents and Standards</h3>
+<ol>
+<li>Essential oil sample (neat or as received)</li>
+<li>HPLC-grade acetonitrile or hexane (solvent)</li>
+<li>n-Alkane standard mixture — C8 to C30 (even or single-numbered)</li>
+<li>Optional: C8–C20 mixture for shorter runs</li>
+</ol>
+
+<h3>3.2 Instrumentation</h3>
+<ol>
+<li>Gas chromatograph coupled with a mass spectrometer (GC-MS)</li>
+<li>Column: (5%-phenyl)-methylpolysiloxane (e.g., DB-5, HP-5, Rxi-5Sil), 30 m × 0.25 mm i.d. × 0.25 µm film thickness</li>
+<li>Carrier gas: Helium (purity ≥ 99.999%), constant flow 1.0 mL/min</li>
+<li>Autosampler or manual injection (1 µL syringe)</li>
+</ol>
+
+<h3>3.3 Software and Libraries</h3>
+<ol>
+<li>GC-MS control and data acquisition software</li>
+<li>NIST/NIH Mass Spectral Library (version 2.0f or newer)</li>
+<li>KRI calculation tool (or manual calculation in spreadsheet)</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- SECTION 4 -->
+<!-- ============================================================ -->
+<h2>4. Procedure</h2>
+
+<h3>4.1 Sample Preparation</h3>
+<ol>
+<li>Prepare a 1 mg/mL solution of the essential oil in HPLC-grade acetonitrile (or hexane).</li>
+<li>Vortex or sonicate for 1–2 minutes to ensure complete dissolution.</li>
+<li>If the solution is turbid, filter through a 0.45 µm PTFE syringe filter into a GC vial.</li>
+<li>Transfer ~1 mL to a 2 mL autosampler vial and cap tightly.</li>
+</ol>
+
+<h3>4.2 Alkane Standard Preparation</h3>
+<p>Prepare the n-alkane mixture at the same concentration (1 mg/mL each) in the same solvent.</p>
+
+<h3>4.3 GC-MS Operating Conditions</h3>
+
+<table>
+<tr><th style="width:35%;">Parameter</th><th>Setting</th></tr>
+<tr><td>Injector temperature</td><td><strong>250 °C</strong> (see Appendix B, Section 6)</td></tr>
+<tr><td>Injection volume</td><td>1 µL</td></tr>
+<tr><td>Split ratio</td><td>1:100 (or 1:50 for more sensitivity)</td></tr>
+<tr><td>Carrier gas flow</td><td>1.0 mL/min constant flow</td></tr>
+<tr><td>Oven program</td><td>Initial: 50 °C (hold 2 min) → ramp: 4 °C/min → final: 280 °C (hold 5 min)</td></tr>
+<tr><td><strong>Solvent delay</strong></td><td><strong>4.5 minutes</strong> (see Appendix B, Section 5)</td></tr>
+<tr><td>MS ionisation mode</td><td>EI+, 70 eV</td></tr>
+<tr><td>Source temperature</td><td>250 °C</td></tr>
+<tr><td>Scan range</td><td>m/z 50–500</td></tr>
+<tr><td>Scan mode</td><td>Full scan (post solvent delay)</td></tr>
+</table>
+
+<div class="note">
+<strong>Note on solvent delay:</strong> The solvent delay must be set such that no data are acquired before KRI ≈ 800. On a DB-5 column, acetonitrile (RI ~600) elutes before 4.5 min under this program. Hexane (RI ~600) is similar. The full scientific justification of the 4.5-minute value is provided in <strong>Appendix B</strong>.
+</div>
+
+<div class="warning">
+<strong>CRITICAL WARNING — Injector temperature:</strong> Never use an injector temperature above 250 °C for thymol, carvacrol, or eugenol. At 280 °C, these compounds undergo severe fragmentation:
+<ul style="margin-top:6pt;">
+<li>Ions with m/z &lt; 135 (e.g., 91, 77, 107, 65) become more abundant than m/z 135.</li>
+<li>The base peak shifts from 135 to lower masses.</li>
+<li>The mass spectrum no longer matches the library, and match factor drops below 800 (often &lt; 500).</li>
+</ul>
+<p style="margin-top:6pt;">Even a new liner will not prevent this degradation at 280 °C. If your method currently uses a 280 °C injector, reduce immediately to <strong>220–240 °C</strong>. The full scientific justification is provided in <strong>Appendix B, Section 6</strong>.</p>
+</div>
+
+<p><strong>Note:</strong> If the essential oil contains both very volatile monoterpenes (KRI &lt; 900) and phenolics, use the modified conditions (240 °C injector) to protect the phenolics. The slightly lower injector temperature does not affect elution of heavier compounds (up to KRI 2500).</p>
+
+<h3>4.4 Run Sequence</h3>
+<ol>
+<li>Run a blank (pure solvent) to check for contamination.</li>
+<li>Run the n-alkane standard to obtain retention times of C8–C30.</li>
+<li>Run the essential oil sample (at least one injection; duplicate recommended).</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- SECTION 5 -->
+<!-- ============================================================ -->
+<h2>5. Data Analysis</h2>
+
+<h3>5.1 Calculating Kovats Retention Index (KRI)</h3>
+
+<p>For a compound eluting between two consecutive n-alkanes with carbon numbers z (smaller) and z+1 (larger):</p>
+
+<p><strong>For even-numbered alkane series (C8, C10, C12, …):</strong></p>
+<div class="eqblock">KRI = 100 × 2 × (RT_x − RT_z) / (RT_z+1 − RT_z) + 100 × z</div>
+
+<p><strong>For single-numbered alkane series (C8, C9, C10, …):</strong></p>
+<div class="eqblock">KRI = 100 × 1 × (RT_x − RT_z) / (RT_z+1 − RT_z) + 100 × z</div>
+
+<p>where:</p>
+<ul>
+<li><strong>RT_x</strong> = retention time of unknown compound</li>
+<li><strong>RT_z</strong> = retention time of the n-alkane eluting before the compound</li>
+<li><strong>RT_z+1</strong> = retention time of the n-alkane eluting after the compound</li>
+</ul>
+
+<p><strong>Important:</strong> Use the same column and temperature program for both the alkane standard and the sample.</p>
+
+<h3>5.2 Compound Identification</h3>
+
+<p>A compound is considered identified when both criteria are met:</p>
+
+<table>
+<tr><th style="width:50%;">Criterion</th><th>Acceptance</th></tr>
+<tr><td>Mass spectral match (NIST library)</td><td>≥ 80% (forward match)</td></tr>
+<tr><td>KRI match with literature</td><td>Calculated KRI ± 10 units of published value (Adams, NIST, Babushok)</td></tr>
+</table>
+
+<p>If the mass spectral match is high but KRI deviates by &gt; 20 units, the identification is tentative — report as "tentative" or check for isomer interference.</p>
+
+<h3>5.3 Quantification (Relative %)</h3>
+
+<p>Use peak area normalisation (assuming all components have similar response factors — suitable for essential-oil profiling):</p>
+
+<div class="eqblock">% Area = (Peak area of compound) / (Total integrated peak area of all compounds in the chromatogram) × 100</div>
+
+<ol>
+<li>Exclude the solvent region (before solvent delay) and any non-volatile tailing above KRI 2500.</li>
+<li>Report percentages to two decimal places.</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- SECTION 6 -->
+<!-- ============================================================ -->
+<h2>6. Quality Control and System Suitability</h2>
+
+<ol>
+<li>Blank injection after alkane standard and after sample → no carryover peaks.</li>
+<li>Alkane standard retention times should be stable within ±0.05 min across runs.</li>
+<li>KRI of a known reference compound (e.g., n-octanal or limonene) should be within ± 5 units of literature.</li>
+<li>Column performance check: peaks should be symmetrical; tailing factor &lt; 2.0 for major peaks.</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- SECTION 7 -->
+<!-- ============================================================ -->
+<h2>7. Reporting</h2>
+
+<p>The final report must include:</p>
+<ul>
+<li>Sample name and date of analysis</li>
+<li>GC-MS conditions (column, temperature program, flow, solvent delay, injector temperature)</li>
+<li>Table with columns: Peak No., Compound Name, Retention Time (min), KRI (calc.), KRI (lit.), % Area, Match Factor</li>
+<li>Literature source used for KRI (e.g., Adams, NIST, Babushok)</li>
+<li>Chromatogram (TIC) with labelled peaks</li>
+</ul>
+
+<p><strong>Example from ginger oil:</strong></p>
+
+<table>
+<tr><th>Compound</th><th>R.T. (min)</th><th>KRI (calc.)</th><th>KRI (lit.)</th><th>% Area</th></tr>
+<tr><td>Camphene</td><td>10.13</td><td>948.7</td><td>946–950</td><td>32.2</td></tr>
+<tr><td>l-Zingiberene</td><td>30.09</td><td>1496.6</td><td>1493–1497</td><td>25.9</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- SECTION 8 -->
+<!-- ============================================================ -->
+<h2>8. Safety and Waste Disposal</h2>
+
+<ul>
+<li>Acetonitrile and hexane are flammable and toxic — use in a fume hood.</li>
+<li>Essential oil samples may be skin irritants — wear gloves.</li>
+<li>Dispose of organic solvents in designated hazardous waste containers.</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- SECTION 9 -->
+<!-- ============================================================ -->
+<h2>9. References</h2>
+
+<p>See Section 2 (Normative References) plus references cited in Appendix B and Appendix C.</p>
+
+<!-- ============================================================ -->
+<!-- SECTION 10 -->
+<!-- ============================================================ -->
+<h2>10. Revision History</h2>
+
+<table>
+<tr><th>Version</th><th>Date</th><th>Description of Changes</th></tr>
+<tr><td>1.0</td><td>15-Jun-2023</td><td>Initial version (original PDF)</td></tr>
+<tr><td>2.0</td><td>14/5/2026</td><td>Added KRI calculation details, quality control section, reporting template, alignment with KRI regions (800–2500)</td></tr>
+<tr><td>3.0</td><td>26/5/2026</td><td>Added Scientific Article: Reference Importance of Two Essential Books (Appendix C)</td></tr>
+<tr><td><strong>4.0</strong></td><td><strong>7/11/2026</strong></td><td><strong>Added Appendix B: Scientific Justification of the Solvent Delay (4.5 min) and Injector Temperature Ceiling (250 °C), including equations, manufacturer documentation, ICH Q2(R1) criteria, and response to methodological skepticism. Added Appendix D: Experimental Verification Protocol.</strong></td></tr>
+</table>
+
+<p><strong>Approved by:</strong> Mohammad M. A. Mousa &nbsp;&nbsp; <strong>Date:</strong> 7/11/2026</p>
+
+<!-- ============================================================ -->
+<!-- APPENDIX A -->
+<!-- ============================================================ -->
+<div class="pagebreak"></div>
+<h2>Appendix A — Understanding KRI Regions in Essential Oil GC-MS Analysis</h2>
+
+<p>When analysing essential oils by GC-MS, the chromatogram can be divided into distinct KRI regions based on the volatility of the eluting compounds. These regions are defined using the Kovats Retention Index (RI), calculated relative to a homologous series of n-alkanes.</p>
+
+<h3>A.1 The Solvent Region (RI &lt; ~800)</h3>
+<p>This is where the injection solvent appears. For example, hexane or acetonitrile has a typical RI of 600–700 on a 5%-phenylmethylpolysiloxane column (e.g., DB-5). Because the solvent peak is massive, a solvent delay is routinely applied for two critical reasons:</p>
+<ul>
+<li><strong>Instrument protection:</strong> The large solvent load can damage the mass spectrometer filament or saturate the detector.</li>
+<li><strong>Detection sensitivity:</strong> Without a solvent delay, the overwhelming solvent signal raises the baseline noise and suppresses the signal of early-eluting analytes. As a result, the signal-to-noise ratio (S/N) for those target compounds can drop below 3:1, falling under the limit of detection (LOD) and making reliable identification or quantification impossible.</li>
+</ul>
+
+<h3>A.2 The Essential Oil Volatile Region (RI ~800–2500)</h3>
+<p>The overwhelming majority of essential oil constituents elute in this range:</p>
+<ul>
+<li>Monoterpene hydrocarbons (e.g., α-pinene, limonene): typically ~800–1200</li>
+<li>Oxygenated monoterpenes (e.g., linalool, camphor): typically ~1200–1600</li>
+<li>Sesquiterpene hydrocarbons (e.g., β-caryophyllene): typically ~1400–1800</li>
+<li>Oxygenated sesquiterpenes and heavier phenylpropanoids (e.g., eugenol, cedrol): can extend up to ~2000–2500</li>
+</ul>
+<p>This span represents the analytical "sweet spot" for identifying volatile aroma compounds. Matching both the mass spectrum and the experimental RI value against libraries (such as Adams' database) within this region is the standard approach for reliable compound identification.</p>
+
+<h3>A.3 The High Boiling / Heavy Fraction (RI &gt; ~2500)</h3>
+<p>Some fixed oils, waxes, diterpenes, or non-volatile residues may elute later, but in true essential oils (steam-distilled volatiles), components with RI &gt; 2500 are scarce. If present, they are often excluded from routine volatile profiling.</p>
+
+<p>In summary, while hexane (RI 600) is a key part of the solvent region that is intentionally bypassed, the diagnostically relevant KRI region for an essential oil's volatile composition lies firmly between <strong>800 and 2500</strong>.</p>
+
+<!-- ============================================================ -->
+<!-- APPENDIX B — THE NEW SCIENTIFIC ARTICLE -->
+<!-- ============================================================ -->
+<div class="pagebreak"></div>
+<h1 style="text-align:center;">Appendix B</h1>
+<h2 style="text-align:center; border:none;">Scientific Justification of the 4.5-Minute Solvent Delay<br>and the 250 °C Injector Limit in GC-MS Essential-Oil Analysis</h2>
+<p class="center"><em>A Unified Response to Methodological Skepticism</em></p>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Skepticism about two parameters of the present SOP — the 4.5-minute solvent
+delay and the 250 °C injector ceiling — usually rests on a false dichotomy:
+that each value is either an arbitrary safety margin or an unnecessary
+restriction that sacrifices analytical performance. This appendix demonstrates
+that neither is true. Both parameters are the <strong>unique solutions to
+bounded optimisation problems</strong> defined by two independent constraints —
+hardware protection and analytical validity — and calibrated to the SOP's own
+KRI-region framework (Solvent region KRI &lt; 800; Essential-oil volatile
+region KRI 800–2500; Heavy fraction KRI &gt; 2500).</p>
+
+<p>For the solvent delay, <strong>hexanal (KRI = 800 on DB-5)</strong> is the
+boundary compound: the lowest-KRI analyte of diagnostic relevance. Because the
+SOP's alkane-standard table places C8 (KRI 800) at 4.66 min under the adopted
+programme, the 4.5-minute delay sits immediately before the KRI-800 boundary —
+long enough to clear hexane (RI ≈ 600) and to satisfy S/N ≥ 10 under
+ICH Q2(R1), yet short enough to preserve hexanal quantitatively.</p>
+
+<p>For the injector, the 250 °C ceiling is dictated by the <strong>thermal
+lability of the phenolic constituents</strong> (thymol, carvacrol, eugenol).
+At 280 °C these compounds undergo severe in-port fragmentation: the base peak
+shifts from m/z 135 to lower masses (91, 77, 107, 65), the mass spectrum no
+longer matches the library, and the match factor collapses below 800 — often
+below 500. The injector limit is therefore not a convention but a
+<strong>chemical constraint</strong> on the same footing as the solvent delay.</p>
+
+<p>The two parameters are shown to obey the same logic: <strong>too little
+protection produces invalid data; too much protection destroys analytes.</strong>
+The adopted values (4.5 min; 250 °C) are the points at which the method is
+simultaneously safe and complete.</p>
+
+<p class="small"><strong>Keywords:</strong> GC-MS; solvent delay; injector
+temperature; Kovats Retention Index; essential oils; hexanal; thymol;
+carvacrol; eugenol; ICH Q2(R1); signal-to-noise; thermal degradation.</p>
+</div>
+
+<h3>B.1 Introduction: The Skeptical Position and Its Two Variants</h3>
+
+<p>Two objections are commonly raised against the protective parameters of this SOP:</p>
+
+<p><strong>Objection A — "The solvent delay is unnecessary or arbitrary."</strong>
+The claim takes two forms: (i) modern detectors tolerate solvent, so a delay
+is not needed; (ii) 4.5 min is a conventional figure unrelated to any
+analyte-specific boundary.</p>
+
+<p><strong>Objection B — "The injector could be run hotter for better
+volatilisation."</strong> The claim is that raising the injector above 250 °C
+would improve transfer of heavy compounds without analytical cost.</p>
+
+<p>Both objections fail for the same reason: <strong>they consider only one
+constraint.</strong> Each parameter is governed by two independent constraints
+that must be satisfied simultaneously — a lower bound imposed by hardware
+protection and quantitative validity, and an upper bound imposed by the
+chemical identity and stability of the analytes themselves. Section 4.3 of
+this SOP encodes both: the solvent delay is stated to be <em>"to protect
+filament from solvent peak, KRI &lt; 800"</em>, and the CRITICAL WARNING
+states <em>"Never use an injector temperature above 250 °C for thymol,
+carvacrol, or eugenol."</em> This appendix formalises and defends that design.</p>
+
+<h3>B.2 The KRI-Region Framework Defines the Boundary at KRI ≈ 800</h3>
+
+<p>As established in Appendix A, the boundary at <strong>KRI ≈ 800</strong> is
+not arbitrary: it is the lower limit of the diagnostically relevant region.
+The SOP states explicitly: <em>"The solvent delay must be set such that no
+data are acquired before KRI ≈ 800."</em> The delay is therefore defined
+<strong>relative to a KRI boundary</strong>, not relative to a fixed time
+chosen by convention.</p>
+
+<p><strong>Hexanal is the boundary compound.</strong> Its KRI on DB-5 is 800
+(Adams 1995; independent determinations 784, 797–799). It is a genuine,
+frequently reported essential-oil constituent — found at 13.71% in lettuce
+seed oil and 14.5–15.98% in other plant volatile profiles — and is not an
+artefact. Hexanal therefore <em>is</em> the first compound of the essential-oil
+volatile region: the lowest-KRI analyte that the method is designed to detect
+and quantify. This factual anchor converts the delay from a convention into a
+calculated parameter.</p>
+
+<h3>B.3 Lower Bound (I): Hardware Protection</h3>
+
+<h4>B.3.1 Filament Burnout</h4>
+<p>Agilent's MSD maintenance documentation states: <em>"When setting up data
+acquisition parameters, set the solvent delay so that the analyzer will not
+turn on while the solvent peak is eluting"</em>, and warns that failure to do
+so causes early filament failure. The mechanism is oxidative and pyrolytic: a
+hot tungsten/rhenium filament in a solvent-rich atmosphere undergoes
+accelerated oxidation, carbide formation, and erosion, reducing emission
+current and ultimately causing burnout. PerkinElmer training materials define
+the purpose of solvent delay as <em>"to prevent a large amount of solvent from
+entering the mass spectrometer and burning out the filament"</em>, and the
+<strong>PerkinElmer Torion T-9 User Manual (p. 154)</strong> specifies the
+settings controlling <em>"the number of seconds to wait until the filament
+starts."</em></p>
+
+<h4>B.3.2 Electron Multiplier Degradation</h4>
+<p>A solvent bolus generates an ion current exceeding the linear dynamic range
+of the electron multiplier. Agilent method-development guidance warns of
+<em>"saturation of the source, the quad, and the electron multiplier,"</em>
+producing <em>"invalid quantitation results as a result of space charging
+effects,"</em> with the explicit caveat that <em>"continual improper use could
+damage the system."</em> The same guidance mandates: <em>"Make sure the solvent
+delay is long enough that all the solvent has eluted before the filament is
+turned on."</em></p>
+
+<h4>B.3.3 Ion Source Contamination</h4>
+<p>Solvent cracking deposits carbon and polymerised residues on source lenses
+and the repeller. Technical guidance on source maintenance notes that if the
+filament is opened before the solvent peak has fully eluted, <em>"it is
+relatively easy for the ion source to accumulate carbon and reduce filament
+life."</em> The consequence is sensitivity loss, mass discrimination, and
+frequent, costly cleaning.</p>
+
+<h4>B.3.4 Additional Hardware Risks</h4>
+<p>Beyond the three canonical risks, solvent overload stresses the turbopump
+through abrupt pressure transients and can perturb mass-axis calibration by
+contaminating the reference gas used for tuning. These are secondary but
+cumulative.</p>
+
+<h4>B.3.5 Hardware Constraint</h4>
+<div class="eqblock">SD ≥ t_end(solvent) + Δt_margin,      Δt_margin ≈ 0.3–0.5 min</div>
+<p>where <code>t_end</code> is the time at which the solvent peak returns to
+baseline (not its apex). The SOP's hexane (RI ≈ 600) elutes before 4.5 min
+under the adopted programme, so this constraint is satisfied with margin.</p>
+
+<h3>B.4 Lower Bound (II): Quantitative Validity and ICH Q2(R1)</h3>
+
+<h4>B.4.1 Regulatory Definitions</h4>
+<p>Under ICH Q2(R1), harmonised with USP &lt;1225&gt; and ChP &lt;9101&gt;:</p>
+<div class="eqblock">LOD = 3 × (S/N)          LOQ = 10 × (S/N)</div>
+<p>A peak with S/N &lt; 3 is not statistically distinguishable from noise; a
+peak with S/N &lt; 10 is detectable but <strong>not quantifiable</strong> with
+acceptable precision.</p>
+
+<h4>B.4.2 Why the Solvent Tail Violates S/N ≥ 10</h4>
+<p>During and immediately after the solvent tail, three effects degrade S/N:</p>
+<ol>
+<li><strong>Baseline elevation</strong> — the solvent tail raises chemical noise (N) without a corresponding increase in analyte signal (S).</li>
+<li><strong>Detector recovery</strong> — the electron multiplier requires finite recovery after saturation, during which response is non-linear.</li>
+<li><strong>Pressure and ion-current fluctuation</strong> — the bolus perturbs source pressure and total ion current, adding random noise.</li>
+</ol>
+<p>The SOP states this directly: <em>"Without a solvent delay, the overwhelming
+solvent signal raises the baseline noise and suppresses the signal of
+early-eluting analytes. As a result, the signal-to-noise ratio (S/N) for those
+target compounds can drop below 3:1, falling under the limit of detection
+(LOD) and making reliable identification or quantification impossible."</em></p>
+
+<h4>B.4.3 Quantitative Constraint</h4>
+<div class="eqblock">SD ≥ t_(S/N ≥ 10)</div>
+<p>Data acquired before this time are not merely noisy — they are
+<strong>regulatorily invalid for quantitation</strong>. The solvent delay
+therefore defines a <strong>validity boundary</strong>, not merely a safety
+margin.</p>
+
+<h3>B.5 Upper Bound: The Hexanal Constraint (KRI = 800)</h3>
+
+<p>A solvent delay cannot be extended indefinitely "for safety." It must
+terminate before the first analyte of interest elutes. GC-MS method guidance
+states this explicitly: the delay <em>"should be set just after the solvent
+has passed through the column and before your first analyte of interest
+elutes."</em></p>
+
+<p>In the present method, the first analyte of interest is <strong>hexanal
+(KRI = 800)</strong>. This imposes an upper bound:</p>
+
+<div class="eqblock">SD &lt; t_R(hexanal)</div>
+
+<p>If the delay were extended, for example, to 6 or 7 min "to be extra safe,"
+hexanal would be irretrievably lost. The precaution would become an analytical
+error — and, because hexanal is the boundary compound of the SOP's volatile
+region, the method would systematically exclude the lowest-KRI end of its
+declared scope (KRI 800–2500).</p>
+
+<h3>B.6 The Injector Temperature Constraint (≤ 250 °C): Thermal Degradation of Phenolic Constituents</h3>
+
+<h4>B.6.1 The Problem</h4>
+<p>The injector is the first place an analyte meets heat. For most monoterpenes
+and sesquiterpenes, an injector at 250–280 °C is harmless. But for the
+<strong>phenolic constituents</strong> — thymol, carvacrol, and eugenol — the
+injector is a degradation reactor, not merely a vaporisation chamber.</p>
+
+<div class="warning">
+<strong>CRITICAL WARNING (SOP §4.3):</strong> <em>"Never use an injector
+temperature above 250 °C for thymol, carvacrol, or eugenol. At 280 °C, these
+compounds undergo severe fragmentation: ions with m/z &lt; 135 (e.g., 91, 77,
+107, 65) become more abundant than m/z 135. The base peak shifts from 135 to
+lower masses. The mass spectrum no longer matches the library, and match
+factor drops below 800 (often &lt; 500). Even a new liner will not prevent
+this degradation at 280 °C."</em>
+</div>
+
+<h4>B.6.2 The Mechanism</h4>
+<p>Thymol (2-isopropyl-5-methylphenol), carvacrol (5-isopropyl-2-methylphenol),
+and eugenol (4-allyl-2-methoxyphenol) share a structural feature: a phenolic
+ring bearing an alkyl or allyl substituent. At elevated injector temperatures
+(≈280 °C and above), this structure undergoes <strong>thermal dissociation and
+in-port fragmentation</strong>:</p>
+<ul>
+<li>The molecular ion (m/z 150 for thymol/carvacrol; m/z 164 for eugenol) and the characteristic phenolic fragment at <strong>m/z 135</strong> lose abundance.</li>
+<li>Low-mass fragments — <strong>m/z 91 (tropylium), 77 (phenyl), 107, 65</strong> — become dominant.</li>
+<li>The base peak <strong>shifts from m/z 135 to lower masses</strong>.</li>
+</ul>
+<p>The result is a mass spectrum that is <em>chemically</em> derived from the
+analyte but <em>spectrally</em> different from the library entry. The NIST
+match factor collapses — below 800, often below 500 — and the compound is
+either misidentified, reported as "unknown," or flagged as tentative. This is
+not a source-tuning problem, not a column problem, and not a liner problem: it
+is a <strong>pre-column thermal degradation</strong> that no downstream
+hardware can reverse.</p>
+
+<h4>B.6.3 The Upper and Lower Bounds of Injector Temperature</h4>
+<p>The injector temperature is therefore governed by the same two-sided logic
+as the solvent delay:</p>
+<p><strong>Lower bound — volatilisation.</strong> The injector must be hot
+enough to vaporise the analytes completely. For the SOP's scope (KRI
+800–2500), including sesquiterpenes and phenylpropanoids, this requires
+approximately <strong>220–250 °C</strong>.</p>
+<p><strong>Upper bound — thermal stability.</strong> The injector must remain
+below the temperature at which the most labile target analytes degrade. For
+thymol, carvacrol, and eugenol, this ceiling is <strong>250 °C</strong>; the
+SOP recommends <strong>220–240 °C</strong> for phenolic-rich oils, with the
+explicit statement: <em>"If your method currently uses 280 °C injector, reduce
+immediately to 220–240 °C."</em></p>
+
+<h4>B.6.4 Reconciling the Phenolic Ceiling with the Monoterpene Scope</h4>
+<p>A potential objection: <em>"Reducing the injector to 240 °C will impair the
+elution of heavier compounds."</em> The SOP addresses this directly:
+<em>"The slightly lower injector temperature does not affect elution of heavier
+compounds (up to KRI 2500)."</em> The reason is that injector temperature
+governs <strong>vaporisation</strong>, not <strong>chromatographic
+migration</strong>. Once the analyte is in the gas phase and transferred to the
+column, its behaviour is governed by the oven programme and the stationary
+phase. A 240 °C injector is sufficient to vaporise compounds up to KRI 2500;
+the additional 40 °C of a 280 °C injector adds no chromatographic benefit but
+does add thermal stress.</p>
+
+<h4>B.6.5 The Injector Constraint</h4>
+<div class="eqblock">T_min(volatilisation) ≤ T_injector ≤ T_max(stability)
+   220–240 °C          ≤ T_injector ≤ 250 °C</div>
+<p>The adopted value — <strong>250 °C</strong> for general oils,
+<strong>220–240 °C</strong> for phenolic-rich oils — lies within this window.
+It is not a convention; it is the <strong>chemical stability ceiling of the
+most labile target analytes</strong>, on the same footing as the hexanal
+constraint on the solvent delay.</p>
+
+<h3>B.7 The Unified Framework: Two Parameters, One Logic</h3>
+
+<p>The solvent delay and the injector temperature are not independent
+conventions. They obey the <strong>same two-sided optimisation</strong>:</p>
+
+<table class="narrow">
+<tr><th>Parameter</th><th>Lower bound (protection)</th><th>Upper bound (analyte preservation)</th><th>Adopted value</th></tr>
+<tr><td>Solvent delay</td><td>t_end(hexane) + 0.3–0.5 min; S/N ≥ 10 (ICH Q2)</td><td>t_R(hexanal, KRI 800)</td><td><strong>4.5 min</strong></td></tr>
+<tr><td>Injector temp.</td><td>Volatilisation of KRI up to 2500</td><td>Thermal stability of thymol / carvacrol / eugenol</td><td><strong>250 °C</strong> (220–240 °C for phenolics)</td></tr>
+</table>
+
+<p><strong>Too little protection</strong> produces invalid data: a solvent
+delay too short gives S/N &lt; 10 (regulatorily unquantifiable), and an
+injector too cold gives incomplete transfer. <strong>Too much protection</strong>
+destroys analytes: a solvent delay too long loses hexanal (KRI 800), and an
+injector too hot degrades the phenolics (match factor &lt; 500). In both cases
+the correct value is the <strong>intersection of the two constraints</strong>,
+not a margin on either side.</p>
+
+<h3>B.8 The Unified Equations and Their Solution</h3>
+
+<h4>B.8.1 Solvent Delay</h4>
+<div class="eqblock">max[ t_end(solvent) + Δt_margin ,  t_(S/N ≥ 10) ]  ≤  SD  &lt;  t_R(hexanal, KRI 800)</div>
+
+<h4>B.8.2 Injector Temperature</h4>
+<div class="eqblock">T_min(volatilisation)  ≤  T_injector  ≤  T_max(stability of phenolics)</div>
+
+<h4>B.8.3 Empirical Calibration of the Solvent Delay Using the Alkane Table</h4>
+<p>The SOP's alkane-standard table provides retention times under the adopted
+programme:</p>
+
+<table class="narrow">
+<tr><th>Alkane</th><th>t_R (min)</th><th>Alkane</th><th>t_R (min)</th></tr>
+<tr><td>C8</td><td>4.66</td><td>C20</td><td>43.62</td></tr>
+<tr><td>C9</td><td>8.12</td><td>C21</td><td>45.94</td></tr>
+<tr><td>C10</td><td>12.25</td><td>C22</td><td>48.16</td></tr>
+<tr><td>C11</td><td>16.33</td><td>C23</td><td>50.29</td></tr>
+<tr><td>C12</td><td>20.15</td><td>C24</td><td>52.34</td></tr>
+<tr><td>C13</td><td>23.71</td><td>C25</td><td>54.29</td></tr>
+<tr><td>C14</td><td>27.05</td><td>C26</td><td>56.18</td></tr>
+<tr><td>C15</td><td>30.19</td><td>C27</td><td>58.01</td></tr>
+<tr><td>C16</td><td>33.16</td><td>C28</td><td>59.77</td></tr>
+<tr><td>C17</td><td>35.97</td><td>C29</td><td>60.78</td></tr>
+<tr><td>C18</td><td>38.65</td><td>C30</td><td>61.48</td></tr>
+<tr><td>C19</td><td>41.19</td><td></td><td></td></tr>
+</table>
+
+<p>By definition, <strong>C8 = KRI 800</strong>. Hexanal (KRI = 800 on DB-5)
+therefore elutes in the immediate vicinity of C8, i.e. <strong>≈ 4.66
+min</strong> under the SOP programme. The adopted solvent delay of
+<strong>4.5 min</strong> sits immediately before this boundary:</p>
+
+<div class="eqblock">t_end(hexane, RI ≈ 600)  &lt;  4.5 min  &lt;  t_R(hexanal, KRI 800) ≈ 4.66 min</div>
+
+<p>This is the SOP's design in numerical form: <strong>4.5 min is calibrated
+to the KRI-800 boundary</strong>, not chosen by convention. The 0.16-min margin
+before the C8-equivalent RT is intentionally tight, which is why SOP Section 6
+requires alkane retention times to be stable within ±0.05 min across runs — a
+QC criterion that directly protects the hexanal window.</p>
+
+<h4>B.8.4 The Solutions</h4>
+<div class="eqblock">SD = 4.5 min
+T_injector = 250 °C (general) ;  220–240 °C (phenolic-rich oils)</div>
+
+<p>Each is the unique value satisfying both constraints. Neither is too short
+(hexane cleared; S/N ≥ 10 reached; analytes volatilised) and neither is too
+long/hot (hexanal preserved at KRI 800; phenolics preserved from thermal
+degradation). They are solutions to bounded optimisations, not discretionary
+margins.</p>
+
+<h3>B.9 Response to the Skeptical Arguments</h3>
+
+<table class="narrow">
+<tr><th style="width:38%;">Skeptical claim</th><th>Response</th></tr>
+<tr><td><em>"A solvent delay is unnecessary; modern detectors tolerate solvent."</em></td><td>Manufacturer documentation (Agilent, PerkinElmer, Shimadzu) documents filament burnout, EM saturation, and source contamination from solvent overload. Modern overrange protection is a safety net, not a substitute.</td></tr>
+<tr><td><em>"4.5 min is arbitrary."</em></td><td>It is calibrated to the SOP's KRI-800 boundary (C8 at 4.66 min) and to the hexanal constraint (KRI = 800). It is a calculated parameter, not a convention.</td></tr>
+<tr><td><em>"A longer delay would be safer."</em></td><td>A longer delay would lose hexanal (KRI 800), the boundary compound of the SOP's declared scope (KRI 800–2500). Safety cannot be purchased at the cost of analyte recovery.</td></tr>
+<tr><td><em>"A shorter delay would suffice for the hardware."</em></td><td>A shorter delay would acquire data with S/N &lt; 10, which is invalid for quantitation under ICH Q2(R1) and would compromise identification of the earliest analytes.</td></tr>
+<tr><td><em>"The 0.16-min margin is too tight."</em></td><td>The tightness is intentional and is protected by the SOP's QC criterion (alkane RT stability ±0.05 min).</td></tr>
+<tr><td><em>"The injector could be run hotter for better volatilisation."</em></td><td>At 280 °C, thymol, carvacrol, and eugenol undergo severe in-port fragmentation: the base peak shifts from m/z 135 to lower masses (91, 77, 107, 65), and the match factor collapses below 800 (often &lt; 500). The 250 °C ceiling is the thermal stability limit of these analytes.</td></tr>
+<tr><td><em>"A 240 °C injector will impair heavy compounds."</em></td><td>Injector temperature governs vaporisation, not chromatographic migration. 240 °C does not affect elution of compounds up to KRI 2500. The additional 40 °C of a 280 °C injector adds no chromatographic benefit but does add thermal stress.</td></tr>
+<tr><td><em>"Even a new liner would fix the phenolic problem."</em></td><td>The SOP states explicitly: <em>"Even a new liner will not prevent this degradation at 280 °C."</em> The degradation is thermal, not adsorptive.</td></tr>
+</table>
+
+<h3>B.10 Conclusion</h3>
+
+<p>The 4.5-minute solvent delay and the 250 °C injector ceiling in this SOP are
+not discretionary safety margins. Each is the <strong>unique solution to a
+bounded optimisation problem</strong> with two independent constraints:</p>
+
+<p><strong>Solvent delay</strong></p>
+<ul>
+<li><em>Lower bound</em>: the delay must exceed the hexane tail and the S/N ≥ 10 threshold, because data below that threshold are invalid for quantitation under ICH Q2(R1) and because the filament, multiplier, and source are at documented risk from solvent overload.</li>
+<li><em>Upper bound</em>: the delay must precede hexanal (KRI = 800 on DB-5), the lowest-KRI analyte of the SOP's declared volatile region (KRI 800–2500), whose loss would constitute a genuine analytical failure.</li>
+<li>The SOP's own alkane table places C8 (KRI 800) at 4.66 min; the adopted 4.5 min sits immediately before this boundary, satisfying both constraints simultaneously.</li>
+</ul>
+
+<p><strong>Injector temperature</strong></p>
+<ul>
+<li><em>Lower bound</em>: the injector must be hot enough to vaporise analytes up to KRI 2500 (approximately 220–250 °C).</li>
+<li><em>Upper bound</em>: the injector must remain below the thermal-degradation threshold of the most labile target analytes — thymol, carvacrol, and eugenol — above which the base peak shifts from m/z 135 to lower masses and the match factor collapses below 800 (often &lt; 500).</li>
+<li>The adopted 250 °C (220–240 °C for phenolic-rich oils) lies within this window.</li>
+</ul>
+
+<p>Skepticism toward either parameter is therefore best answered not by
+asserting that "it is safer," but by demonstrating — as above — that
+<strong>omitting the protection is indefensible on hardware, quantitative, and
+chemical grounds, and that over-extending it is indefensible on
+analyte-recovery grounds.</strong> The 4.5-minute delay and the 250 °C injector
+are the points at which the method is both safe and complete.</p>
+
+<h3>B.11 References for Appendix B</h3>
+<ol class="refs">
+<li>Agilent Technologies. <em>MSD Filaments</em>, GC/MS Series Maintenance Manual.</li>
+<li>Agilent Technologies Community. <em>Making a robust 7010 method</em>.</li>
+<li>Agilent Technologies. <em>Tips to extend filament life</em>.</li>
+<li>PerkinElmer. <em>Torion T-9 User Manual</em>, p. 154.</li>
+<li>PerkinElmer Training Materials.</li>
+<li>Shimadzu. <em>Solvent Cut Time</em> — terminology and guidance.</li>
+<li>ICH Q2(R1). <em>Validation of Analytical Procedures: Text and Methodology</em>.</li>
+<li>USP &lt;1225&gt;. <em>Validation of Compendial Procedures</em>.</li>
+<li>ChP &lt;9101&gt;. <em>Guidelines for Validation of Analytical Methods</em>.</li>
+<li>BenchChem Technical Support. <em>GC-MS Solvent Delay: Principles and Practice</em>.</li>
+<li>Chromatography Forum. <em>How to set solvent delay?</em></li>
+<li>Instrument.com.cn. <em>GCMS: Determination and setting of solvent delay time</em>.</li>
+<li>Adams, R. P. (2017). <em>Identification of Essential Oil Components by GC-MS</em>, 4.1 ed. Allured.</li>
+<li>Babushok, V. I., Linstrom, P. J., &amp; Zenkevich, I. G. (2011). <em>J. Phys. Chem. Ref. Data</em>, 40(4), 043101.</li>
+<li>NIST Chemistry WebBook, SRD 69.</li>
+<li>PubChem Database.</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- APPENDIX C — EXISTING SCIENTIFIC ARTICLE -->
+<!-- ============================================================ -->
+<div class="pagebreak"></div>
+<h1 style="text-align:center;">Appendix C</h1>
+<h2 style="text-align:center; border:none;">Scientific Article: The Reference Importance of Two Essential Books in Essential Oil Analysis</h2>
+<p class="center"><em>The Reference Value of Adams' Book and NIST Retention Index Database in Essential Oil Analysis</em></p>
+
+<h3>C.1 Abstract</h3>
+<p>The analysis of plant essential oils is a critical field requiring precise
+identification of chemical components due to the complexity of these mixtures.
+Researchers rely on specialized references that integrate spectral and
+chromatographic data. This article reviews two fundamental references:
+Dr. Robert Adams' book <em>"Identification of Essential Oil Components by Gas
+Chromatography/Mass Spectrometry"</em> and the paper by Babushok et al. on
+<em>"Retention Indices for Frequently Reported Compounds of Plant Essential
+Oils."</em> It highlights the indispensable role of both references in
+analytical chemistry laboratories.</p>
+
+<h3>C.2 Introduction</h3>
+<p>Essential oils represent a rich source of biologically active compounds used
+extensively in pharmaceutical, fragrance, and food industries. Given the
+complexity of these mixtures, specialized references for identification have
+become essential. Adams' book and the NIST-based retention index study by
+Babushok and colleagues have formed the cornerstone of this field.</p>
+
+<h3>C.3 Part One: Adams' Book as an Integrated Spectral and Chromatographic Reference</h3>
+<p>Adams' book (4.1 edition, 2017) provides a comprehensive collection of mass
+spectra and retention times for over 2,200 compounds commonly found in
+essential oils. The spectra were acquired using an HP 5970 MSD mass
+spectrometer with a DB-5 column under specific standardized conditions:</p>
+<ul>
+<li>Temperature program: 60 °C to 246 °C at 3 °C/min</li>
+<li>Carrier gas: Helium</li>
+<li>Internal standards (n-octane and n-eicosane) for retention time standardization</li>
+</ul>
+
+<p>Key features:</p>
+<ol>
+<li><strong>Integration of spectral and chromatographic information</strong> — provides both Kovats Indices and Arithmetic Indices, aiding in the confirmation of isomers that are difficult to distinguish by mass spectrometry alone.</li>
+<li><strong>Compatibility with multiple analytical systems</strong> — the spectral library is available in various formats.</li>
+<li><strong>Comprehensive coverage</strong> — approximately 90% of constituents encountered in most essential oil species.</li>
+</ol>
+
+<h3>C.4 Part Two: Babushok et al. Study as a Statistical Reference for Retention Indices</h3>
+<p>The study by Babushok et al. (2011) evaluated retention indices for 505
+frequently reported essential oil components using the extensive NIST database,
+which contains 346,757 data records for 70,839 compounds.</p>
+
+<p>Key methodological features:</p>
+<ul>
+<li><strong>Statistical evaluation</strong>: mean and median values with standard deviations and confidence intervals (50% and 90%)</li>
+<li><strong>Three stationary phases</strong>: dimethyl silicone (nonpolar), dimethyl silicone with 5% phenyl groups, polyethylene glycol (polar)</li>
+<li><strong>Outlier treatment</strong>: removal of data points deviating more than 10 index units from the main cluster</li>
+</ul>
+
+<p>Scientific importance:</p>
+<ol>
+<li><strong>Statistically reliable evaluation</strong>: 90% confidence intervals of approximately 25.5 index units.</li>
+<li><strong>Inter-laboratory standardization</strong>: the Kovats system (1958) and its modification by Van den Dool and Kratz (1963) allow result comparison across laboratories.</li>
+<li><strong>Isomer discrimination</strong>: chromatographic data help distinguish stereoisomers and geometrical isomers with virtually identical mass spectra.</li>
+</ol>
+
+<h3>C.5 Integration of the Two References</h3>
+<p>The two references complement each other perfectly:</p>
+<ul>
+<li>Adams provides reference mass spectra with practical retention times under specific conditions.</li>
+<li>Babushok et al. provides statistical evaluation of retention indices from thousands of independent measurements.</li>
+</ul>
+<p>As Adams states in his introduction: <em>"Although most of the identifications
+encountered in essential oils may involve common terpenoids, unequivocal
+identification can be difficult."</em> The combined use of Adams' spectra with
+Babushok's enhanced retention indices provides greater confidence in
+identification results.</p>
+
+<h3>C.6 Conclusion</h3>
+<p>Adams' book and the Babushok et al. study are indispensable references in
+essential oil analysis laboratories. The former provides a practical daily
+tool for spectral and chromatographic identification, while the latter offers
+a statistically robust evaluation of retention indices that enhances
+identification reliability. Together, they form a solid foundation for
+research and application in phytochemistry and natural products.</p>
+
+<h3>C.7 References for Appendix C</h3>
+<ol class="refs">
+<li>Adams, R. P. (2017). <em>Identification of Essential Oil Components by Gas Chromatography/Mass Spectrometry</em>, ed. 4.1. Allured Publishing.</li>
+<li>Babushok, V. I., Linstrom, P. J., &amp; Zenkevich, I. G. (2011). Retention Indices for Frequently Reported Compounds of Plant Essential Oils. <em>Journal of Physical and Chemical Reference Data</em>, 40(4).</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- APPENDIX D — VERIFICATION PROTOCOL -->
+<!-- ============================================================ -->
+<div class="pagebreak"></div>
+<h1 style="text-align:center;">Appendix D</h1>
+<h2 style="text-align:center; border:none;">Experimental Verification Protocol</h2>
+<p class="center"><em>Empirical confirmation of the solvent delay and injector temperature</em></p>
+
+<p>To pre-empt the objection that the parameters in Appendix B are asserted
+rather than demonstrated, the following verification is recommended and should
+be documented in the method:</p>
+
+<h3>D.1 Solvent Delay Verification</h3>
+<ol>
+<li><strong>Solvent-only injection</strong> (1 µL hexane, split 1:100, identical programme) with the filament off or a non-overloading wash peak. Record <code>t_end</code> from the vacuum trace or the return of the solvent peak to baseline. Confirm <code>t_end</code> &lt; 4.5 min.</li>
+<li><strong>Alkane-standard run</strong> (C8–C30) under identical conditions. Confirm C8 RT = 4.66 ± 0.05 min (SOP QC criterion).</li>
+<li><strong>Standard injection</strong> of hexanal. Confirm <code>t_R(hexanal)</code> &gt; 4.5 min, i.e. that the peak is not truncated.</li>
+<li><strong>LOQ-level injection</strong> of the earliest target analyte. Confirm S/N ≥ 10 at 4.5 min.</li>
+</ol>
+
+<h3>D.2 Injector Temperature Verification</h3>
+<ol>
+<li>Inject a standard mixture of <strong>thymol, carvacrol, and eugenol</strong> at <strong>250 °C</strong> and at <strong>280 °C</strong>.</li>
+<li>At 250 °C, confirm that the base peak is m/z 135 and that the NIST match factor is ≥ 800.</li>
+<li>At 280 °C, document the shift of the base peak to lower masses and the collapse of the match factor (&lt; 500). This converts the CRITICAL WARNING into measured evidence.</li>
+</ol>
+
+<h3>D.3 Documentation</h3>
+<p>Record all verified values in the method conditions section of the
+GCMS_Analyzer report template (SOP Section 7). Attach the chromatograms and
+mass spectra to the validation file.</p>
+
+<div class="note">
+<strong>Note:</strong> This protocol converts each parameter from an assertion
+into a measured value. The verification should be repeated whenever the column
+is replaced, the ion source is cleaned, or the method is transferred to a new
+instrument.
+</div>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<div class="footer">
+Mousa, M. A. M. (2026). <em>Standard Operating Procedure (SOP) — Analysis of Essential Oils by GC-MS, Version 4.0</em>.<br>
+Effective 7/11/2026 · Published November 2026 · DOI: <a href="https://doi.org/10.13140/RG.2.2.23821.40169">10.13140/RG.2.2.23821.40169</a>
+</div>
+
+</div>
+<script>
+var guideTranslations = {
+  en:{
+    home:"UALS · GC-MS",simLink:"Open method simulator",sourceLink:"ResearchGate method · File available ↗",language:"Language",
+    eyebrow:"ResearchGate method · File available",guideTitle:"Essential-oil GC-MS method · SOP v4.0",
+    guideIntro:"This page presents the ResearchGate SOP v4.0 in its original English, with a short reading guide in Arabic, English, and German. The method is available from the source record using the DOI below.",
+    stepOne:"Prepare the oil sample and n-alkane standards, then run them using the same GC conditions.",
+    stepTwo:"Calculate KRI from retention times and use mass spectra together with reference indices to assess identities.",
+    stepThree:"Review quality-control checks and report method settings, retention data, and relative peak areas.",
+    notice:"The simulator is an educational model of the oven program and retention-index interpolation. It does not control an instrument or replace validated laboratory procedures.",
+    readSop:"Read the complete SOP below",trySim:"Try the method simulator"
+  },
+  ar:{
+    home:"UALS · GC-MS",simLink:"فتح محاكي الطريقة",sourceLink:"طريقة ResearchGate · الملف متاح ↗",language:"اللغة",
+    eyebrow:"طريقة ResearchGate · الملف متاح",guideTitle:"طريقة GC-MS للزيوت العطرية · SOP الإصدار 4.0",
+    guideIntro:"تعرض هذه الصفحة الإجراء المنشور على ResearchGate بالإصدار 4.0 بلغته الإنجليزية الأصلية، مع دليل قراءة موجز بالعربية والإنجليزية والألمانية. يتاح ملف الطريقة من صفحة المصدر عبر DOI أدناه.",
+    stepOne:"حضّر عينة الزيت ومعايير n-alkane، ثم حلّلها باستخدام ظروف GC نفسها.",
+    stepTwo:"احسب KRI من أزمنة الاحتجاز، واستخدم أطياف الكتلة مع مؤشرات المراجع لتقييم هوية المركبات.",
+    stepThree:"راجع اختبارات ضبط الجودة، وسجّل ظروف الطريقة وبيانات الاحتجاز والنسب المئوية لمساحات القمم.",
+    notice:"المحاكي أداة تعليمية لبرنامج الفرن واستيفاء مؤشر الاحتجاز؛ لا يتحكم بجهاز ولا يحل محل الإجراءات المخبرية المعتمدة.",
+    readSop:"اقرأ نص SOP الكامل أدناه",trySim:"جرّب محاكي الطريقة"
+  },
+  de:{
+    home:"UALS · GC-MS",simLink:"Methodensimulator öffnen",sourceLink:"ResearchGate-Methode · Datei verfügbar ↗",language:"Sprache",
+    eyebrow:"ResearchGate-Methode · Datei verfügbar",guideTitle:"GC-MS-Methode für ätherische Öle · SOP v4.0",
+    guideIntro:"Diese Seite zeigt die auf ResearchGate veröffentlichte SOP v4.0 im englischen Original und bietet eine kurze Lesehilfe auf Arabisch, Englisch und Deutsch. Die Methodendatei ist über den DOI des Quelleintrags verfügbar.",
+    stepOne:"Bereiten Sie die Ölprobe und n-Alkan-Standards vor und analysieren Sie diese unter denselben GC-Bedingungen.",
+    stepTwo:"Berechnen Sie den KRI aus den Retentionszeiten und beurteilen Sie Identitäten anhand von Massenspektren und Referenzindizes.",
+    stepThree:"Prüfen Sie die Qualitätskontrolle und dokumentieren Sie Methodenbedingungen, Retentionsdaten und relative Peakflächen.",
+    notice:"Der Simulator dient der Lehre zum Ofenprogramm und zur Retentionsindex-Interpolation. Er steuert kein Gerät und ersetzt keine validierten Laborverfahren.",
+    readSop:"Vollständige SOP unten lesen",trySim:"Methodensimulator ausprobieren"
+  }
+};
+var guideSelector=document.getElementById("guideLanguage");
+function setGuideLanguage(lang){
+  var language=guideTranslations[lang]?lang:"en";
+  var guide=document.getElementById("readingGuide");
+  guide.lang=language;
+  guide.dir=language==="ar"?"rtl":"ltr";
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(element){
+    element.textContent=guideTranslations[language][element.getAttribute("data-i18n")];
+  });
+  guideSelector.value=language;
+  document.querySelectorAll('a[href^="gcms-method-simulator.html"]').forEach(function(link){
+    link.href="gcms-method-simulator.html?lang="+language;
+  });
+  try{localStorage.setItem("uals-gcms-guide-language",language);}catch(error){}
+}
+var guideQueryLanguage=new URLSearchParams(location.search).get("lang");
+var guideSavedLanguage="";
+try{guideSavedLanguage=localStorage.getItem("uals-gcms-guide-language")||"";}catch(error){}
+guideSelector.addEventListener("change",function(event){setGuideLanguage(event.target.value);});
+setGuideLanguage(guideQueryLanguage||guideSavedLanguage||"en");
+</script>
+</body>
+</html>

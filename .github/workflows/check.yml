@@ -33,12 +33,30 @@ jobs:
               kind = "gz" if payload.startswith("gz_") else "raw"
               print(f"{name}: {len(payload)} characters ({kind})")
           PY
-      - name: Check frozen UALS strings
+      - name: Check translated UALS workspaces
         run: |
-          set -euo pipefail
-          if [ "$(git rev-parse --abbrev-ref HEAD)" != "main" ]; then
-            git branch -f main origin/main
-          fi
-          git show main:Lab_Technician_Suite_Offline.html | grep -oE 'UALS[^<"]{0,80}' | sort -u > /tmp/old.txt
-          grep -oE 'UALS[^<"]{0,80}' Lab_Technician_Suite_Offline.html | sort -u > /tmp/new.txt
-          diff -u /tmp/old.txt /tmp/new.txt
+          python3 - <<'PY'
+          import pathlib
+
+          html = pathlib.Path("Lab_Technician_Suite_Offline.html").read_text(encoding="utf-8")
+          expected = (
+              "What would you like to do today?",
+              "Prepare & calculate",
+              "Understand uncertainty",
+              "Analyze & identify",
+              "Validate & learn",
+              "Was möchten Sie heute erledigen?",
+              "Vorbereiten & berechnen",
+              "Unsicherheit verstehen",
+              "Analysieren & identifizieren",
+              "Validieren & lernen",
+              "ما المهمة التي تريد إنجازها اليوم؟",
+              "حضّر واحسب",
+              "افهم عدم اليقين",
+              "حلّل وتعرّف",
+              "تحقّق وتعلّم",
+          )
+          missing = [text for text in expected if text not in html]
+          if missing:
+              raise SystemExit(f"Missing translated UALS workspace text: {missing}")
+          PY

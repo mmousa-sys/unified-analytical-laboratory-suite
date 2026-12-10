@@ -12,7 +12,7 @@ const html = readFileSync(file, "utf8");
 let payloadCount = 0;
 
 const compressedHtml = html.replace(
-  /(lab|gcms|hplc|gcms3d):\s*"([A-Za-z0-9_+/=]+)"/g,
+  /(lab|gcms|hplc|gcms3d|uncertainty|lab121|lab122):\s*"([A-Za-z0-9_+/=]+)"/g,
   (match, moduleName, payload) => {
     payloadCount += 1;
     if (payload.startsWith("gz_")) return match;
@@ -21,8 +21,8 @@ const compressedHtml = html.replace(
   }
 );
 
-if (payloadCount !== 4) {
-  throw new Error(`Expected four embedded app payloads; found ${payloadCount}.`);
+if (payloadCount !== 7) {
+  throw new Error(`Expected seven compressible embedded app payloads; found ${payloadCount}.`);
 }
 
 writeFileSync(file, compressedHtml);
