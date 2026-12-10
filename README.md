@@ -15,3 +15,9 @@ The essential-oil GC-MS resources include the supplied SOP v4.0 at `gcms-essenti
 The site also includes the supplied measurement uncertainty calculator v12.0.0 and Chemistry Lab Technician Assistant versions 12.1.0 and 12.2.0 as standalone HTML tools. They are linked from the multilingual home-page toolkit and available from the `suite.html` application navigation. The two assistant versions are kept separate.
 
 The online `suite.html` and portable `Lab_Technician_Suite_Offline.html` now follow the supplied 20 November 2026 UALS edition. It embeds all eight modules, including the uncertainty calculator and both Chemistry Lab Technician Assistant versions. The offline ZIP retains the related presentation PDFs and overview video alongside the updated HTML application.
+
+## Entry point, mobile layout, and scientific scope
+
+The GitHub Pages root (`index.html`) redirects to `suite.html`, preserving the selected language and URL fragment. The online and offline suite shells must stay in sync. Their application frame and loading overlay use the measured top-bar height so wrapped navigation does not clip the tool viewport on mobile. Keep viewport metadata zoomable; do not add `maximum-scale=1` or `user-scalable=no`.
+
+The suite's About and references area and each tool's in-app documentation are the source of truth for citations, method versions, and limitations. The 3D GC-MS guide teaches the older SOP v3 (May 2026); its linked DOI is for the updated SOP v4.0. That distinction is stated on the guide so users do not mistake its v3 example settings for the current v4 method. These browser tools are educational and bench-support resources, not a substitute for local verification, validation, accredited procedures, or instrument-specific safety controls.
