@@ -416,7 +416,8 @@ body{background:white}
 <span class="badge info">📊 GUM Compliant</span>
 <span class="badge warning">🧪 Appendix G Library</span>
 <span class="badge pink">📋 Multiple Choice</span>
-<span class="badge dark">🎯 6 Worked Examples</span>
+<span class="badge dark">🎯 7 Worked Examples</span>
+<a class="badge primary" href="QUAM2012_P1.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📄 Open QUAM PDF</a>
 </div>
 </div>
 
@@ -426,8 +427,9 @@ body{background:white}
 <button class="tab" onclick="showTab('presets',this)"><span class="emoji">📚</span> Preset Library</button>
 <button class="tab" onclick="showTab('guide',this)"><span class="emoji">📖</span> Guide (App. G)</button>
 <button class="tab" onclick="showTab('distributions',this)"><span class="emoji">📊</span> Distributions</button>
-<button class="tab" onclick="showTab('examples',this)"><span class="emoji">💡</span> 6 Examples</button>
+<button class="tab" onclick="showTab('examples',this)"><span class="emoji">💡</span> 7 Examples</button>
 <button class="tab" onclick="showTab('stepbystep',this)"><span class="emoji">🔍</span> Step-by-Step</button>
+<button class="tab" onclick="showTab('quamreference',this)"><span class="emoji">📚</span> QUAM Reference</button>
 <button class="tab" onclick="showTab('report',this)"><span class="emoji">📄</span> Report</button>
 <button class="tab" onclick="showTab('about',this)"><span class="emoji">ℹ️</span> About</button>
 </div>
@@ -1014,7 +1016,7 @@ Used to determine effective degrees of freedom when combining components with di
 
 <!-- ============ EXAMPLES ============ -->
 <div id="examples" class="panel">
-<div class="section-title">💡 6 Worked Examples from QUAM 2012 Appendix A</div>
+<div class="section-title">💡 7 Worked Examples from QUAM 2012 Appendix A</div>
 <div class="info-box blue">
 <strong>📘 Reference:</strong> All examples are taken directly from QUAM:2012.P1 Appendix A (pp. 33–96). Click any example to load it into the calculator.
 </div>
@@ -1142,6 +1144,25 @@ Used to determine effective degrees of freedom when combining components with di
 </div>
 
 <div class="example-card" style="border-top-color:var(--accent)">
+<h4>📘 Example A7: Lead in Water by Double Isotope Dilution ICP-MS <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[QUAM pp. 89–96]</span></h4>
+<p><strong>Goal:</strong> Determine lead amount content in water using double isotope dilution and ICP-MS.</p>
+<div class="model">
+<strong>Measurement Model:</strong> cx = cz × (my/mx) × (mz/m'y) × (Ky1·Ry1 − Kb·Rb)/(Kb·Rb−Kx1·Rx1) × correction ratios − cblank
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleA7()">📥 Load Example A7</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Lead amount content cx</td><td>0.05370 µmol/g</td><td>0.00018 µmol/g</td><td>Combined standard uncertainty for replicate 1</td></tr>
+<tr><td>Σ Kbias</td><td>0</td><td>0.001</td><td>Dominant Type B judgement in the example</td></tr>
+<tr><td>Blend ratios Rb / R'b</td><td>0.29360 / 0.5050</td><td>0.00073 / 0.0013</td><td>Measured isotope-ratio contributions</td></tr>
+<tr><td>Assay standard cz</td><td>0.092605 µmol/g</td><td>0.000028 µmol/g</td><td>Primary assay standard</td></tr>
+</tbody>
+</table>
+<div class="result">📊 Result: cx = (0.05370 ± 0.00036) µmol/g, k = 2</div>
+</div>
+
+<div class="example-card" style="border-top-color:var(--accent)">
 <h4>📊 Bonus: Excel Sheet Example (Repeatability + Reproducibility)</h4>
 <p><strong>Scenario:</strong> Two analysts, 10 readings each, plus balance/volumetric/HPLC uncertainties</p>
 <button class="btn btn-primary btn-sm" onclick="loadExcelExample()">📥 Load Excel Example</button>
@@ -1260,6 +1281,78 @@ Certificate: P = 0.9999 ± 0.0001 (no confidence level given)<br>
 </div>
 </div>
 
+<!-- ============ QUAM REFERENCE ============ -->
+<div id="quamreference" class="panel">
+<div class="section-title">📚 EURACHEM/CITAC QUAM Reference Library</div>
+<div class="info-box blue">
+<strong>📘 Supplied source:</strong> EURACHEM/CITAC Guide CG 4, <em>Quantifying Uncertainty in Analytical Measurement</em>, Third Edition, QUAM:2012.P1.
+<a href="QUAM2012_P1.pdf" target="_blank" rel="noopener noreferrer">Open the complete 141-page PDF</a>.
+</div>
+
+<div class="guide-section">
+<h4>1. Four-step uncertainty process (QUAM §4)</h4>
+<ol style="margin-left:22px">
+<li><strong>Specify the measurand:</strong> quantity, matrix, units, reporting basis and measurement model.</li>
+<li><strong>Identify sources:</strong> use a cause-and-effect diagram (Appendix D) and avoid double counting.</li>
+<li><strong>Quantify components:</strong> use validation/QC data, CRM certificates, experiments or justified judgement.</li>
+<li><strong>Calculate and report:</strong> convert to standard uncertainty, combine, apply coverage factor k, and report U.</li>
+</ol>
+</div>
+
+<div class="guide-section">
+<h4>2. Distribution rules used in this calculator (QUAM §8.1, Appendix E.1)</h4>
+<table>
+<thead><tr><th>Information</th><th>Assumed distribution</th><th>Standard uncertainty</th></tr></thead>
+<tbody>
+<tr><td>Repeated observations / SD already given</td><td>Normal</td><td>u = s</td></tr>
+<tr><td>Limits ±a with no confidence or distribution</td><td>Rectangular</td><td>u = a/√3</td></tr>
+<tr><td>Symmetric limits ±a with central values more likely</td><td>Triangular</td><td>u = a/√6</td></tr>
+<tr><td>Confidence interval expressed with z</td><td>Normal</td><td>u = c/z</td></tr>
+<tr><td>Small number of observations with reported degrees of freedom</td><td>Student t</td><td>Use the effective t value</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="guide-section">
+<h4>3. Worked-example routes (QUAM Appendix A)</h4>
+<table>
+<thead><tr><th>Example</th><th>Major method</th><th>Main lesson</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>Cd calibration standard</td><td>Mass, purity and volumetric components</td></tr>
+<tr><td>A2</td><td>NaOH standardisation</td><td>Molar mass, KHP purity and titration volume</td></tr>
+<tr><td>A3</td><td>HCl titration</td><td>Combining a chain of titration uncertainties</td></tr>
+<tr><td>A4</td><td>Pesticides in bread</td><td>In-house precision, bias and homogeneity</td></tr>
+<tr><td>A5</td><td>Cd release from ceramic ware</td><td>Empirical method with method-parameter factors</td></tr>
+<tr><td>A6</td><td>Crude fibre</td><td>Collaborative reproducibility and level-dependent uncertainty</td></tr>
+<tr><td>A7</td><td>Lead in water by ID-ICP-MS</td><td>Complex primary method, mass bias and repeated blends</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="guide-section">
+<h4>4. Reporting and bias (QUAM §9 and §7.16)</h4>
+<ul style="margin-left:20px">
+<li>Report one to two significant digits for uncertainty and round the result consistently.</li>
+<li>Use <strong>(x ± U) unit</strong> and state the coverage factor k.</li>
+<li>For standard uncertainty, avoid the ± symbol and state u_c explicitly.</li>
+<li>Correct significant systematic effects where required; compare a known bias with u_c before deciding whether it may be neglected.</li>
+<li>Near zero or for strongly asymmetric outputs, provide the coverage interval rather than a single symmetric ±U.</li>
+</ul>
+</div>
+
+<div class="guide-section">
+<h4>5. Appendix and section map</h4>
+<ul style="margin-left:20px">
+<li><strong>Appendix A:</strong> worked examples A1–A7</li>
+<li><strong>Appendix D:</strong> cause-and-effect analysis</li>
+<li><strong>Appendix E:</strong> distributions, spreadsheet propagation, Monte Carlo, linear calibration</li>
+<li><strong>Appendix F:</strong> uncertainty near detection limits</li>
+<li><strong>Appendix G:</strong> typical uncertainty sources and preliminary values</li>
+<li><strong>Appendix H:</strong> bibliography</li>
+</ul>
+</div>
+</div>
+
 <!-- ============ REPORT ============ -->
 <div id="report" class="panel">
 <div class="section-title">📄 Measurement Uncertainty Report</div>
@@ -1298,7 +1391,7 @@ Certificate: P = 0.9999 ± 0.0001 (no confidence level given)<br>
 <li>✓ Coverage factor selection (k = 1, 2, 3, t-table, custom)</li>
 <li>✓ Preset library from Appendix G (pp. 126–131)</li>
 <li>✓ Multiple-choice source selection with reference links</li>
-<li>✓ <strong>6 Worked Examples</strong> from QUAM 2012 Appendix A (A1–A6) + Excel example</li>
+<li>✓ <strong>7 Worked Examples</strong> from QUAM 2012 Appendix A (A1–A7) + Excel example</li>
 <li>✓ <strong>Step-by-step calculation guide</strong> showing exactly how each part is computed</li>
 <li>✓ Visual contribution bars</li>
 <li>✓ Export: JSON, CSV, Print</li>
@@ -1808,6 +1901,26 @@ document.getElementById('componentBody').innerHTML='';
 updateAllStdUnc();
 showTab('calc',document.querySelector('.tab'));
 alert('✓ Example A6 loaded. Click "Calculate Full Uncertainty Budget" to see the result.');
+}
+
+function loadExampleA7(){
+document.getElementById('measurand').value='Lead in water by double isotope dilution ICP-MS (QUAM Example A7)';
+document.getElementById('resultY').value='0.05370';
+document.getElementById('resultUnit').value='µmol/g';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Assay standard cz',value:0.092605,unc:0.000028,dist:'normal',type:'B',dof:50,unit:'µmol/g'},
+{name:'Mass bias ΣKbias',value:0,unc:0.001,dist:'normal',type:'B',dof:20,unit:'(relative)'},
+{name:'Blend ratio Rb',value:0.29360,unc:0.00073,dist:'normal',type:'A',dof:32,unit:'ratio'},
+{name:'Blend ratio Rb prime',value:0.5050,unc:0.0013,dist:'normal',type:'A',dof:8,unit:'ratio'},
+{name:'Sample ratio Rx1',value:2.1402,unc:0.0054,dist:'normal',type:'A',dof:8,unit:'ratio'},
+{name:'Assay standard ratio Rz1',value:2.1429,unc:0.0054,dist:'normal',type:'A',dof:8,unit:'ratio'},
+{name:'Procedure blank',value:0.00000045,unc:0.0000004,dist:'normal',type:'A',dof:4,unit:'µmol/g'}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Example A7 loaded. This is a simplified uncertainty budget. The full IDMS model also contains K-factors and isotope-ratio terms listed in QUAM Table A7.8.');
 }
 
 function loadExcelExample(){

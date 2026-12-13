@@ -21,3 +21,7 @@ The online `suite.html` and portable `Lab_Technician_Suite_Offline.html` now fol
 The GitHub Pages root (`index.html`) redirects to `suite.html`, preserving the selected language and URL fragment. The online and offline suite shells must stay in sync. Their application frame and loading overlay use the measured top-bar height so wrapped navigation does not clip the tool viewport on mobile. Keep viewport metadata zoomable; do not add `maximum-scale=1` or `user-scalable=no`.
 
 The suite's About and references area and each tool's in-app documentation are the source of truth for citations, method versions, and limitations. The 3D GC-MS guide teaches the older SOP v3 (May 2026); its linked DOI is for the updated SOP v4.0. That distinction is stated on the guide so users do not mistake its v3 example settings for the current v4 method. These browser tools are educational and bench-support resources, not a substitute for local verification, validation, accredited procedures, or instrument-specific safety controls.
+
+## Measurement-uncertainty reference
+
+The uncertainty calculator includes the supplied EURACHEM/CITAC QUAM:2012.P1 reference and an in-app reference library for the four-step process, distribution conversions, reporting rules, cause-and-effect analysis, and Appendix A examples. Worked example A7 (lead in water by double isotope-dilution ICP-MS) is available with a loadable simplified budget. The complete PDF is `QUAM2012_P1.pdf` and is also retained in the offline ZIP package.
