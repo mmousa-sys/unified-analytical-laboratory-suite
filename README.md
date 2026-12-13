@@ -25,3 +25,5 @@ The suite's About and references area and each tool's in-app documentation are t
 ## Measurement-uncertainty reference
 
 The uncertainty calculator includes the supplied EURACHEM/CITAC QUAM:2012.P1 reference and an in-app reference library for the four-step process, distribution conversions, reporting rules, cause-and-effect analysis, and Appendix A examples. Worked example A7 (lead in water by double isotope-dilution ICP-MS) is available with a loadable simplified budget. The complete PDF is `QUAM2012_P1.pdf` and is also retained in the offline ZIP package.
+
+The calculator's step-by-step results show each Welch–Satterthwaite denominator term, the numerator and sum, and a worked numeric illustration for `u_c = 1.266 × 10⁻³` and `ν_eff = 21.6`. The t-based coverage-factor option supports 68%, 95%, and 99% two-sided coverage and conservatively uses the next lower tabulated degrees of freedom. Fixed `k` values are identified as not being adjusted by the confidence selector.
