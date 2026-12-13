@@ -679,7 +679,7 @@ body{background:white}
 <input type="number" id="customK" step="0.01" placeholder="Enter custom k" disabled>
 </div>
 <div class="form-group">
-<label>🎯 Confidence Level (for t)</label>
+<label>🎯 Two-Sided Confidence Target (for t)</label>
 <select id="confLevel">
 <option value="0.95" selected>95%</option>
 <option value="0.99">99%</option>
@@ -735,13 +735,14 @@ body{background:white}
     <span class="value" id="relUnc">—</span>
   </div>
   <div class="result-row">
-    <span class="label">Confidence Level:</span>
+    <span class="label">t-Coverage Target:</span>
     <span class="value" id="confLevelOut">—</span>
   </div>
   <div class="result-row">
     <span class="label">🏆 Dominant Contributor:</span>
     <span class="value" id="dominant" style="font-size:1rem">—</span>
   </div>
+  <div class="info-box yellow" id="coverageNote" style="margin-top:16px"></div>
 </div>
 
 <div class="btn-group">
@@ -1553,20 +1554,27 @@ stdCell.textContent=u.toExponential(4);
 }
 
 /* ============ t-TABLE ============ */
+function getTTableDof(nu){
+const dofValues=[1,2,3,4,5,6,8,10,15,20,30,40,60,120];
+if(!isFinite(nu))return Infinity;
+let selected=1;
+dofValues.forEach(dof=>{if(dof<=nu)selected=dof;});
+return selected;
+}
+
 function getTValue(nu,p=0.95){
-const table={1:12.706,2:4.303,3:3.182,4:2.776,5:2.571,6:2.447,7:2.365,8:2.306,9:2.262,10:2.228,
-11:2.201,12:2.179,13:2.160,14:2.145,15:2.131,16:2.120,17:2.110,18:2.101,19:2.093,20:2.086,
-21:2.080,22:2.074,23:2.069,24:2.064,25:2.060,26:2.056,27:2.052,28:2.048,29:2.045,30:2.042,
-40:2.021,60:2.000,120:1.980,Infinity:1.960};
-if(table[nu])return table[nu];
-const keys=Object.keys(table).filter(k=>k!=='Infinity').map(Number).sort((a,b)=>a-b);
-for(let i=0;i<keys.length-1;i++){
-if(nu>=keys[i]&&nu<=keys[i+1]){
-const f=(nu-keys[i])/(keys[i+1]-keys[i]);
-return table[keys[i]]*(1-f)+table[keys[i+1]]*f;
-}
-}
-return 1.96;
+const dofValues=[1,2,3,4,5,6,8,10,15,20,30,40,60,120];
+const tables={
+'0.68':[1.8190,1.3116,1.1889,1.1344,1.1037,1.0840,1.0602,1.0464,1.0285,1.0198,1.0112,1.0070,1.0028,0.9986],
+'0.95':[12.7062,4.3027,3.1824,2.7764,2.5706,2.4469,2.3060,2.2281,2.1314,2.0860,2.0423,2.0211,2.0003,1.9799],
+'0.99':[63.6567,9.9248,5.8409,4.6041,4.0321,3.7074,3.3554,3.1693,2.9467,2.8453,2.7500,2.7045,2.6603,2.6174]
+};
+const normalValues={'0.68':0.9945,'0.95':1.9600,'0.99':2.5758};
+const confidence=Number(p).toFixed(2);
+if(!tables[confidence])throw new Error(`Unsupported confidence level: ${p}`);
+if(!isFinite(nu))return normalValues[confidence];
+const selectedDof=getTTableDof(nu);
+return tables[confidence][dofValues.indexOf(selectedDof)];
 }
 
 function toggleCustomK(){
@@ -1614,13 +1622,14 @@ const uc=Math.sqrt(uc2);
 
 let num=uc**4;
 let den=0;
-contributions.forEach(c=>{den+=(c.contrib**4)/c.dof;});
+contributions.forEach(c=>{c.wsTerm=(c.contrib**4)/c.dof;den+=c.wsTerm;});
 const nuEff=den>0?num/den:Infinity;
 
 const kSel=document.getElementById('coverageFactor').value;
 const conf=parseFloat(document.getElementById('confLevel').value);
 let k;
-if(kSel==='t'){k=getTValue(Math.round(nuEff),conf);}
+const tLookupDof=kSel==='t'?getTTableDof(nuEff):null;
+if(kSel==='t'){k=getTValue(nuEff,conf);}
 else if(kSel==='custom'){k=parseFloat(document.getElementById('customK').value)||2;}
 else{k=parseFloat(kSel);}
 const U=k*uc;
@@ -1650,22 +1659,33 @@ budget.innerHTML+=`<tr>
 
 document.getElementById('combinedUnc').textContent=`u_c = ${uc.toPrecision(4)} ${unit}`;
 document.getElementById('effDof').textContent=`ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'}`;
-document.getElementById('kValue').textContent=`k = ${k.toFixed(3)} (${(conf*100).toFixed(0)}% confidence)`;
+document.getElementById('kValue').textContent=kSel==='t'
+?`k = ${k.toFixed(3)} (${(conf*100).toFixed(0)}% Student's t coverage)`
+:`k = ${k.toFixed(3)} (fixed; confidence selector not applied)`;
 document.getElementById('expandedUnc').textContent=`U = ${U.toPrecision(4)} ${unit}`;
 document.getElementById('finalResult').textContent=`${desc}: (${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}`;
 document.getElementById('relUnc').textContent=`${(U/Math.abs(y)*100).toPrecision(3)}%`;
-document.getElementById('confLevelOut').textContent=`${(conf*100).toFixed(0)}% (k = ${k.toFixed(3)}, ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'})`;
+document.getElementById('confLevelOut').textContent=kSel==='t'
+?`${(conf*100).toFixed(0)}% (k = ${k.toFixed(3)}, table ν = ${isFinite(tLookupDof)?tLookupDof:'∞'})`
+:`Not applied; fixed k = ${k.toFixed(3)}`;
 document.getElementById('dominant').textContent=`${contributions[domIdx].name} (${(contributions[domIdx].contribPct/uc2*100).toFixed(1)}% of u_c²)`;
+const coverageNote=document.getElementById('coverageNote');
+coverageNote.textContent=kSel==='t'
+?`Student's t coverage uses the selected ${(conf*100).toFixed(0)}% two-sided confidence level and conservative tabulated degrees of freedom ${isFinite(tLookupDof)?tLookupDof:'∞'} (the next lower table entry for ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'}).`
+:`The selected fixed k = ${k.toFixed(3)} is not calculated from the t distribution; the confidence selector does not change it. ${nuEff<30?(kSel==='2'?'Because ν_eff is below 30, k = 2 should not be treated as an exact 95% coverage factor; choose the t-table option for a degrees-of-freedom-adjusted factor.':'Because ν_eff is below 30, this fixed k does not account for limited degrees of freedom; choose the t-table option for a degrees-of-freedom-adjusted factor.'):'Its confidence interpretation is approximate and depends on the uncertainty distribution.'}`;
 
 document.getElementById('resultsSection').style.display='block';
 document.getElementById('resultsSection').scrollIntoView({behavior:'smooth'});
 
-generateReport(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,domIdx);
-generateStepByStep(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2);
+generateReport(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,domIdx,kSel,tLookupDof);
+generateStepByStep(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,kSel,tLookupDof);
 }
 
-function generateReport(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,domIdx){
+function generateReport(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,domIdx,kSel,tLookupDof){
 const date=new Date().toISOString().slice(0,10);
+const coverageText=kSel==='t'
+?`Student's t factor for ${(conf*100).toFixed(0)}% two-sided coverage; conservative tabulated ν = ${isFinite(tLookupDof)?tLookupDof:'∞'}.`
+:`Fixed coverage factor; the confidence selector does not alter k. Confidence interpretation depends on the uncertainty distribution and effective degrees of freedom.`;
 let html=`
 <h2 style="color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:8px">Measurement Uncertainty Report</h2>
 <p><strong>Date:</strong> ${date}</p>
@@ -1692,14 +1712,17 @@ html+=`</tbody></table>
 <h3 style="color:var(--primary)">Results</h3>
 <p><strong>Combined standard uncertainty:</strong> u_c = ${uc.toPrecision(4)} ${unit}</p>
 <p><strong>Effective degrees of freedom:</strong> ν_eff = ${isFinite(nuEff)?nuEff.toFixed(1):'∞'}</p>
-<p><strong>Coverage factor:</strong> k = ${k.toFixed(3)} (${(conf*100).toFixed(0)}% confidence)</p>
+<p><strong>Coverage factor:</strong> k = ${k.toFixed(3)}</p>
+<p><strong>Coverage basis:</strong> ${coverageText}</p>
 <p><strong>Expanded uncertainty:</strong> U = ${U.toPrecision(4)} ${unit}</p>
 <p><strong>Relative expanded uncertainty:</strong> ${(U/Math.abs(y)*100).toPrecision(3)}%</p>
 <hr style="margin:16px 0">
 <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;padding:20px;border-radius:12px;text-align:center">
 <div style="font-size:.9rem;opacity:.9">Final Reported Result (QUAM 2012 §9.4)</div>
 <div style="font-size:1.6rem;font-weight:800;margin-top:8px">${escapeHtml(desc)}: (${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}</div>
-<div style="font-size:.85rem;margin-top:8px;opacity:.9">where the reported uncertainty is an expanded uncertainty calculated using a coverage factor of ${k.toFixed(3)} which gives a level of confidence of approximately ${(conf*100).toFixed(0)}%</div>
+<div style="font-size:.85rem;margin-top:8px;opacity:.9">${kSel==='t'
+?`where the reported uncertainty uses the ${(conf*100).toFixed(0)}% Student's t coverage factor with conservative tabulated ν = ${isFinite(tLookupDof)?tLookupDof:'∞'}.`
+:`where the reported uncertainty uses a fixed k = ${k.toFixed(3)}; its confidence level is not determined by the selected confidence setting.`}</div>
 </div>
 <hr style="margin:16px 0">
 <p style="font-size:.85rem;color:var(--text-light)">Generated by Uncertainty Calculator for Lab Technician · QUAM:2012.P1 compliant · ISO/IEC 17025:2017 §7.6</p>
@@ -1707,7 +1730,7 @@ html+=`</tbody></table>
 document.getElementById('reportContent').innerHTML=html;
 }
 
-function generateStepByStep(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2){
+function generateStepByStep(desc,y,unit,uc,U,k,nuEff,conf,contributions,uc2,kSel,tLookupDof){
 const sbs=document.getElementById('stepByStepContent');
 let html='';
 
@@ -1744,20 +1767,44 @@ html+=`</div>`;
 
 // Step 4: Welch-Satterthwaite
 html+=`<div class="calc-step"><h5>📐 Step 4: Effective Degrees of Freedom (Welch–Satterthwaite) [QUAM §8.3.5]</h5>`;
-html+=`<div class="formula">ν_eff = u_c⁴ / Σ [(cᵢ·u(xᵢ))⁴ / νᵢ]<br>`;
-html+=`= (${uc.toExponential(3)})⁴ / Σ [(cᵢ·u(xᵢ))⁴ / νᵢ]<br>`;
-html+=`= <strong>${isFinite(nuEff)?nuEff.toFixed(1):'∞'}</strong></div>`;
+html+=`<p>For each component, calculate its standard-uncertainty contribution vᵢ = |cᵢ·u(xᵢ)|, raise it to the fourth power, then divide by that component's degrees of freedom νᵢ. Add those terms to form the denominator.</p>`;
+html+=`<div style="overflow-x:auto"><table><thead><tr><th>Component</th><th>cᵢ</th><th>u(xᵢ)</th><th>vᵢ = |cᵢ·u(xᵢ)|</th><th>νᵢ</th><th>vᵢ⁴ / νᵢ</th></tr></thead><tbody>`;
+contributions.forEach(c=>{
+html+=`<tr><td>${escapeHtml(c.name)}</td><td>${c.ci.toPrecision(4)}</td><td>${c.ux.toExponential(4)} ${escapeHtml(c.u)}</td><td>${c.contrib.toExponential(4)} ${escapeHtml(unit)}</td><td>${isFinite(c.dof)?c.dof:'∞'}</td><td>${c.wsTerm.toExponential(4)}</td></tr>`;
+});
+const numerator=uc**4;
+const denominator=contributions.reduce((sum,c)=>sum+c.wsTerm,0);
+html+=`</tbody></table></div>`;
+html+=`<div class="formula">Numerator: u_c⁴ = (${uc.toExponential(4)})⁴ = <strong>${numerator.toExponential(4)}</strong><br>`;
+html+=`Denominator: Σ(vᵢ⁴ / νᵢ) = ${contributions.map(c=>c.wsTerm.toExponential(3)).join(' + ')} = <strong>${denominator.toExponential(4)}</strong><br>`;
+html+=`ν_eff = numerator / denominator = ${numerator.toExponential(4)} / ${denominator.toExponential(4)} = <strong>${isFinite(nuEff)?nuEff.toFixed(2):'∞'}</strong></div>`;
+html+=`<p>ν_eff is an equivalent degrees-of-freedom value for the combined uncertainty; it is not the number of measurements. The table shows how each entered component contributes to its denominator.</p>`;
+const exampleUc=1.266e-3;
+const exampleNumerator=exampleUc**4;
+const exampleDenominator=exampleNumerator/21.6;
+html+=`<div class="info-box blue"><strong>Worked numeric illustration</strong><br>
+Given u_c = 1.266 × 10⁻³ and ν_eff = 21.6:<br>
+u_c⁴ = (1.266 × 10⁻³)⁴ = ${exampleNumerator.toExponential(4)}<br>
+Σ[(cᵢ·u(xᵢ))⁴ / νᵢ] = u_c⁴ / ν_eff = ${exampleNumerator.toExponential(4)} / 21.6 = <strong>${exampleDenominator.toExponential(4)}</strong>.<br>
+This is the total denominator implied by the supplied values; its individual terms require each component's cᵢ, u(xᵢ), and νᵢ. For 95% coverage, ν_eff = 21.6 uses the next lower tabulated ν = 20, giving t ≈ 2.086.</div>`;
 html+=`</div>`;
 
 // Step 5: Expanded uncertainty
 html+=`<div class="calc-step"><h5>📐 Step 5: Expanded Uncertainty U [QUAM §8.3]</h5>`;
-html+=`<div class="formula">U = k · u_c = ${k.toFixed(3)} × ${uc.toPrecision(4)} = <strong>${U.toPrecision(4)} ${unit}</strong></div>`;
+html+=`<div class="formula">U = k · u_c = ${k.toFixed(3)} × ${uc.toPrecision(4)} = <strong>${U.toPrecision(4)} ${unit}</strong><br>`;
+html+=kSel==='t'
+?`Coverage factor from the ${(conf*100).toFixed(0)}% Student's t table using conservative ν = ${isFinite(tLookupDof)?tLookupDof:'∞'}.`
+:`Fixed k selected manually; the confidence selector does not calculate this factor.`;
+html+=`</div>`;
 html+=`</div>`;
 
 // Step 6: Final result
 html+=`<div class="calc-step"><h5>📐 Step 6: Final Reported Result [QUAM §9.4]</h5>`;
-html+=`<div class="result" style="font-size:1.1rem">${escapeHtml(desc)}: <strong>(${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}</strong><br>
-where the reported uncertainty is an expanded uncertainty calculated using a coverage factor of k = ${k.toFixed(3)} which gives a level of confidence of approximately ${(conf*100).toFixed(0)}%.</div>`;
+html+=`<div class="result" style="font-size:1.1rem">${escapeHtml(desc)}: <strong>(${y.toPrecision(5)} ± ${U.toPrecision(3)}) ${unit}</strong><br>`;
+html+=kSel==='t'
+?`using the ${(conf*100).toFixed(0)}% Student's t coverage factor (conservative tabulated ν = ${isFinite(tLookupDof)?tLookupDof:'∞'}).`
+:`using a fixed coverage factor k = ${k.toFixed(3)}; its confidence level is not determined by the selected confidence setting.`;
+html+=`</div>`;
 html+=`</div>`;
 
 sbs.innerHTML=html;
