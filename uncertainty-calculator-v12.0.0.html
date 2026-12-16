@@ -1017,7 +1017,7 @@ Used to determine effective degrees of freedom when combining components with di
 
 <!-- ============ EXAMPLES ============ -->
 <div id="examples" class="panel">
-<div class="section-title">💡 7 Worked Examples from QUAM 2012 Appendix A</div>
+<div class="section-title">💡 QUAM Worked Examples + HPLC Reference Example</div>
 <div class="info-box blue">
 <strong>📘 Reference:</strong> All examples are taken directly from QUAM:2012.P1 Appendix A (pp. 33–96). Click any example to load it into the calculator.
 </div>
@@ -1161,6 +1161,41 @@ Used to determine effective degrees of freedom when combining components with di
 </tbody>
 </table>
 <div class="result">📊 Result: cx = (0.05370 ± 0.00036) µmol/g, k = 2</div>
+</div>
+
+<div class="example-card" style="border-top-color:var(--accent)">
+<h4>📊 HPLC Example: Aromatic Hydrocarbons in Eurodiesel by NP HPLC <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[Accreditation and Quality Assurance, 2012, Table 4]</span></h4>
+<p><strong>Goal:</strong> Estimate the uncertainty for mono-aromatics (MA) in diesel fuel using normal-phase HPLC.</p>
+<div class="model">
+<strong>Measurement model:</strong> w = (y - a)/b × V/m, reported as g/100 g.<br>
+<strong>Example result:</strong> 22.43 g/100 g with u_c = 0.300 g/100 g and U = 0.600 g/100 g (k = 2).
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleHPLC()">📥 Load HPLC Example</button>
+<a class="btn btn-secondary btn-sm" href="Estimating_measurement_uncertainty_in_high-performance_liquid_chromatography_methods.pdf" target="_blank" rel="noopener noreferrer" style="margin-left:8px">📄 Open HPLC Reference</a>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Relative uncertainty</th><th>Type</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td>u<sub>prep</sub></td><td>0.007</td><td><span class="chip chip-b">B</span></td><td>Standard and sample preparation</td></tr>
+<tr><td>u<sub>calib</sub></td><td>0.007</td><td><span class="chip chip-b">B</span></td><td>Calibration curve</td></tr>
+<tr><td>u<sub>rep</sub></td><td>0.009</td><td><span class="chip chip-a">A</span></td><td>Method repeatability</td></tr>
+</tbody>
+</table>
+<div class="info-box blue" style="margin-top:12px">
+<strong>Abbreviations:</strong>
+<ul style="margin:8px 0 0 20px">
+<li><strong>HPLC</strong> — High-Performance Liquid Chromatography.</li>
+<li><strong>NP HPLC</strong> — Normal-Phase HPLC.</li>
+<li><strong>MA / DA / TA</strong> — Mono-aromatic / di-aromatic / tri-aromatic hydrocarbons.</li>
+<li><strong>u<sub>prep</sub></strong> — Relative standard uncertainty of preparation (standards and sample).</li>
+<li><strong>u<sub>calib</sub></strong> — Relative standard uncertainty of the calibration curve.</li>
+<li><strong>u<sub>rep</sub></strong> — Relative standard uncertainty from method repeatability.</li>
+<li><strong>u<sub>C</sub>(x)</strong> — Combined standard uncertainty.</li>
+<li><strong>U(k=2)</strong> — Expanded uncertainty using coverage factor k = 2, approximately 95% confidence.</li>
+<li><strong>EN 12916</strong> — Standard method for aromatic hydrocarbon determination in petroleum distillates.</li>
+<li><strong>RI</strong> — Refractive-index detector; <strong>CRM</strong> — Certified Reference Material.</li>
+</ul>
+</div>
+<div class="result">📊 Result: MA = (22.43 ± 0.60) g/100 g, k = 2</div>
 </div>
 
 <div class="example-card" style="border-top-color:var(--accent)">
@@ -1413,6 +1448,7 @@ ResearchGate and Web.: <a href="https://www.researchgate.net/profile/Mohammad-Mo
 <h4>📚 References</h4>
 <ul style="margin-left:20px">
 <li>EURACHEM/CITAC Guide CG 4 (QUAM:2012.P1), 3rd ed.</li>
+<li>Tomić et al. (2012), “Estimating measurement uncertainty in high-performance liquid chromatography methods,” <em>Accreditation and Quality Assurance</em>, 17, 291–300.</li>
 <li>ISO/IEC Guide 98-3:2008 (GUM)</li>
 <li>ISO/IEC 17025:2017</li>
 <li>VIM 3 (JCGM 200:2012)</li>
@@ -1506,7 +1542,7 @@ tr.innerHTML=`
 <td><input type="number" step="1" class="comp-dof" value="${p.dof}"></td>
 <td><input type="text" class="comp-unit" value="${p.unit}"></td>
 <td class="comp-std" style="font-weight:700;color:var(--primary)">—</td>
-<td><input type="number" step="any" value="1" class="comp-ci"></td>
+<td><input type="number" step="any" value="${p.ci ?? 1}" class="comp-ci"></td>
 <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">✕</button></td>`;
 tbody.appendChild(tr);
 tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',updateAllStdUnc));
@@ -1968,6 +2004,22 @@ document.getElementById('componentBody').innerHTML='';
 updateAllStdUnc();
 showTab('calc',document.querySelector('.tab'));
 alert('✓ Example A7 loaded. This is a simplified uncertainty budget. The full IDMS model also contains K-factors and isotope-ratio terms listed in QUAM Table A7.8.');
+}
+
+function loadExampleHPLC(){
+document.getElementById('measurand').value='Mono-aromatic hydrocarbons in eurodiesel by NP HPLC';
+document.getElementById('resultY').value='22.43';
+document.getElementById('resultUnit').value='g/100 g';
+document.getElementById('measModel').value='mixed';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'u_prep — Standard and sample preparation',value:22.43,unc:0.007,dist:'normal',type:'B',dof:50,unit:'relative',ci:22.43},
+{name:'u_calib — Calibration curve',value:22.43,unc:0.007,dist:'normal',type:'B',dof:50,unit:'relative',ci:22.43},
+{name:'u_rep — Method repeatability',value:22.43,unc:0.009,dist:'normal',type:'A',dof:20,unit:'relative',ci:22.43}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ HPLC example loaded. u_prep, u_calib and u_rep are relative uncertainties; the loader converts them using the sensitivity coefficient cᵢ = 22.43 g/100 g. Click "Calculate Full Uncertainty Budget".');
 }
 
 function loadExcelExample(){
