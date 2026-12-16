@@ -1199,6 +1199,52 @@ Used to determine effective degrees of freedom when combining components with di
 </div>
 
 <div class="example-card" style="border-top-color:var(--accent)">
+<h4>🧪 Practical Example: Preparation of a Standard Solution <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[VAM · QUAM]</span></h4>
+<p><strong>Goal:</strong> Prepare a 100.0 mg/L aqueous standard and combine uncertainty from balance, purity, volumetric flask, and repeatability.</p>
+<div class="model">
+<strong>Model:</strong> C = (m × P × 1000) / V.<br>
+<strong>Worked result:</strong> C = (100.00 ± 1.02) mg/L, k = 2.
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleStandardSolution()">📥 Load Standard-Solution Example</button>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Value</th><th>u(x)</th><th>Distribution / effect</th></tr></thead>
+<tbody>
+<tr><td>Balance / mass m</td><td>0.01000 g</td><td>0.000050 g</td><td>Normal · weighing</td></tr>
+<tr><td>Purity P</td><td>1.000</td><td>0.000577</td><td>Rectangular · ±0.001</td></tr>
+<tr><td>Flask volume V</td><td>100.00 mL</td><td>0.056 mL</td><td>Calibration + temperature</td></tr>
+<tr><td>Repeatability</td><td>100.00 mg/L</td><td>0.060 mg/L</td><td>Normal · Type A</td></tr>
+</tbody>
+</table>
+<div class="info-box blue" style="margin-top:12px">
+<strong>Key definitions:</strong>
+<strong>Type A</strong> uncertainty is evaluated by statistical analysis of observations; <strong>Type B</strong> is evaluated from certificates, specifications, reference data, or professional judgement.
+<strong>u(x)</strong> is standard uncertainty; <strong>u_c</strong> is combined standard uncertainty; <strong>U</strong> is expanded uncertainty; <strong>k</strong> is the coverage factor.
+</div>
+</div>
+
+<div class="example-card" style="border-top-color:var(--accent)">
+<h4>⚗️ Practical Example: Gravimetric 100 mL Volume Calibration <span style="font-size:.8rem;color:var(--text-l);font-weight:500">[EURAMET cg-19 v2.1]</span></h4>
+<p><strong>Goal:</strong> Combine balance, water density, temperature, meniscus, evaporation, and repeatability contributions for a 100 mL volumetric result.</p>
+<div class="model">
+<strong>Primary method:</strong> V = (I<sub>L</sub> − I<sub>E</sub>) / (ρ<sub>W</sub> − ρ<sub>A</sub>) × ρ<sub>W</sub> × corrections.<br>
+<strong>Worked result:</strong> V = (100.000 ± 0.084) mL, k = 2.
+</div>
+<button class="btn btn-primary btn-sm" onclick="loadExampleVolume()">📥 Load Volume-Calibration Example</button>
+<a class="btn btn-secondary btn-sm" href="EURAMET_cg-19_v2.1_gravimetric_volume_uncertainty.pdf" target="_blank" rel="noopener noreferrer" style="margin-left:8px">📄 Open EURAMET cg-19</a>
+<table style="margin-top:12px">
+<thead><tr><th>Component</th><th>Standard uncertainty</th><th>Type / source</th></tr></thead>
+<tbody>
+<tr><td>Balance / reference masses</td><td>0.010 mL equivalent</td><td>Type B · certificate/resolution</td></tr>
+<tr><td>Water density</td><td>0.010 mL equivalent</td><td>Type B · formula/purity</td></tr>
+<tr><td>Water temperature</td><td>0.020 mL equivalent</td><td>Type B · thermometer/drift/gradient</td></tr>
+<tr><td>Meniscus reading</td><td>0.015 mL</td><td>Type B · judgement</td></tr>
+<tr><td>Evaporation</td><td>0.012 mL</td><td>Type B · auxiliary quantity</td></tr>
+<tr><td>Repeatability</td><td>0.028 mL</td><td>Type A · repeated fills</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="example-card" style="border-top-color:var(--accent)">
 <h4>📊 Bonus: Excel Sheet Example (Repeatability + Reproducibility)</h4>
 <p><strong>Scenario:</strong> Two analysts, 10 readings each, plus balance/volumetric/HPLC uncertainties</p>
 <button class="btn btn-primary btn-sm" onclick="loadExcelExample()">📥 Load Excel Example</button>
@@ -1323,6 +1369,14 @@ Certificate: P = 0.9999 ± 0.0001 (no confidence level given)<br>
 <div class="info-box blue">
 <strong>📘 Supplied source:</strong> EURACHEM/CITAC Guide CG 4, <em>Quantifying Uncertainty in Analytical Measurement</em>, Third Edition, QUAM:2012.P1.
 <a href="QUAM2012_P1.pdf" target="_blank" rel="noopener noreferrer">Open the complete 141-page PDF</a>.
+</div>
+<div class="guide-section">
+<h4>Reference documents supplied by the laboratory</h4>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn btn-primary" href="VAM_Uncertainty_Introduction.pdf" target="_blank" rel="noopener noreferrer">📄 VAM uncertainty introduction</a>
+<a class="btn btn-primary" href="EURAMET_cg-19_v2.1_gravimetric_volume_uncertainty.pdf" target="_blank" rel="noopener noreferrer">📄 EURAMET cg-19 volume calibration</a>
+<a class="btn btn-primary" href="Estimating_measurement_uncertainty_in_high-performance_liquid_chromatography_methods.pdf" target="_blank" rel="noopener noreferrer">📄 HPLC uncertainty paper</a>
+</div>
 </div>
 
 <div class="guide-section">
@@ -1449,6 +1503,8 @@ ResearchGate and Web.: <a href="https://www.researchgate.net/profile/Mohammad-Mo
 <ul style="margin-left:20px">
 <li>EURACHEM/CITAC Guide CG 4 (QUAM:2012.P1), 3rd ed.</li>
 <li>Tomić et al. (2012), “Estimating measurement uncertainty in high-performance liquid chromatography methods,” <em>Accreditation and Quality Assurance</em>, 17, 291–300.</li>
+<li>LGC/VAM (2003), <em>Uncertainty? A VAM Activity</em> — practical definitions, uncertainty sources, distribution conversions, and process.</li>
+<li>EURAMET cg-19, <em>Guidelines on the Determination of Uncertainty in Gravimetric Volume Calibration</em>, v2.1 (2012).</li>
 <li>ISO/IEC Guide 98-3:2008 (GUM)</li>
 <li>ISO/IEC 17025:2017</li>
 <li>VIM 3 (JCGM 200:2012)</li>
@@ -2020,6 +2076,42 @@ document.getElementById('componentBody').innerHTML='';
 updateAllStdUnc();
 showTab('calc',document.querySelector('.tab'));
 alert('✓ HPLC example loaded. u_prep, u_calib and u_rep are relative uncertainties; the loader converts them using the sensitivity coefficient cᵢ = 22.43 g/100 g. Click "Calculate Full Uncertainty Budget".');
+}
+
+function loadExampleStandardSolution(){
+document.getElementById('measurand').value='100 mg/L aqueous standard solution';
+document.getElementById('resultY').value='100';
+document.getElementById('resultUnit').value='mg/L';
+document.getElementById('measModel').value='prod';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Balance — mass m',value:0.010,unc:0.000050,dist:'normal',type:'B',dof:50,unit:'g',ci:10000},
+{name:'Reference-material purity P',value:1.0,unc:0.000577,dist:'rectangular',type:'B',dof:50,unit:'mass fraction',ci:100},
+{name:'Volumetric flask V',value:100,unc:0.056,dist:'normal',type:'B',dof:50,unit:'mL',ci:1},
+{name:'Preparation repeatability',value:100,unc:0.060,dist:'normal',type:'A',dof:10,unit:'mg/L',ci:1}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Standard-solution example loaded. This combines mass, purity, volume, calibration, temperature, and repeatability contributions. Click "Calculate Full Uncertainty Budget".');
+}
+
+function loadExampleVolume(){
+document.getElementById('measurand').value='100 mL gravimetric volumetric calibration';
+document.getElementById('resultY').value='100';
+document.getElementById('resultUnit').value='mL';
+document.getElementById('measModel').value='sum';
+document.getElementById('componentBody').innerHTML='';
+[
+{name:'Balance / reference masses',value:100,unc:0.010,dist:'normal',type:'B',dof:50,unit:'mL',ci:1},
+{name:'Water density',value:100,unc:0.010,dist:'normal',type:'B',dof:50,unit:'mL',ci:1},
+{name:'Water temperature',value:100,unc:0.020,dist:'normal',type:'B',dof:50,unit:'mL',ci:1},
+{name:'Meniscus reading',value:100,unc:0.015,dist:'normal',type:'B',dof:50,unit:'mL',ci:1},
+{name:'Evaporation',value:100,unc:0.012,dist:'normal',type:'B',dof:50,unit:'mL',ci:1},
+{name:'Measurement repeatability',value:100,unc:0.028,dist:'normal',type:'A',dof:10,unit:'mL',ci:1}
+].forEach(p=>addRowWithData(p));
+updateAllStdUnc();
+showTab('calc',document.querySelector('.tab'));
+alert('✓ Gravimetric volume-calibration example loaded. Review the balance, density, temperature, meniscus, evaporation and repeatability components before calculation.');
 }
 
 function loadExcelExample(){

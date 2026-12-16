@@ -28,4 +28,6 @@ The uncertainty calculator includes the supplied EURACHEM/CITAC QUAM:2012.P1 ref
 
 The uncertainty calculator also includes a loadable normal-phase HPLC aromatic-hydrocarbon example based on Tomić et al. (2012), “Estimating measurement uncertainty in high-performance liquid chromatography methods.” It shows preparation, calibration, and repeatability components, with abbreviations and the result `(22.43 ± 0.60) g/100 g, k = 2` for mono-aromatics. The supplied PDF is `Estimating_measurement_uncertainty_in_high-performance_liquid_chromatography_methods.pdf`.
 
+The uncertainty page now includes practical standard-solution and gravimetric-volume calibration examples, a VAM terminology guide, and direct links to the supplied VAM uncertainty introduction and EURAMET cg-19 volume-calibration guide. A dedicated `download.html` page provides the ZIP, standalone HTML, and source-download options.
+
 The calculator's step-by-step results show each Welch–Satterthwaite denominator term, the numerator and sum, and a worked numeric illustration for `u_c = 1.266 × 10⁻³` and `ν_eff = 21.6`. The t-based coverage-factor option supports 68%, 95%, and 99% two-sided coverage and conservatively uses the next lower tabulated degrees of freedom. Fixed `k` values are identified as not being adjusted by the confidence selector.
