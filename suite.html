@@ -399,7 +399,7 @@
       </nav>
       <button class="utility" id="aboutButton" type="button">ℹ️ عن البرنامج</button>
       <button class="utility" id="cvButton" type="button">📄 السيرة الذاتية</button>
-      <a class="utility" href="download.html" style="text-decoration:none">↓ التنزيلات</a>
+      <a class="utility" id="downloadsButton" href="download.html" style="text-decoration:none">↓ التنزيلات</a>
       <select class="utility" id="languageToggle" aria-label="Choose language">
         <option value="ar">العربية</option>
         <option value="en">English</option>
@@ -668,6 +668,7 @@
         nav: ["⌂ UALS", "🧪 مساعد فني المختبر", "📐 حاسبة عدم اليقين", "🧪 مساعد الكيمياء 12.1", "🧫 مساعد الكيمياء 12.2", "🔬 محلل GC-MS", "🌡️ برنامج الفرن Multi-Ramp", "📈 التحقق من HPLC", "🧭 دليل GC-MS ثلاثي الأبعاد"],
         names: ["UALS — المنصة المخبرية التحليلية الموحّدة", "مساعد فني المختبرات الشامل", "حاسبة عدم اليقين في القياس — v12.0.0", "مساعد فني المختبر الكيميائي — v12.1.0", "مساعد فني المختبر الكيميائي — v12.2.0", "محلل GC-MS للزيوت العطرية", "محرر برنامج الفرن Multi-Ramp × KRI", "نظام التحقق من طرق HPLC", "دليل GC-MS ثلاثي الأبعاد — SOP v3"],
         standalone: "فتح التطبيق الحالي في نافذة مستقلة ↗",
+        downloads: "↓ التنزيلات",
         navLabel: "أدوات المختبر",
         languageLabel: "اختر اللغة"
       },
@@ -677,6 +678,7 @@
         nav: ["⌂ UALS home", "🧪 Lab Technician Assistant", "📐 Uncertainty Calculator", "🧪 Chemistry Assistant 12.1", "🧫 Chemistry Assistant 12.2", "🔬 GC-MS Analyzer", "🌡️ Multi-Ramp Oven Program", "📈 HPLC Validation", "🧭 3D GC-MS Guide"],
         names: ["UALS — Unified Analytical Laboratory Suite", "Comprehensive Lab Technician Assistant", "Measurement Uncertainty Calculator — v12.0.0", "Chemistry Lab Technician Assistant — v12.1.0", "Chemistry Lab Technician Assistant — v12.2.0", "GC-MS Essential Oil Analyzer", "GC-MS Multi-Ramp T×t×KRI Editor", "HPLC Method Validation System", "3D GC-MS Guide — SOP v3"],
         standalone: "Open the current app in a separate window ↗",
+        downloads: "↓ Downloads",
         navLabel: "Laboratory tools",
         languageLabel: "Choose language"
       },
@@ -686,6 +688,7 @@
         nav: ["⌂ UALS-Startseite", "🧪 Laborassistent", "📐 Unsicherheitsrechner", "🧪 Chemieassistent 12.1", "🧫 Chemieassistent 12.2", "🔬 GC-MS-Analysator", "🌡️ Multi-Ramp Ofensprogramm", "📈 HPLC-Validierung", "🧭 3D-GC-MS-Leitfaden"],
         names: ["UALS — Einheitliche Analytische Laborplattform", "Umfassender Laborassistent", "Messunsicherheitsrechner — v12.0.0", "Chemielabor-Assistent — v12.1.0", "Chemielabor-Assistent — v12.2.0", "GC-MS-Analysator für ätherische Öle", "GC-MS Multi-Ramp T×t×KRI-Editor", "System zur HPLC-Methodenvalidierung", "3D-GC-MS-Leitfaden — SOP v3"],
         standalone: "Aktuelle Anwendung in einem neuen Fenster öffnen ↗",
+        downloads: "↓ Downloads",
         navLabel: "Laborwerkzeuge",
         languageLabel: "Sprache auswählen"
       }
@@ -724,6 +727,7 @@
       buttons.forEach((button, index) => { button.textContent = text.nav[index]; });
       document.getElementById("languageToggle").value = language;
       document.getElementById("languageToggle").setAttribute("aria-label", text.languageLabel);
+      document.getElementById("downloadsButton").textContent = text.downloads;
       frame.title = text.names[buttons.findIndex(button => button.dataset.module === getCurrentModule())];
     }
 
