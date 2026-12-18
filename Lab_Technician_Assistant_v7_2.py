@@ -23,6 +23,78 @@ from tkinter import messagebox, filedialog
 import math, statistics, re, csv
 from datetime import datetime
 
+
+def _beta_fraction(a, b, x):
+    max_iterations, epsilon, min_value = 200, 3e-14, 1e-300
+    qab, qap, qam = a + b, a + 1, a - 1
+    c = 1.0
+    d = 1.0 - qab * x / qap
+    if abs(d) < min_value:
+        d = min_value
+    d = 1.0 / d
+    h = d
+    for m in range(1, max_iterations + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < min_value:
+            d = min_value
+        c = 1.0 + aa / c
+        if abs(c) < min_value:
+            c = min_value
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < min_value:
+            d = min_value
+        c = 1.0 + aa / c
+        if abs(c) < min_value:
+            c = min_value
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < epsilon:
+            return h
+    raise ArithmeticError("Incomplete beta calculation did not converge.")
+
+
+def _regularized_beta(x, a, b):
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    factor = math.exp(
+        math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+        + a * math.log(x) + b * math.log1p(-x)
+    )
+    if x < (a + 1.0) / (a + b + 2.0):
+        return factor * _beta_fraction(a, b, x) / a
+    return 1.0 - factor * _beta_fraction(b, a, 1.0 - x) / b
+
+
+def _f_critical(alpha, df1, df2):
+    if not (0.0 < alpha < 1.0 and df1 > 0 and df2 > 0):
+        raise ValueError("Invalid significance level or F-distribution degrees of freedom.")
+
+    def upper_tail(value):
+        x = (df1 * value) / (df1 * value + df2)
+        return 1.0 - _regularized_beta(x, df1 / 2.0, df2 / 2.0)
+
+    low, high = 0.0, 1.0
+    while upper_tail(high) > alpha and high < 1e12:
+        high *= 2.0
+    if high >= 1e12 and upper_tail(high) > alpha:
+        raise ArithmeticError("Could not bracket the F-distribution critical value.")
+    for _ in range(100):
+        mid = (low + high) / 2.0
+        if upper_tail(mid) > alpha:
+            low = mid
+        else:
+            high = mid
+    return (low + high) / 2.0
+
+
 # ═══════════════════════════════════════════════════
 #                  ةمجرتلا (AR/EN/DE)
 # ═══════════════════════════════════════════════════
@@ -1066,17 +1138,23 @@ class ValP(ctk.CTkFrame):
             k = len(g)
             if k<2: raise ValueError("≥2 groups")
             av = [x for gr in g for x in gr]; N = len(av)
+            if any(not math.isfinite(x) for x in av):
+                raise ValueError("All observations must be finite numbers.")
+            if N <= k:
+                raise ValueError("At least one residual degree of freedom is required.")
             gm = sum(av)/N
             ssb = sum(len(gr)*(statistics.mean(gr)-gm)**2 for gr in g)
             ssw = sum(sum((x-statistics.mean(gr))**2 for x in gr) for gr in g)
             sst = ssb+ssw
             dfb = k-1; dfw = N-k
-            msb = ssb/dfb if dfb>0 else 0
-            msw = ssw/dfw if dfw>0 else 0
-            F = msb/msw if msw>0 else 0
-            ft = {(2,6):5.143,(2,8):4.459,(3,8):4.066,(3,9):3.863,
-                  (3,11):3.587,(4,8):3.837}
-            fc = ft.get((dfb,dfw),3.89)
+            msb = ssb/dfb
+            msw = ssw/dfw
+            if not math.isfinite(msb) or not math.isfinite(msw) or msw <= 0:
+                raise ValueError("Within-group variance is zero or invalid; the F test cannot be estimated.")
+            F = msb/msw
+            if not math.isfinite(F):
+                raise ArithmeticError("The F statistic is outside the numeric range.")
+            fc = _f_critical(0.05, dfb, dfw)
             out = ["       One-Way ANOVA","─"*50,
                    f"  k = {k}, N = {N}","",
                    f"  {tr('v_ssb'):14s} = {ssb:.6f}",
@@ -1086,8 +1164,8 @@ class ValP(ctk.CTkFrame):
                    f"  {tr('v_msb'):6s} = {msb:.6f}",
                    f"  {tr('v_msw'):6s} = {msw:.6f}",
                    f"  {tr('v_f'):6s} = {F:.6f}",
-                   f"  {tr('v_fc'):6s} = {fc}","","─"*50,
-                   tr("v_sig") if F>fc else tr("v_nosig")]
+                   f"  {tr('v_fc'):6s} = {fc:.6f} (α = 0.05)","","─"*50,
+                   tr("v_sig") if F>=fc else tr("v_nosig")]
             self.ao2.show("\n".join(out))
             HIST.add("cat_val", f"ANOVA F={F:.4f}")
         except Exception as e:
